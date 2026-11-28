@@ -26,6 +26,11 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 #hud.pop { animation: pop .45s ease-out; }
 @keyframes pop { 0% { transform: translateX(-50%) scale(1); } 40% { transform: translateX(-50%) scale(1.25); } 100% { transform: translateX(-50%) scale(1); } }
 
+#pauseBtn { position: fixed; z-index: 3; top: calc(14px + env(safe-area-inset-top, 0px)); left: calc(14px + env(safe-area-inset-left, 0px));
+  width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(255, 228, 184, .55); background: rgba(42, 18, 8, .6); color: var(--cream); display: grid; place-items: center; padding: 0; cursor: pointer; }
+#pauseBtn svg { width: 22px; height: 22px; }
+#pauseBtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btnlabel { display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: rgba(255, 246, 230, .9); }
 #mute { position: fixed; z-index: 3; top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(14px + env(safe-area-inset-right, 0px));
   width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255, 228, 184, .4); background: rgba(42, 18, 8, .45);
   color: var(--cream); display: grid; place-items: center; padding: 0; opacity: .7; cursor: pointer; }
@@ -166,6 +171,18 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
   <p class="sub">World 1 · 15 levels</p>
   <div class="grid" id="grid"></div>
   <div class="world2" id="world2"></div>
+</div>
+
+<button id="pauseBtn" type="button" aria-label="Pause" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
+
+<div id="pause" class="panel" hidden>
+  <h2>Paused</h2>
+  <p class="sub" id="pauseInfo"></p>
+  <div class="row">
+    <span class="btnlabel"><button class="btn" id="pauseMenu" type="button" aria-label="All levels"><svg viewBox="0 0 48 48" fill="#4a2412" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="27" y="6" width="15" height="15" rx="4"/><rect x="6" y="27" width="15" height="15" rx="4"/><rect x="27" y="27" width="15" height="15" rx="4"/></svg></button>Levels</span>
+    <span class="btnlabel"><button class="btn" id="pauseRestart" type="button" aria-label="Restart level"><svg viewBox="0 0 48 48" fill="none" stroke="#4a2412" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M36 6v10H26"/></svg></button>Restart</span>
+    <span class="btnlabel"><button class="btn go" id="pauseResume" type="button" aria-label="Resume"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4l26 16-26 16z" fill="#4a2412" stroke="#4a2412" stroke-width="4" stroke-linejoin="round"/></svg></button>Resume</span>
+  </div>
 </div>
 
 <div id="intro" class="panel" hidden>
@@ -1512,8 +1529,8 @@ function steerTo(clientX) {
   targetX = clamp(((clientX / window.innerWidth) * 2 - 1) * 1.25, -1, 1) * MAXX;
   if (playing && !touched) { touched = true; setTimeout(() => { hint.hidden = true; }, 2500); }
 }
-canvas.addEventListener('pointerdown', e => { if (!playing) return; canvas.setPointerCapture?.(e.pointerId); steerTo(e.clientX); });
-canvas.addEventListener('pointermove', e => { if (!playing) return; if (e.pointerType === 'mouse' && !e.buttons) return; steerTo(e.clientX); });
+canvas.addEventListener('pointerdown', e => { if (!playing || paused) return; canvas.setPointerCapture?.(e.pointerId); steerTo(e.clientX); });
+canvas.addEventListener('pointermove', e => { if (!playing || paused) return; if (e.pointerType === 'mouse' && !e.buttons) return; steerTo(e.clientX); });
 const keys = {};
 addEventListener('keydown', e => { keys[e.key] = true; if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault(); });
 addEventListener('keyup', e => { keys[e.key] = false; });
@@ -1699,7 +1716,22 @@ const stars = n => [1, 2, 3].map(i => starSvg(i <= n)).join('');
 const filled = n => Array.from({ length: n }, () => starSvg(true)).join('');
 const menuEl = document.getElementById('menu'), introEl = document.getElementById('intro'), gridEl = document.getElementById('grid');
 let current = 1;
-function hideAll() { for (const el of [menuEl, introEl, doneEl]) el.hidden = true; }
+const pauseEl = document.getElementById('pause'), pauseBtn = document.getElementById('pauseBtn');
+let paused = false;
+function hideAll() { for (const el of [menuEl, introEl, doneEl, pauseEl]) el.hidden = true; paused = false; pauseBtn.hidden = true; }
+function pauseGame() {
+  if (!playing || paused || phase !== 'ride') return;
+  paused = true; pauseBtn.hidden = true; hint.hidden = true;
+  document.getElementById('pauseInfo').textContent = `Level ${current} · ${rideScore} treats so far`;
+  pauseEl.hidden = false; document.getElementById('pauseResume').focus();
+}
+function resumeGame() { if (!paused) return; paused = false; pauseEl.hidden = true; pauseBtn.hidden = false; last = performance.now(); }
+pauseBtn.addEventListener('click', pauseGame);
+document.getElementById('pauseResume').addEventListener('click', resumeGame);
+document.getElementById('pauseRestart').addEventListener('click', () => { startAudio(); startLevel(current); });
+document.getElementById('pauseMenu').addEventListener('click', () => showMenu());
+addEventListener('keydown', e => { if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { if (paused) resumeGame(); else pauseGame(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 function showMenu() {
   playing = false; hideAll(); clearCover(); hudEl.hidden = true; hint.hidden = true;
   if (ride && ride.L) newRide(null);
@@ -1738,12 +1770,12 @@ function startLevel(L) {
   current = L; hideAll(); clearCover();
   newRide(levelCfg(L)); rideScore = 0; playing = true; playerX = targetX = 0;
   document.getElementById('hudLevel').textContent = L; scoreEl.textContent = 0; document.getElementById('hudGoal').textContent = plan.goals[2];
-  renderHudStars(0); hudEl.hidden = false; starsShown = 0; shake = 0; for (const f of flyers) fgScene.remove(f.g); flyers.length = 0;
+  renderHudStars(0); hudEl.hidden = false; pauseBtn.hidden = false; starsShown = 0; shake = 0; for (const f of flyers) fgScene.remove(f.g); flyers.length = 0;
   if (!touched) hint.hidden = false;
   sfxWhee();
 }
 function showResult() {
-  playing = false; hudEl.hidden = true;
+  playing = false; hudEl.hidden = true; pauseBtn.hidden = true;
   const L = current, got = plan.goals.filter(g => rideScore >= g).length, need = needStars(L), passed = got >= need;
   if (got > best[L - 1]) { best[L - 1] = got; saveBest(); }
   document.getElementById('doneTitle').textContent = got === 3 ? 'Perfect!' : passed ? 'Good game!' : 'So close!';
@@ -1785,7 +1817,7 @@ function updateSanta(dt) {
 }
 
 function tick(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+  let dt = Math.min(0.05, (now - last) / 1000); last = now; if (paused) dt = 0; time += dt;
   // keep it smooth on slower tablets: drop resolution, then the glow, if frames are slow
   if (perf.t >= 0 && perf.level < 2) {
     perf.t += dt; if (perf.t > 2) { perf.n++; perf.sum += now - perf.lastNow; }
@@ -1814,7 +1846,7 @@ function tick(now) {
 
   if (phase === 'ride' && dist >= END) {
     // off the end of the slide and into the cocoa lake
-    phase = 'fly'; phaseT = 0; dist = END;
+    phase = 'fly'; phaseT = 0; dist = END; pauseBtn.hidden = true;
     flyPos.copy(eye); flyVel.copy(camF.T).multiplyScalar(speed); flyVel.y = Math.max(flyVel.y, 0) + 2.5;
     flyR.set(-lake.fz, 0, lake.fx);
   }
@@ -1909,7 +1941,7 @@ function tick(now) {
   renderer.render(fgScene, fgCam);
   requestAnimationFrame(tick);
 }
-window.cocoaDebug = { scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
+window.cocoaDebug = { scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
 newRide(null);
 requestAnimationFrame(tick);
 </script>
