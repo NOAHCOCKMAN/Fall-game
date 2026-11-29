@@ -2723,6 +2723,32 @@ function buildChunk2(c) {
 // ---- World 2 game flow
 const w2hud = document.getElementById('w2hud'), w2hub = document.getElementById('w2hub'), w2res = document.getElementById('w2res'), w2endEl = document.getElementById('w2end');
 const w2pull = document.getElementById('w2pull'), w2boostBtn = document.getElementById('w2boost'), w2banner = document.getElementById('w2banner');
+function segDist(p, q, x) {   // distance from point x to the segment p→q (ignoring height)
+  const ax = q.x - p.x, az = q.z - p.z, t = clamp(((x.x - p.x) * ax + (x.z - p.z) * az) / (ax * ax + az * az || 1), 0, 1);
+  return Math.hypot(p.x + ax * t - x.x, p.z + az * t - x.z);
+}
+const orbit = { yaw: 0.7, pitch: 0.34, dist: 9, last: -99, ptrs: new Map(), pinch: 0 };
+const orbiting = () => world === 2 && travel.state === 'none' && !paused && (run.state === 'hub' || run.state === 'result');
+canvas.addEventListener('pointerdown', e => {
+  if (!orbiting()) return;
+  orbit.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); canvas.setPointerCapture?.(e.pointerId); orbit.last = time;
+  if (orbit.ptrs.size === 2) { const [a, b] = [...orbit.ptrs.values()]; orbit.pinch = Math.hypot(a.x - b.x, a.y - b.y); }
+});
+canvas.addEventListener('pointermove', e => {
+  if (!orbiting() || !orbit.ptrs.has(e.pointerId)) return;
+  const prev = orbit.ptrs.get(e.pointerId), dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+  orbit.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); orbit.last = time;
+  if (orbit.ptrs.size >= 2) {
+    const [a, b] = [...orbit.ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (orbit.pinch > 0) orbit.dist = clamp(orbit.dist * orbit.pinch / d, 5, 18); orbit.pinch = d;
+  } else {
+    orbit.yaw -= dx * 0.008; orbit.pitch = clamp(orbit.pitch + dy * 0.006, 0.04, 1.25);
+  }
+});
+const orbitUp = e => { orbit.ptrs.delete(e.pointerId); orbit.pinch = 0; };
+canvas.addEventListener('pointerup', orbitUp); canvas.addEventListener('pointercancel', orbitUp);
+canvas.addEventListener('wheel', e => { if (!orbiting()) return; e.preventDefault(); orbit.dist = clamp(orbit.dist * Math.exp(e.deltaY * 0.001), 5, 18); orbit.last = time; }, { passive: false });
+canvas.style.cursor = '';
 const run = { state: 'idle', st: null, pull: 0, pullY: 0, pulling: false, target: 0, boostHeld: false, stopT: 0, regionShown: 0, finT: 0, fwT: 0, newRegions: [], camFov: 62 };
 let car = null;
 function refreshCar() { if (car) scene.remove(car); car = buildCar(w2.up); scene.add(car); car.visible = world === 2; buildSling(w2.up.sling); }
@@ -2933,6 +2959,9 @@ function w2Tick(dt) {
     car.userData.bulbs.forEach((b, i) => { b.visible = ((time * 3 + i) | 0) % 4 !== 0; });
     if (car.userData.ring) car.userData.ring.rotation.z += dt * 2;
   }
+  // in the garage, slingshot parts close to the camera step aside so they never block the view of the car
+  { const showroom = run.state === 'hub' || run.state === 'result';
+    for (const ch of sling.children) { if (!showroom) { ch.visible = true; continue; } ch.getWorldPosition(_a); _a.y = camera.position.y; ch.visible = _a.distanceTo(camera.position) > 4.2 && !(segDist(camera.position, carPos, ch.getWorldPosition(_b)) < 1.1); } }
   if (slingBand) {
     frameAt(W2_START, tmpF);
     const pouch = (run.state === 'aim' || run.state === 'hub' || run.state === 'idle' || run.state === 'result') && !st
@@ -2943,9 +2972,10 @@ function w2Tick(dt) {
   // cameras: showroom in the garage, behind the car while aiming, chasing during the run, cinematic at the finish
   let eyeT, lookT;
   if (run.state === 'hub' || run.state === 'result' || run.state === 'idle') {
-    const a = 0.7 + Math.sin(time * 0.25) * 0.3;
-    const far = carStage(w2.up) >= 6 ? 10.5 : 9;
-    eyeT = carPos.clone().addScaledVector(carF.R, Math.sin(a) * far).addScaledVector(carF.T, Math.cos(a) * far).addScaledVector(carF.U, 3.2);
+    // showroom camera: drag to spin around the car and tilt, pinch or scroll to zoom; it sways gently when left alone
+    const O = orbit, idle = time - O.last > 4, sway = idle ? Math.sin(time * 0.25) * 0.3 * Math.min(1, (time - O.last - 4) / 2) : 0;
+    const a = O.yaw + sway, far = O.dist * (carStage(w2.up) >= 6 ? 1.17 : 1), cp = Math.cos(O.pitch), sp = Math.sin(O.pitch);
+    eyeT = carPos.clone().addScaledVector(carF.R, Math.sin(a) * cp * far).addScaledVector(carF.T, Math.cos(a) * cp * far).addScaledVector(carF.U, sp * far + 0.6);
     lookT = carPos.clone().addScaledVector(carF.U, carStage(w2.up) >= 6 ? 1.4 : 0.7);
   } else if (run.state === 'finish') {
     eyeT = carPos.clone().addScaledVector(carF.T, -8).addScaledVector(carF.R, 4).addScaledVector(carF.U, 2.6);

@@ -41,3 +41,5 @@ Each ride ends by flying off the slide into a hot cocoa lake; a wave of chocolat
 **World map.** The two worlds are miniature planets floating in space, each built from its own world's scenery (World 1: cocoa lakes, brown snowy mountains, pine forests, cabins, candy canes, marshmallow friends and the glowing slide; World 2: frozen lakes, icy peaks, crystals, frozen waterfalls, giant Christmas trees and the ice track, with its own snowfall), with glowing atmospheres and soft shadows. "Worlds" on the level map, in the garage and in the pause menu pulls the camera up out of the world and into space; swipe, drag, use the arrows or the mouse wheel to move between planets, and PLAY WORLD dives back down through the atmosphere into that world. Each world keeps its own progress, and the game starts in the world played last.
 
 Each world shows a short How to Play card the first time you enter it; the ? next to a world's description on the world map shows it again.
+
+In the World 2 garage and on the results screen, drag the scene to spin the camera around the car and tilt it; pinch or scroll to zoom.
