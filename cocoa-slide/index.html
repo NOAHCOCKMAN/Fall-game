@@ -270,6 +270,11 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 #glabel3 b { color: #ff8a7a; } #worlds[data-world="3"] .wplay { color: #3a0a10; } #worlds .wplay:disabled { color: rgba(255, 255, 255, .7); }
 .wtheme-toggle { pointer-events: auto; position: absolute; top: calc(48px + env(safe-area-inset-top, 0px)); left: 0; right: 0; display: flex; justify-content: center; }
 .themeBtn[aria-pressed="false"] svg { opacity: .5; }
+#boostGlow { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .25s;
+  box-shadow: inset 0 0 60px 16px rgba(30, 120, 255, .6), inset 0 0 14px 5px rgba(255, 160, 30, .75); }
+#boostGlow.on { opacity: 1; animation: boostPulse .5s ease-in-out infinite alternate; }
+@keyframes boostPulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
+@media (prefers-reduced-motion: reduce) { #boostGlow.on { animation: none; } }
 @keyframes popin { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { #play, #hint, .btn.go { animation: none; } }
 </style>
@@ -343,6 +348,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 <button id="w2boost" type="button" aria-label="Boost (hold)" hidden><span class="tankwrap"><i id="w2tank"></i></span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span>Boost</span></button>
 <div id="w2pull" hidden><b>Pull back and let go!</b><span>Drag down anywhere, then release. Pull further for more power.</span><div class="meter"><i id="w2power"></i></div></div>
 <div id="w2banner"></div>
+<div id="boostGlow" aria-hidden="true"></div>
 
 <div id="w2hub" class="dock frost" hidden>
   <div class="sheethead">
@@ -2006,7 +2012,7 @@ function hideAll() { for (const el of [menuEl, introEl, doneEl, pauseEl]) el.hid
 function pauseGame() {
   const w2run = world === 2 && run.state === 'run', w3run = world === 3 && w3.state === 'play';
   if (paused || (!w2run && !w3run && (!playing || phase !== 'ride'))) return;
-  paused = true; pauseBtn.hidden = true; hint.hidden = true; run.boostHeld = false;
+  paused = true; pauseBtn.hidden = true; hint.hidden = true; run.boostHeld = false; boostGlow.classList.remove('on');
   document.getElementById('pauseInfo').textContent = w3run ? `Level ${w3.L} · ${w3.bells} of 3 bells` : w2run ? `${fmt(run.st.s - W2_START)} m · ${fmt(run.st.value)} presents so far` : `Level ${current} · ${rideScore} treats so far`;
   document.getElementById('pauseMenuLabel').textContent = w2run ? 'Garage' : 'Levels';
   pauseEl.hidden = false; document.getElementById('pauseResume').focus();
@@ -2831,6 +2837,7 @@ const orbitUp = e => { orbit.ptrs.delete(e.pointerId); orbit.pinch = 0; };
 canvas.addEventListener('pointerup', orbitUp); canvas.addEventListener('pointercancel', orbitUp);
 canvas.addEventListener('wheel', e => { if (!orbiting()) return; e.preventDefault(); orbit.dist = clamp(orbit.dist * Math.exp(e.deltaY * 0.001), 5, 18); orbit.last = time; }, { passive: false });
 canvas.style.cursor = '';
+const boostGlow = document.getElementById('boostGlow');
 const run = { state: 'idle', st: null, pull: 0, pullY: 0, pulling: false, target: 0, boostHeld: false, stopT: 0, regionShown: 0, finT: 0, fwT: 0, newRegions: [], camFov: 62 };
 let car = null;
 function refreshCar() { if (car) scene.remove(car); car = buildCar(w2.up); scene.add(car); car.visible = world === 2; buildSling(w2.up.sling); }
@@ -2843,6 +2850,7 @@ function enterW2() {
   showHub();
 }
 function leaveW2() {
+  boostGlow.classList.remove('on');
   for (const el of [w2hub, w2res, w2endEl, w2hud, w2pull, w2boostBtn]) el.hidden = true;
   run.state = 'idle'; w2Visible(false); camera.clearViewOffset(); setTrack(1); newRide(null); resize();
 }
@@ -2942,6 +2950,7 @@ function bannerRegion(k, first) {
   w2banner.classList.remove('go'); void w2banner.offsetWidth; w2banner.classList.add('go');
 }
 function endRun() {
+  boostGlow.classList.remove('on');
   const st = run.st, m = Math.max(0, st.s - W2_START), distBonus = Math.floor(m * W2CFG.distRate);
   const cp = run.newRegions.reduce((a, k) => a + W2CFG.checkpoint[k], 0);
   const mul = st.P.mult, extra = Math.round((st.value + distBonus) * (mul - 1)), total = st.value + distBonus + extra + cp, record = m > w2.best;
@@ -3017,7 +3026,9 @@ function w2Tick(dt) {
     document.getElementById('w2fill').style.width = `${clamp(m / W2CFG.T, 0, 1) * 100}%`;
     document.getElementById('w2tank').style.height = `${st.tank / st.P.tank * 100}%`;
     w2boostBtn.classList.toggle('on', st.boosting); w2boostBtn.classList.toggle('empty', st.tank <= 0);
-    if (st.boosting) trail.burst(carPos.clone().addScaledVector(carF.T, -1.9).addScaledVector(carF.U, 0.6), 2, ['#8edcf5', '#f8fcff'], 0.6);
+    // small, quick sparkles low behind the car (big smoke hid the presents); the screen edges glow while boosting
+    if (st.boosting) sparks.burst(carPos.clone().addScaledVector(carF.T, -1.9).addScaledVector(carF.U, 0.35), 2, ['#8edcf5', '#ffd27a', '#ffffff'], 1.2);
+    boostGlow.classList.toggle('on', st.boosting);
     if (!st.air && st.v > 6 && Math.random() < Math.min(1, st.v / 30)) sparks.burst(carPos.clone().addScaledVector(carF.T, -1.2).addScaledVector(carF.R, (Math.random() - 0.5) * 1.4), 1, ['#ffffff', '#e8f6ff'], 1.4);
     if (inRough(st.s) && !st.air) shake = Math.max(shake, 0.06 * (1 - w2.up.susp * 0.08));
     // stopping, or reaching Santa's Village
@@ -3424,7 +3435,7 @@ function openWorlds(focus) {
   travel.idx = focus ?? (world - 1); travel.camX = travel.idx * GAP;
   for (const el of [menuEl, introEl, doneEl, pauseEl, startEl, w2hub, w2res, w2endEl, w2hud, w2pull, w2boostBtn]) el.hidden = true;
   hudEl.hidden = true; hint.hidden = true; pauseBtn.hidden = true; paused = false; clearCover();
-  playing = false; run.boostHeld = false; run.pulling = false;
+  playing = false; run.boostHeld = false; run.pulling = false; boostGlow.classList.remove('on');
   travel.state = 'out'; travel.mode = 'world'; travel.t = 0; travel.freeze = true; travel.H = 0;
   for (const el of [w3menu, w3intro, w3hudEl, w3res]) el.hidden = true; if (world === 3) w3.state = 'idle';
   travel.fogBase = { near: activeScene().fog.near, far: activeScene().fog.far };
