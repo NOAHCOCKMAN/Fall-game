@@ -2256,6 +2256,7 @@ const W2CFG = {
   checkpoint: [0, 300, 700, 1200, 1800],       // one-time bonus for reaching each region
   G: 9.8,
   stopV: 1.5,                                  // a run ends once the car is slower than this
+  crawlV: 6, crawlBrake: 4,                    // below crawlV m/s an extra brake (up to crawlBrake m/s²) ends a run briskly
   jumpCap: 5.5,                                // the most upward speed a ramp can give (m/s), so fast jumps stay low enough to grab presents
   slope: 0.09,                                 // how steeply the whole mountain falls away
   regionMu: [1, 1.08, 1.2, 1.32, 1.42],        // the snow gets a little heavier in each later region
@@ -2543,7 +2544,9 @@ function w2Step(st, dt, ctl) {
     const rp = rampAt(st.s);
     const slope = (trackY(st.s) - trackY(st.s + 1)) - (rp ? rp.H / (rp.s1 - rp.s0) : 0);
     const mu = P.mu * (inRough(st.s) ? P.rough : 1) * W2CFG.regionMu[regionOf(st.s - W2_START)];
-    st.v += (G * slope - mu * G - P.drag * st.v * st.v + push) * dt;
+    // once the car is crawling, a soft brake brings it to a stop in a second or two instead of inching along
+    const brake = st.boosting || rp ? 0 : W2CFG.crawlBrake * clamp((W2CFG.crawlV - st.v) / (W2CFG.crawlV - 2), 0, 1);
+    st.v += (G * slope - mu * G - P.drag * st.v * st.v + push - brake) * dt;
     st.h = rp ? rp.H * (st.s - rp.s0) / (rp.s1 - rp.s0) : 0;
   }
   st.v = Math.max(0, st.v);
@@ -3019,7 +3022,7 @@ function w2Tick(dt) {
     if (inRough(st.s) && !st.air) shake = Math.max(shake, 0.06 * (1 - w2.up.susp * 0.08));
     // stopping, or reaching Santa's Village
     if (m >= W2CFG.T) finishWorld();
-    else if (st.v < W2CFG.stopV) { run.stopT += dt; if (run.stopT > 0.7) { snowPuff(1.2); endRun(); } } else run.stopT = 0;
+    else if (st.v < W2CFG.stopV) { run.stopT += dt; if (run.stopT > 0.4) { snowPuff(1.2); endRun(); } } else run.stopT = 0;
   } else if (run.state === 'finish' && st) {
     run.finT += dt; st.v = Math.max(0, Math.min(st.v * Math.exp(-dt * 0.9), (W2_START + W2CFG.T + 70 - st.s) * 0.9)); st.s += st.v * dt; st.x += (0 - st.x) * Math.min(1, dt * 2); st.h = 0; st.air = false;
     run.fwT -= dt;
