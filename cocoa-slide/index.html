@@ -145,6 +145,15 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 .fbtn:disabled { opacity: .45; box-shadow: none; cursor: default; }
 .fbtn:focus-visible { outline: 3px solid #f4d477; outline-offset: 3px; }
 .ups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.dock { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 8px;
+  padding: 12px max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(rgba(248, 252, 255, .93), rgba(222, 240, 252, .97)); border-top: 2px solid #dce5ee; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 40px rgba(40, 90, 130, .25); }
+.dock .sheethead, .dockrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.docktitle { min-width: 0; text-align: left; } .docktitle h2 { margin: 0; font-size: 26px; line-height: 1; } .docktitle .carname { font-size: 13px; margin-top: 3px; }
+.dock .launch { padding: 14px 28px; flex: none; }
+.dock .ups { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding: 2px 2px 6px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x; }
+.dock .up { flex: 0 0 158px; scroll-snap-align: start; }
+@media (min-width: 1180px) { .dock .ups { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; } .dock .up { flex: none; } }
 .up { background: rgba(255, 255, 255, .78); border: 1.5px solid #dce5ee; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 6px; text-align: left; min-width: 0; }
 .uph { display: flex; align-items: center; gap: 8px; font-size: 15px; } .uph .ic { color: #5ca9d6; display: grid; } .uph .ic svg { width: 22px; height: 22px; }
 .pips { display: flex; gap: 3px; } .pips i { flex: 1; height: 6px; border-radius: 3px; background: #dce5ee; }
@@ -220,6 +229,22 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 .wdots { display: flex; gap: 6px; justify-content: center; } .wdots i { width: 8px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .25); transition: width .3s; } .wdots i.on { background: var(--accent); width: 22px; }
 .whint { margin: 0; font-size: 12px; color: rgba(238, 243, 255, .5); }
 .pill svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }
+.howto { position: fixed; z-index: 9; inset: 0; display: grid; place-items: center; background: rgba(6, 8, 24, .55);
+  padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.howcard { width: min(100%, 460px); max-height: 100%; overflow-y: auto; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+  background: linear-gradient(#5a2c14, #2a1208); color: var(--cream); border: 3px solid rgba(255, 228, 184, .55); box-shadow: 0 20px 60px rgba(0, 0, 0, .5); animation: popin .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.howcard h2 { margin: 0; font-size: 34px; line-height: 1; text-shadow: 0 3px 0 #1a0804; }
+.howcard .eyebrow { color: var(--gold); }
+.howsteps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.howsteps li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 16px; background: rgba(255, 246, 230, .1); font-size: 16px; line-height: 1.35; }
+.howsteps svg { width: 44px; height: 44px; }
+.howgo { border: 0; border-radius: 999px; padding: 14px; font: 700 20px/1 var(--font); cursor: pointer; color: #4a2412; background: radial-gradient(circle at 35% 30%, #ffe08a, var(--gold) 45%, #e08a1e); box-shadow: 0 6px 0 #8a3b0e; }
+.howgo:focus-visible, .whelp:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.howto.w2 .howcard { background: linear-gradient(rgba(248, 252, 255, .97), rgba(222, 240, 252, .98)); color: #183b55; border-color: #dce5ee; }
+.howto.w2 .howcard h2 { text-shadow: 0 2px 0 #fff; } .howto.w2 .eyebrow { color: #5ca9d6; }
+.howto.w2 .howsteps li { background: rgba(255, 255, 255, .8); border: 1.5px solid #dce5ee; }
+.howto.w2 .howgo { color: #fff; background: linear-gradient(#8edcf5, #5ca9d6); box-shadow: 0 5px 0 #2c6f99, 0 0 18px rgba(142, 220, 245, .7); }
+.whelp { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font: 700 14px/1 var(--font); cursor: pointer; padding: 0; vertical-align: 1px; margin-left: 4px; }
 @keyframes popin { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { #play, #hint, .btn.go { animation: none; } }
 </style>
@@ -293,17 +318,17 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 <div id="w2pull" hidden><b>Pull back and let go!</b><span>Drag down anywhere, then release. Pull further for more power.</span><div class="meter"><i id="w2power"></i></div></div>
 <div id="w2banner"></div>
 
-<div id="w2hub" class="sheet frost" hidden>
+<div id="w2hub" class="dock frost" hidden>
   <div class="sheethead">
     <button class="fbtn ghost" id="w2back" type="button">Worlds</button>
     <div class="bal" aria-label="Presents"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#8edcf5" stroke="#2c6f99" stroke-width="1.6"/><rect x="2" y="6" width="20" height="4" rx="1.5" fill="#bdebff" stroke="#2c6f99" stroke-width="1.6"/><path d="M12 6v15" stroke="#f4d477" stroke-width="2.4"/><path d="M12 6c-3-4-7-2-4 0M12 6c3-4 7-2 4 0" fill="none" stroke="#f4d477" stroke-width="1.8"/></svg><b id="w2bal">0</b></div>
   </div>
-  <h2>Frostbound</h2>
-  <p class="carname">Your car: <b id="w2car">Bare Frame</b></p>
+  <div class="dockrow">
+    <div class="docktitle"><h2>Frostbound</h2><p class="carname">Your car: <b id="w2car">Bare Frame</b> · <span id="w2stats"></span></p></div>
+    <button class="fbtn launch" id="w2launch" type="button">Launch</button>
+  </div>
   <div class="map" id="w2map"></div>
-  <p class="w2stats" id="w2stats"></p>
   <div class="ups" id="w2ups"></div>
-  <button class="fbtn launch" id="w2launch" type="button">Launch</button>
 </div>
 
 <div id="w2res" class="sheet frost" hidden>
@@ -323,6 +348,14 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
   </div>
 </div>
 
+<div id="howto" class="howto" hidden>
+  <div class="howcard" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+    <p class="eyebrow" id="howWorld">World 1</p>
+    <h2 id="howTitle">How to play</h2>
+    <ol class="howsteps" id="howSteps"></ol>
+    <button class="howgo" id="howGo" type="button">Got it!</button>
+  </div>
+</div>
 <div id="atmo"></div>
 <div id="worlds" hidden>
   <p class="wtitle">Choose a world</p>
@@ -333,7 +366,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
   <div class="wcard">
     <p class="wnum" id="wNum">WORLD 1</p>
     <h2 id="wName">Cocoa Village</h2>
-    <p class="wtheme" id="wTheme"></p>
+    <p class="wtheme"><span id="wTheme"></span> <button class="whelp" id="wHelp" type="button" aria-label="How to play this world">?</button></p>
     <div class="wprog"><span id="wPct">0% complete</span><div class="wbar"><i id="wBar"></i></div></div>
     <div class="wstats" id="wStats"></div>
     <button class="wplay" id="wPlay" type="button">PLAY WORLD</button>
@@ -1900,6 +1933,7 @@ addEventListener('keydown', e => { if (e.key === 'p' || e.key === 'P' || e.key =
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 function showMenu() {
   if (world === 2) leaveW2();
+  setTimeout(() => firstHowTo(1), 400);
   playing = false; hideAll(); clearCover(); hudEl.hidden = true; hint.hidden = true;
   if (ride && ride.L) newRide(null);
   let html = '';
@@ -1911,7 +1945,7 @@ function showMenu() {
   }
   gridEl.innerHTML = html;
   const total = best.reduce((a, b) => a + b, 0), all3 = best.every(v => v === 3);
-  document.getElementById('world2').innerHTML = all3
+  document.getElementById('world2').innerHTML = (void all3, w2Open())
     ? `<b>World 2: Frostbound is open!</b>${w2.launches ? ` ${fmt(w2.best)} m best · ${fmt(w2.presents)} presents${w2.done ? ' · complete' : ''}` : ' A frozen Christmas wonderland.'}<button class="fbtn w2go" id="w2enter" type="button">Fly to Frostbound</button>`
     : `World 2: Frostbound opens when every level has 3 stars. <b>${total} / ${LEVELS * 3}</b> stars so far.`;
   menuEl.hidden = false; renderSaveNote();
@@ -2138,8 +2172,9 @@ const W2CFG = {
   // each upgrade stat = base + per-level step (frame drag and suspension landing scale down instead)
   phys: { v0: [26, 5.2], drag: [0.00045, 0.06], keep: [0.5, 0.045], mu: [0.28, 0.0195], steer: [3.2, 0.3], tank: [1.0, 0.42], boostAcc: [7, 1.6],
     land: [0.3, 0.085], rough: [2.6, 0.17], jump: [1, 0.06], magnet: [1.2, 0.34] },
+  mult: [1, 1.2, 1.4, 1.6, 1.8, 2, 2.1, 2.25, 2.5, 2.75, 3],   // Present Multiplier: presents earned per run are multiplied by this
   costs: {                                     // cost of level n = base * grow^n (rounded)
-    sling: [115, 1.5], frame: [125, 1.5], wheels: [115, 1.5], boost: [135, 1.49], susp: [125, 1.49], magnet: [90, 1.48],
+    sling: [170, 1.54], frame: [185, 1.54], wheels: [170, 1.54], boost: [195, 1.53], susp: [185, 1.53], magnet: [135, 1.52], mult: [240, 1.57],
   },
 };
 const W2_START = 22;                           // where the slingshot stands on the track
@@ -2150,6 +2185,7 @@ const UPS = [
   { id: 'boost', name: 'Boost', icon: 'boost', what: L => { const s = w2Stats({ ...w2.up, boost: L }); return `${s.tank.toFixed(1)} s of boost, push ${s.boostAcc.toFixed(0)}`; } },
   { id: 'susp', name: 'Suspension', icon: 'spring', what: L => `Lands jumps losing ${Math.round(w2Stats({ ...w2.up, susp: L }).land * 100)}% speed` },
   { id: 'magnet', name: 'Present Magnet', icon: 'magnet', what: L => `Grabs presents ${w2Stats({ ...w2.up, magnet: L }).magnet.toFixed(1)} m away` },
+  { id: 'mult', name: 'Present Multiplier', icon: 'mult', what: L => `×${W2CFG.mult[L]} presents every run` },
 ];
 function w2Stats(up) {
   const p = W2CFG.phys, lin = (k, L) => p[k][0] + p[k][1] * L;
@@ -2165,6 +2201,7 @@ function w2Stats(up) {
     rough: p.rough[0] - up.susp * p.rough[1],      // friction multiplier on rough frozen snow
     jump: lin('jump', up.susp),                    // how high ramps throw you
     magnet: lin('magnet', up.magnet),              // pickup reach (m)
+    mult: W2CFG.mult[up.mult || 0],                // presents earned per run are multiplied by this
   };
 }
 const upCost = (id, lvl) => { const [b, g] = W2CFG.costs[id]; return Math.round(b * Math.pow(g, lvl) / 5) * 5; };
@@ -2173,7 +2210,7 @@ const smooth01 = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
 // ---- saved progress for World 2 (kept apart from World 1's stars)
 const SAVE2 = 'cocoaSlide.world2';
-const freshW2 = () => ({ presents: 0, up: { sling: 0, frame: 0, wheels: 0, boost: 0, susp: 0, magnet: 0 }, best: 0, regions: 1, launches: 0,
+const freshW2 = () => ({ presents: 0, up: { sling: 0, frame: 0, wheels: 0, boost: 0, susp: 0, magnet: 0, mult: 0 }, best: 0, regions: 1, launches: 0,
   collected: 0, distTotal: 0, upgrades: 0, timeMs: 0, done: false, doneMs: 0 });
 function cleanW2(o) {
   const f = freshW2(); if (!o || typeof o !== 'object') return f;
@@ -2456,7 +2493,7 @@ const carMats = {
   flame: new THREE.MeshBasicMaterial({ color: hdr(0x9fe6ff, 3), transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }),
   candy: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3 }),
 };
-const totalUps = up => Object.values(up).reduce((a, b) => a + b, 0);
+const totalUps = up => up.sling + up.frame + up.wheels + up.boost + up.susp + up.magnet;
 const carStage = up => { const t = totalUps(up); return t >= 50 ? 6 : t >= 38 ? 5 : t >= 26 ? 4 : t >= 15 ? 3 : t >= 5 ? 2 : 1; };
 const STAGE_NAMES = ['', 'Bare Frame', 'Basic Sled Car', 'Snow Racer', 'Christmas Racer', 'Festive Holiday Car', 'Christmas Tree Car'];
 function buildCar(up) {
@@ -2534,6 +2571,7 @@ function buildCar(up) {
     const fl = add(new THREE.ConeGeometry(r * 0.9, 1, 12), carMats.flame, x, by + 0.3, 1.3 + len + 0.4, -Math.PI / 2); fl.visible = false; flames.push(fl);
   }
   // present magnet: an antenna with a ring that grows and glows
+  if (up.mult > 0) for (let k = 0; k < Math.ceil(up.mult / 3.4); k++) { const s = 0.2 + up.mult * 0.012; add(new RoundedBoxGeometry(s, s, s, 2, 0.03), carMats.gold, -0.45, by + 0.5 + k * (s + 0.02), -0.95); }
   if (up.magnet > 0) {
     const M2 = up.magnet;
     add(new THREE.CylinderGeometry(0.025, 0.025, 0.7 + M2 * 0.05, 6), carMats.silver, 0.55, by + 0.7, -0.9);
@@ -2694,6 +2732,7 @@ function showHub() {
   for (const c of [...chunks.keys()]) if (c > 12) dropChunk(c);
   for (let c = 0; c < 3; c++) if (!chunks.has(c)) buildChunk(c);
   renderHub(); w2hub.hidden = false;
+  setTimeout(() => firstHowTo(2), 400);
 }
 const ICONS = {
   present: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#8edcf5" stroke="#2c6f99" stroke-width="1.6"/><rect x="2" y="6" width="20" height="4" rx="1.5" fill="#bdebff" stroke="#2c6f99" stroke-width="1.6"/><path d="M12 6v15" stroke="#f4d477" stroke-width="2.4"/><path d="M12 6c-3-4-7-2-4 0M12 6c3-4 7-2 4 0" fill="none" stroke="#f4d477" stroke-width="1.8"/></svg>',
@@ -2702,6 +2741,7 @@ const ICONS = {
   wheel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>',
   boost: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
   spring: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 6l10 3-10 3 10 3-10 3"/></svg>',
+  mult: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="#f4d477" stroke="#b8860b"/><circle cx="15" cy="12" r="6" fill="#f8e3a0" stroke="#b8860b"/><path d="M13 10l4 4M17 10l-4 4" stroke="#8a5a00"/></svg>',
   magnet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 3v9a6 6 0 0 0 12 0V3"/><path d="M6 6h3M15 6h3" stroke="#b83d48"/></svg>',
 };
 const fmt = n => Math.round(n).toLocaleString('en-US');
@@ -2783,13 +2823,13 @@ function bannerRegion(k, first) {
 function endRun() {
   const st = run.st, m = Math.max(0, st.s - W2_START), distBonus = Math.floor(m * W2CFG.distRate);
   const cp = run.newRegions.reduce((a, k) => a + W2CFG.checkpoint[k], 0);
-  const total = st.value + distBonus + cp, record = m > w2.best;
+  const mul = st.P.mult, extra = Math.round((st.value + distBonus) * (mul - 1)), total = st.value + distBonus + extra + cp, record = m > w2.best;
   w2.presents += total; w2.collected += st.value; w2.distTotal += m; if (record) w2.best = Math.round(m);
   saveW2();
   w2hud.hidden = true; w2boostBtn.hidden = true; pauseBtn.hidden = true;
   document.getElementById('w2resTitle').textContent = record ? 'New record!' : 'Run complete';
   document.getElementById('w2resDist').textContent = `${fmt(m)} m`;
-  document.getElementById('w2resRows').innerHTML = [['Presents grabbed', st.value], ['Distance bonus', distBonus], ...(cp ? [['New region bonus', cp]] : [])]
+  document.getElementById('w2resRows').innerHTML = [['Presents grabbed', st.value], ['Distance bonus', distBonus], ...(mul > 1 ? [[`Multiplier ×${mul}`, extra]] : []), ...(cp ? [['New region bonus', cp]] : [])]
     .map(([a, b]) => `<div><span>${a}</span><b>+${fmt(b)}</b></div>`).join('') + `<div class="tot"><span>Total</span><b>${ICONS.present}${fmt(total)}</b></div>`;
   renderMap(document.getElementById('w2resMap'), m);
   run.state = 'result'; w2res.hidden = false;
@@ -2797,7 +2837,7 @@ function endRun() {
 function finishWorld() {
   const st = run.st, m = W2CFG.T;
   const distBonus = Math.floor(m * W2CFG.distRate), cp = run.newRegions.reduce((a, k) => a + W2CFG.checkpoint[k], 0);
-  w2.presents += st.value + distBonus + cp; w2.collected += st.value; w2.distTotal += m; w2.best = Math.max(w2.best, m);
+  w2.presents += Math.round((st.value + distBonus) * st.P.mult) + cp; w2.collected += st.value; w2.distTotal += m; w2.best = Math.max(w2.best, m);
   const first = !w2.done; if (first) { w2.done = true; w2.doneMs = w2.timeMs; }
   saveW2();
   run.state = 'finish'; run.finT = 0; run.fwT = 0; w2hud.hidden = true; w2boostBtn.hidden = true; pauseBtn.hidden = true;
@@ -2902,8 +2942,9 @@ function w2Tick(dt) {
     eyeT = carPos.clone().addScaledVector(carF.T, -(8 + v * 0.05)).addScaledVector(carF.U, 3.3 - (st && st.air ? st.h * 0.4 : 0));
     lookT = carPos.clone().addScaledVector(carF.T, 14).addScaledVector(carF.U, 0.6);
   }
-  const sheetOpen = !w2hub.hidden || !w2res.hidden, W_ = innerWidth, H_ = innerHeight;
+  const sheetOpen = !w2res.hidden, W_ = innerWidth, H_ = innerHeight;
   if (!w2endEl.hidden) camera.setViewOffset(W_, H_, 0, H_ * 0.3, W_, H_);
+  else if (!w2hub.hidden) { const dh = w2hub.offsetHeight / H_; camera.setViewOffset(W_, H_, 0, H_ * dh * 0.5, W_, H_); }
   else if (sheetOpen) { if (W_ >= H_) camera.setViewOffset(W_, H_, W_ * 0.22, 0, W_, H_); else camera.setViewOffset(W_, H_, 0, H_ * 0.3, W_, H_); } else camera.clearViewOffset();
   const k = run.snapCam ? 1 : Math.min(1, dt * 5); run.snapCam = false;
   eye.lerp(eyeT, k); look.lerp(lookT, k);
@@ -2970,7 +3011,7 @@ function w2Pace(opts = {}) {
     }
     const m = Math.max(0, st.s - W2_START), reg = regionOf(Math.min(m, W2CFG.T - 1));
     let cp = 0; for (let k = regions; k <= reg; k++) cp += W2CFG.checkpoint[k]; sim.regions = Math.max(regions, reg + 1);
-    const earned = st.value + Math.floor(Math.min(m, W2CFG.T) * W2CFG.distRate) + cp;
+    const earned = Math.round((st.value + Math.floor(Math.min(m, W2CFG.T) * W2CFG.distRate)) * st.P.mult) + cp;
     sim.presents += earned; time += st.t + (opts.overhead ?? 24);
     let bought = 0;
     for (;;) { let bestId = null, bestC = Infinity; for (const u of UPS) { const L = sim.up[u.id]; if (L < 10) { const c = upCost(u.id, L); if (c < bestC) { bestC = c; bestId = u.id; } } } if (!bestId || bestC > sim.presents) break; sim.presents -= bestC; sim.up[bestId]++; bought++; }
@@ -3168,7 +3209,7 @@ function ensurePlanets() {
 // ---- the world map screen
 const worldsEl = document.getElementById('worlds'), atmoEl = document.getElementById('atmo');
 const glabels = [document.getElementById('glabel1'), document.getElementById('glabel2')];
-const w2Open = () => best.every(v => v === 3);
+const w2Open = () => true;   // World 2 is open to everyone (it used to need 3 stars on every World 1 level)
 const WORLDS = [
   { num: 'WORLD 1', name: 'Cocoa Village', theme: 'A cozy night ride down a glowing hot chocolate slide, past marshmallow friends and twinkling cabins.', accent: '#ffc070', atmo: 'radial-gradient(circle at 50% 55%, #ffe2b8 0%, #c79060 35%, #3a2350 75%, #120a24 100%)' },
   { num: 'WORLD 2', name: 'Frostbound: Christmas Wonderland', theme: 'Launch your car from a Christmas slingshot across a frozen wonderland and build it into a Christmas tree car.', accent: '#bdebff', atmo: 'radial-gradient(circle at 50% 55%, #ffffff 0%, #dff6ff 40%, #8edcf5 75%, #3a6f99 100%)' },
@@ -3197,6 +3238,33 @@ function renderWorldCard() {
   document.querySelectorAll('#wDots i').forEach((d, k) => d.classList.toggle('on', k === i));
   glabels[1].classList.toggle('locked', !w2Open());
 }
+// ---- How to Play: shown the first time you enter each world, and from the "?" on the world map
+const HOWTO = {
+  1: { world: 'World 1 · Cocoa Village', steps: [
+    ['<svg viewBox="0 0 48 48" fill="none" stroke="#ffc94a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h32M14 17l-7 7 7 7M34 17l7 7-7 7"/></svg>', 'Touch the screen and slide your finger left or right to steer down the chocolate slide.'],
+    ['<svg viewBox="0 0 48 48"><path d="M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z" fill="#ffc94a" stroke="#8a3b0e" stroke-width="2.5" stroke-linejoin="round"/></svg>', 'Grab treats: stars, gingerbread men, presents and candy canes. The big golden star is worth 3.'],
+    ['<svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="28" rx="8" fill="#eef4ff" stroke="#9fb3d8" stroke-width="2.5"/><path d="M15 22l7 3M33 22l-7 3M18 33c3-3 9-3 12 0" stroke="#1a0c08" stroke-width="3" fill="none" stroke-linecap="round"/></svg>', 'Steer around the grumpy snow blocks. Bumping one knocks 3 treats out of your mug.'],
+    ['<svg viewBox="0 0 48 48"><g fill="#ffc94a" stroke="#8a3b0e" stroke-width="2" stroke-linejoin="round"><path d="M10 22l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M24 14l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M38 22l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></g></svg>', 'Each level shows how many treats you need for 1, 2 or 3 stars. Earn enough stars to unlock the next level.'],
+  ] },
+  2: { world: 'World 2 · Frostbound', steps: [
+    ['<svg viewBox="0 0 48 48" fill="none" stroke="#5ca9d6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v28M14 24l10 10 10-10"/><path d="M10 42h28" stroke="#b83d48"/></svg>', 'Drag down anywhere to pull back the Christmas slingshot, then let go to launch. Pull further for more power.'],
+    ['<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#8edcf5" stroke="#2c6f99" stroke-width="2.5"/><path d="M26 10L15 27h8l-2 11 11-17h-8z" fill="#fff"/></svg>', 'Slide your finger to steer. Hold the Boost button to speed up, especially going uphill.'],
+    ['<svg viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="24" rx="3" fill="#8edcf5" stroke="#2c6f99" stroke-width="2.5"/><rect x="6" y="12" width="36" height="8" rx="2" fill="#bdebff" stroke="#2c6f99" stroke-width="2.5"/><path d="M24 12v30" stroke="#f4d477" stroke-width="4"/></svg>', 'Grab presents, jump the snow ramps and dodge the ice blocks. Golden presents are worth the most.'],
+    ['<svg viewBox="0 0 48 48" fill="none" stroke="#5ca9d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40V28M20 40V20M32 40V12M44 40V6"/><path d="M6 40h40" stroke="#183b55"/></svg>', 'Spend presents on upgrades to go further each time, and turn your car into a Christmas tree car on the way to Santa\'s Village.'],
+  ] },
+};
+const howEl = document.getElementById('howto');
+let howSeen = (() => { try { return JSON.parse(localStorage.getItem('cocoaSlide.howto')) || {}; } catch (e) { return {}; } })();
+function showHowTo(w) {
+  const H = HOWTO[w]; howEl.classList.toggle('w2', w === 2);
+  document.getElementById('howWorld').textContent = H.world;
+  document.getElementById('howSteps').innerHTML = H.steps.map(([ic, t]) => `<li>${ic}<span>${t}</span></li>`).join('');
+  howEl.hidden = false; document.getElementById('howGo').focus();
+  howSeen[w] = true; try { localStorage.setItem('cocoaSlide.howto', JSON.stringify(howSeen)); } catch (e) {}
+}
+function firstHowTo(w) { if (!howSeen[w] && travel.state === 'none' && world === w && howEl.hidden) showHowTo(w); }
+document.getElementById('howGo').addEventListener('click', () => { howEl.hidden = true; });
+document.getElementById('wHelp').addEventListener('click', () => showHowTo(travel.idx + 1));
 const travel = { state: 'none', mode: 'world', t: 0, H: 0, idx: 0, camX: 0, drag: 0, dragging: false, x0: 0, target: 1, freeze: false, fogBase: null, wheel: 0 };
 const spaceT = { time: 0 };
 const _tv = new THREE.Vector3(), _sp = new THREE.Vector3(), _sl = new THREE.Vector3();
