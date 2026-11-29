@@ -4138,8 +4138,8 @@ const W4LEVELS = [[3, 9594, 13, 8], [4, 9913, 18, 13], [4, 10267, 26, 18], [5, 1
 
 // ---- the treats, painted with cute faces (Christmas set, or an everyday set for the basic look)
 const W4NAMES = () => XMAS
-  ? ['Gumdrop', 'Peppermint', 'Gingerbread Man', 'Sugar Cookie', 'Cupcake', 'Candy Cane Wreath', 'Ornament', 'Present', 'Snowman', 'Christmas Tree', 'Santa']
-  : ['Gumdrop', 'Mint', 'Jelly Donut', 'Sugar Cookie', 'Cupcake', 'Lollipop', 'Beach Ball', 'Gift Box', 'Ice Cream', 'Birthday Cake', 'Sunny'];
+  ? ['Gumdrop', 'Marshmallow', 'Gingerbread Man', 'Sugar Cookie', 'Cupcake', 'Candy Cane Wreath', 'Ornament', 'Present', 'Snowman', 'Christmas Tree', 'Santa']
+  : ['Gumdrop', 'Marshmallow', 'Jelly Donut', 'Sugar Cookie', 'Cupcake', 'Lollipop', 'Beach Ball', 'Gift Box', 'Ice Cream', 'Birthday Cake', 'Sunny'];
 function w4Face(g, R, o = {}) {
   const ey = (o.y ?? 0.02) * R, ex = (o.sep ?? 0.3) * R, er = (o.eye ?? 0.12) * R;
   g.fillStyle = 'rgba(255,110,140,.45)'; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * ex * 1.45, ey + er * 1.6, er * 1.25, er * 0.75, 0, 0, 7); g.fill(); }
@@ -4162,10 +4162,11 @@ function w4Art(g, t, R) {
   const dots = (n, cols, rad, area = 0.8) => { for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * R * area; g.fillStyle = cols[i % cols.length]; g.beginPath(); g.arc(Math.cos(a) * d, Math.sin(a) * d, rad * R, 0, 7); g.fill(); } };
   switch (t) {
     case 0: w4Ball(g, R, X ? '#ff8a9a' : '#8af0e4', X ? '#e8344a' : '#2bb3a8', X ? '#9a1428' : '#16736b'); dots(14, ['rgba(255,255,255,.7)'], 0.05); w4Shine(g, R); w4Face(g, R); w4Outline(g, R, X ? '#7a1020' : '#0f5550'); break;
-    case 1: {
-      g.fillStyle = '#fffaf6'; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill();
-      g.fillStyle = X ? '#e8344a' : '#3cb371'; for (let k = 0; k < 8; k += 2) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R, k * Math.PI / 4 + 0.2, (k + 1) * Math.PI / 4 + 0.2); g.closePath(); g.fill(); }
-      g.fillStyle = '#fffaf6'; g.beginPath(); g.arc(0, 0, R * 0.55, 0, 7); g.fill(); w4Shine(g, R); w4Face(g, R, { eye: 0.11 }); w4Outline(g, R, X ? '#b8202e' : '#2a7a4a'); break; }
+    case 1: {                                   // a fluffy marshmallow
+      w4Ball(g, R, '#ffffff', X ? '#fdf2ee' : '#fff0f8', X ? '#e8cfc6' : '#f0c8e0');
+      g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.ellipse(0, -R * 0.55, R * 0.7, R * 0.22, 0, 0, 7); g.fill();
+      g.fillStyle = X ? 'rgba(255,170,150,.18)' : 'rgba(255,150,200,.2)'; g.beginPath(); g.ellipse(0, R * 0.65, R * 0.75, R * 0.2, 0, 0, 7); g.fill();
+      w4Shine(g, R); w4Face(g, R, { eye: 0.11 }); w4Outline(g, R, X ? '#d8b8ac' : '#e0a8c8'); break; }
     case 2: if (X) {
       w4Ball(g, R, '#e6a868', '#c47e3e', '#8a5020');
       g.strokeStyle = '#fff'; g.lineWidth = R * 0.07; g.setLineDash([R * 0.12, R * 0.1]); g.beginPath(); g.arc(0, 0, R * 0.82, 0, 7); g.stroke(); g.setLineDash([]);
