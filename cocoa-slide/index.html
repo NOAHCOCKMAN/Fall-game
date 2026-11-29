@@ -4230,20 +4230,58 @@ function makeW4Tex() {
   w4tex.aurora.wrapS = THREE.RepeatWrapping;
   w4tex.moon = canvasTex(256, 256, (g, w, h) => { const gr = g.createRadialGradient(110, 110, 10, 128, 128, 120); gr.addColorStop(0, '#fffbe8'); gr.addColorStop(0.8, '#e8e2c8'); gr.addColorStop(1, '#c8c0a0'); g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.fill(); g.fillStyle = 'rgba(170,160,130,.35)'; for (const [x, y, r] of [[90, 150, 22], [160, 90, 16], [150, 170, 12], [80, 90, 10]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } });
 }
-// ---- the flyer: Rudolph (Christmas look) or a snowy owl (basic look)
-function makeOwl() {
-  const g = new THREE.Group(), mw = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.8 }), mb = new THREE.MeshStandardMaterial({ color: 0xb8a890, roughness: 0.8 });
-  const body = new THREE.Mesh(new THREE.SphereGeometry(0.62, 16, 12), mw); body.scale.set(1.1, 1, 0.95); g.add(body);
-  for (let k = 0; k < 9; k++) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 4), mb); const a = k * 2.3; sp.position.set(Math.cos(a) * 0.4 - 0.1, Math.sin(a) * 0.35 - 0.1, 0.55); g.add(sp); }
-  for (const z of [-0.22, 0.22]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: 0.3 })); e.position.set(0.42, 0.25, z); g.add(e); const p = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), new THREE.MeshStandardMaterial({ color: 0x111111 })); p.position.set(0.55, 0.26, z); g.add(p); }
-  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.2, 6), new THREE.MeshStandardMaterial({ color: 0x8a6a30 })); beak.position.set(0.6, 0.08, 0); beak.rotation.z = -Math.PI / 2; g.add(beak);
-  const wings = [];
-  for (const z of [-1, 1]) { const piv = new THREE.Group(); piv.position.set(0, 0.15, z * 0.5); g.add(piv); const w = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 8), mb); w.scale.set(0.9, 0.18, 1.1); w.position.z = z * 0.45; piv.add(w); wings.push({ piv, z }); }
-  return { g, wings, legs: [] };
+// ---- the flyer
+// the flyer is a flat sticker: a cartoon reindeer (or a snowy owl in the basic look) with a white sticker edge, in two poses
+function w4StickerFrame(owl, pose) {
+  const W = 512, H = 384, art = document.createElement('canvas'); art.width = W; art.height = H; const g = art.getContext('2d');
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const ell = (x, y, rx, ry, col, rot = 0) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); g.fill(); };
+  const limb = (x0, y0, x1, y1, w, col, hoof) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); if (hoof) ell(x1, y1, w * 0.62, w * 0.5, hoof); };
+  if (!owl) {
+    const BR = '#a0663a', LT = '#e6c08e', DK = '#6a3e1e', a = pose ? 0.35 : -0.15;
+    // legs: stretched out front and back, swapping between two poses for a gallop
+    limb(300, 240, 300 + Math.cos(a) * 80, 250 + Math.sin(a + 0.6) * 60, 22, DK, '#3a2410'); limb(275, 245, 275 + Math.cos(a + 0.3) * 70, 255 + Math.sin(a + 1) * 55, 22, BR, '#3a2410');
+    limb(175, 235, 175 - Math.cos(-a) * 80, 250 + Math.sin(-a + 0.6) * 55, 22, DK, '#3a2410'); limb(200, 240, 200 - Math.cos(-a + 0.3) * 72, 258 + Math.sin(-a + 1) * 50, 22, BR, '#3a2410');
+    ell(120, 180, 22, 18, LT);                                   // tail
+    ell(235, 200, 125, 64, BR); ell(240, 228, 92, 30, LT);        // body and belly
+    g.fillStyle = BR; g.beginPath(); g.moveTo(300, 165); g.quadraticCurveTo(345, 140, 365, 105); g.lineTo(395, 135); g.quadraticCurveTo(360, 200, 320, 225); g.fill();   // neck
+    g.strokeStyle = '#d0243a'; g.lineWidth = 18; g.beginPath(); g.moveTo(330, 150); g.quadraticCurveTo(352, 175, 372, 158); g.stroke();   // collar
+    ell(357, 178, 15, 15, '#f2c14e'); ell(357, 183, 5, 4, '#8a5a0e');                                                                    // bell
+    // antlers
+    g.strokeStyle = '#c8955a'; g.lineWidth = 15;
+    for (const [x0, y0, pts] of [[372, 80, [[350, 40], [318, 18]]], [392, 78, [[400, 36], [388, 8]]]]) { g.beginPath(); g.moveTo(x0, y0); for (const [x, y] of pts) g.lineTo(x, y); g.stroke(); }
+    g.lineWidth = 11; for (const [x0, y0, x1, y1] of [[352, 42, 372, 20], [338, 30, 330, 6], [399, 40, 422, 24], [396, 22, 412, 2]]) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+    ell(385, 112, 58, 46, BR, 0.15);                              // head
+    ell(350, 88, 24, 12, BR, -0.6); ell(350, 88, 14, 6, '#e8a0a0', -0.6);   // ear
+    ell(437, 132, 36, 28, '#c4895a', 0.1);                        // snout
+    const glow = g.createRadialGradient(470, 128, 4, 470, 128, 44); glow.addColorStop(0, 'rgba(255,60,60,.75)'); glow.addColorStop(1, 'rgba(255,60,60,0)'); g.fillStyle = glow; g.fillRect(420, 80, 100, 100);
+    ell(470, 128, 18, 17, '#ff2a2a'); ell(464, 121, 6, 5, 'rgba(255,255,255,.85)');   // the famous red nose
+    ell(398, 103, 9, 11, '#1a0e08'); ell(401, 99, 3.5, 3.5, '#fff');                   // eye
+    ell(412, 130, 12, 7, 'rgba(255,120,140,.5)');                                     // blush
+    g.strokeStyle = '#3a2410'; g.lineWidth = 4; g.beginPath(); g.arc(446, 146, 12, 0.3, 1.6); g.stroke();   // smile
+  } else {
+    const W1 = '#fbf8f2', SP = '#b8a890', wing = pose ? -0.5 : 0.35;
+    ell(250, 200, 120, 105, W1);                                                          // body
+    for (let k = 0; k < 14; k++) ell(190 + (k % 5) * 30, 215 + Math.floor(k / 5) * 26, 7, 5, SP);
+    g.save(); g.translate(215, 175); g.rotate(wing); ell(-70, -10, 95, 42, '#e9e2d4', -0.25); for (let k = 0; k < 4; k++) ell(-120 + k * 28, -10, 9, 6, SP); g.restore();   // wing
+    ell(320, 150, 26, 28, '#ffd23f'); ell(372, 150, 24, 26, '#ffd23f'); ell(326, 152, 12, 14, '#1a1a1a'); ell(374, 152, 11, 13, '#1a1a1a'); ell(330, 146, 4, 4, '#fff'); ell(378, 146, 4, 4, '#fff');
+    g.fillStyle = '#8a6a30'; g.beginPath(); g.moveTo(345, 170); g.lineTo(362, 172); g.lineTo(352, 192); g.fill();   // beak
+    ell(300, 95, 18, 26, W1, -0.5); ell(395, 98, 16, 24, W1, 0.5);                                                // ear tufts
+    ell(230, 302, 14, 10, '#c8a060'); ell(270, 304, 14, 10, '#c8a060');                                            // feet
+  }
+  // the sticker: a thick white edge and a soft shadow behind the art
+  const out = document.createElement('canvas'); out.width = W; out.height = H; const o = out.getContext('2d');
+  const edge = document.createElement('canvas'); edge.width = W; edge.height = H; const e = edge.getContext('2d');
+  for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2; e.drawImage(art, Math.cos(a) * 12, Math.sin(a) * 12); }
+  e.globalCompositeOperation = 'source-in'; e.fillStyle = '#ffffff'; e.fillRect(0, 0, W, H);
+  o.shadowColor = 'rgba(0,0,0,.35)'; o.shadowBlur = 14; o.shadowOffsetY = 6; o.drawImage(edge, 0, 0); o.shadowColor = 'transparent'; o.drawImage(art, 0, 0);
+  const t = new THREE.CanvasTexture(out); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 function makeFlyer() {
-  if (XMAS) { const r = makeReindeer(true); r.g.scale.setScalar(0.8); const inner = new THREE.Group(); inner.add(r.g); r.g.position.set(-0.15, -1.3 * 0.8, 0); return { g: inner, legs: r.legs, wings: [] }; }
-  const o = makeOwl(); o.g.scale.setScalar(1.15); return o;
+  const owl = !XMAS, frames = [w4StickerFrame(owl, 0), w4StickerFrame(owl, 1)];
+  const mat = new THREE.MeshBasicMaterial({ map: frames[0], color: 0xd2d2d2, transparent: true, depthWrite: false, fog: false, toneMapped: false });   // a touch under white so the glow effect doesn't wash it out
+  const g = new THREE.Group(), card = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.55), mat); card.position.set(owl ? -0.1 : -0.3, owl ? 0.05 : 0.18, 0.3); g.add(card);
+  return { g, card, mat, frames, legs: [], wings: [] };
 }
 // ---- obstacles
 const w4mats = {};
@@ -4281,7 +4319,7 @@ const w4 = { state: 'idle', L: 1, lev: null, t: 0, st: { x: 0, y: 6, vy: 0 }, ho
 function clearW4() { while (w4root.children.length) w4root.remove(w4root.children[0]); while (w4sky.children.length) w4sky.remove(w4sky.children[0]); w4.gates = []; w4.starM = []; w4.flakeM = []; }
 function buildW4(cfg) {
   clearW4(); makeW4Tex(); w4Mats();
-  const lev = genW4(cfg); w4.lev = lev; const r = rng(cfg.seed + 5);
+  const lev = genW4(cfg); lev.xmas = XMAS; w4.lev = lev; const r = rng(cfg.seed + 5);
   w4scene.background.set(XMAS ? 0x0a1030 : 0x101a3a); w4scene.fog.color.set(w4scene.background);
   // sky: stars, moon, northern lights
   const sp = [], N = 900; for (let i = 0; i < N; i++) sp.push((r() - 0.3) * (lev.end + 200), 4 + r() * 70, -60 - r() * 40);
@@ -4357,8 +4395,8 @@ function w4Tick(dt) {
     w4.t += dt; w4.inv = Math.max(0, w4.inv - dt);
     w4Fly(w4.st, dt, w4.hold, cfg.speed);
     const h = w4Hit(lev, w4.st.x, w4.st.y, w4.t); if (h) w4Hurt(h); if (w4.st.y < W4F.R) { w4.st.y = W4F.R; w4.st.vy = Math.max(w4.st.vy, 2); }
-    lev.flakes.forEach((f, i) => { if (!f.got && Math.abs(f.x - w4.st.x) < 0.8 && Math.abs(f.y - w4.st.y) < 0.9) { f.got = true; w4.flakes++; w4.flakeM[i].visible = false; if (ctx) chime(freq(['E6', 'G6', 'C7'][w4.flakes % 3]), ctx.currentTime, 0.05, 0.4, sfxBus); } });
-    lev.stars.forEach((s, i) => { const g = lev.gates[s.gi]; if (!s.got && Math.abs(s.x - w4.st.x) < 0.8 && Math.abs(w4GapY(g, w4.t) + s.off - w4.st.y) < 0.9) { s.got = true; w4.stars++; w4.starM[i].visible = false; sparks.burst(new THREE.Vector3(s.x, w4.st.y, 0.5), 70, ['#ffd27a', '#ffffff', '#ff6070'], 5); sfxFanfare(); renderW4Hud(); } });
+    lev.flakes.forEach((f, i) => { if (!f.got && Math.hypot(f.x - w4.st.x, f.y - w4.st.y) < 1.2) { f.got = true; w4.flakes++; w4.flakeM[i].visible = false; if (ctx) chime(freq(['E6', 'G6', 'C7'][w4.flakes % 3]), ctx.currentTime, 0.05, 0.4, sfxBus); } });
+    lev.stars.forEach((s, i) => { const g = lev.gates[s.gi]; if (!s.got && Math.hypot(s.x - w4.st.x, w4GapY(g, w4.t) + s.off - w4.st.y) < 1.45) { s.got = true; w4.stars++; w4.starM[i].visible = false; sparks.burst(new THREE.Vector3(s.x, w4.st.y, 0.5), 70, ['#ffd27a', '#ffffff', '#ff6070'], 5); sfxFanfare(); renderW4Hud(); } });
     if (w4.st.x >= lev.end - 4) { w4.state = 'won'; w4.endT = 0; sfxFanfare(); sparks.burst(new THREE.Vector3(w4.st.x, w4.st.y, 0), 160, ['#ffd27a', '#5fdc8a', '#8edcf5', '#ff4d5e', '#ffffff'], 7); }
   } else if (w4.preview) { w4.t += dt; w4Fly(w4.st, dt, w4Bot(lev, w4.st, w4.t, cfg.speed * 0.8), cfg.speed * 0.8); if (w4.st.x > lev.end - 8) { w4.st.x = 0; w4.st.y = 6; } }
   else { w4.t += dt; if (w4.state === 'won') { w4.st.x += cfg.speed * dt; w4.st.y += (6 - w4.st.y) * Math.min(1, dt * 2); } else if (w4.state === 'dead') { w4.st.vy -= 12 * dt; w4.st.y = Math.max(0.3, w4.st.y + w4.st.vy * dt); } }
@@ -4370,10 +4408,9 @@ function w4Tick(dt) {
   w4.finish.rotation.x = Math.sin(w4.t) * 0.1;
   // the flyer: gallops (Rudolph) or flaps (owl) faster while climbing
   const f = w4.flyer, st = w4.st;
-  f.g.position.set(st.x, st.y, 0); f.g.rotation.z = clamp(st.vy * 0.07, -0.45, 0.4);
-  const beat = w4.t * (w4.hold ? 14 : 7);
-  f.legs.forEach((l, k) => { l.rotation.z = Math.sin(beat + (k < 2 ? 0 : Math.PI)) * 0.8; });
-  f.wings.forEach(w => { w.piv.rotation.x = w.z * Math.sin(beat) * 0.7; });
+  // the sticker tips up when climbing and down when gliding, and gallops (or flaps) faster while you hold
+  f.g.position.set(st.x, st.y + (w4.hold ? 0 : Math.sin(w4.t * 5) * 0.06), 0); f.g.rotation.z += (clamp(st.vy * 0.08, -0.5, 0.45) - f.g.rotation.z) * Math.min(1, dt * 10);
+  const fr = ((w4.t * (w4.hold ? 9 : 4)) | 0) % 2; if (f.mat.map !== f.frames[fr]) { f.mat.map = f.frames[fr]; f.mat.needsUpdate = true; }
   f.g.visible = !(w4.inv > 0 && ((w4.t * 12) | 0) % 2);
   // camera: side view, wider on tall phone screens
   // show about two gates ahead on any screen: a phone held upright needs the camera further back
@@ -4430,7 +4467,7 @@ document.getElementById('w4grid').addEventListener('click', e => { const b = e.t
 document.getElementById('w4worlds').addEventListener('click', () => openWorlds(3));
 function showW4Intro(L) {
   w4.L = L; w4menu.hidden = true; w4res.hidden = true;
-  if (!w4.lev || w4.lev.cfg.L !== L) buildW4(w4Cfg(L));
+  if (!w4.lev || w4.lev.cfg.L !== L || w4.lev.xmas !== XMAS) buildW4(w4Cfg(L));
   w4Reset(); w4.preview = true;
   document.getElementById('w4introTitle').textContent = `Level ${L}`;
   document.getElementById('w4goals').innerHTML = GOALS4().map((g, k) => `<div class="goal ${k === 0 ? 'need' : ''}"><span class="s">${filled(1)}</span><span>${g}</span></div>`).join('');
@@ -4440,7 +4477,7 @@ document.getElementById('w4introMenu').addEventListener('click', () => showW4Men
 document.getElementById('w4go').addEventListener('click', () => { startAudio(); w4StartLevel(w4.L); });
 function w4StartLevel(L) {
   w4.L = L; for (const el of [w4menu, w4intro, w4res, pauseEl]) el.hidden = true; paused = false;
-  if (!w4.lev || w4.lev.cfg.L !== L) buildW4(w4Cfg(L));
+  if (!w4.lev || w4.lev.cfg.L !== L || w4.lev.xmas !== XMAS) buildW4(w4Cfg(L));
   w4Reset(); w4.preview = false; w4.state = 'play'; renderW4Hud(); w4hudEl.hidden = false; pauseBtn.hidden = false; sfxWhee();
 }
 function renderW4Hud() {
