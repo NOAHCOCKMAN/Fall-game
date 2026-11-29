@@ -151,12 +151,12 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 .dock .sheethead, .dockrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .docktitle { min-width: 0; text-align: left; } .docktitle h2 { margin: 0; font-size: 26px; line-height: 1; } .docktitle .carname { font-size: 13px; margin-top: 3px; }
 .dock .launch { padding: 14px 28px; flex: none; }
-.dock .ups { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding: 2px; }
+.dock .ups { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; padding: 2px; }
 .dock .up { min-width: 0; }
 .up .sn, .up .ulv { display: none; } .up .ulv { margin: 0; font-size: 12px; color: #3c6a88; min-height: 0; font-variant-numeric: tabular-nums; }
 @media (min-width: 761px) and (max-width: 1100px) { .dock .up .nm, .dock .up .ds { display: none; } .dock .up .sn, .dock .up .ulv { display: block; } .dock .up { text-align: center; align-items: center; } .dock .up .uph { flex-direction: column; gap: 2px; } }
 @media (max-width: 760px) {
-  .dock .ups { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .dock .ups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .dock .up { padding: 6px 4px; gap: 4px; border-radius: 12px; text-align: center; align-items: center; }
   .dock .up .uph { flex-direction: column; gap: 2px; font-size: 12px; } .dock .up .nm, .dock .up .ds { display: none; } .dock .up .sn, .dock .up .ulv { display: block; }
   .dock .up .ulv { font-size: 10.5px; line-height: 1.2; } .dock .up .pips { width: 100%; gap: 1.5px; } .dock .up .pips i { height: 4px; }
@@ -2195,7 +2195,6 @@ const UPS = [
   { id: 'wheels', name: 'Wheels', icon: 'wheel', short: 'Wheels', val: L => `${Math.round((1 - w2Stats({ ...w2.up, wheels: L }).mu / W2CFG.phys.mu[0]) * 100)}% easier`, what: L => `Rolls ${Math.round((1 - w2Stats({ ...w2.up, wheels: L }).mu / W2CFG.phys.mu[0]) * 100)}% easier on ice` },
   { id: 'boost', name: 'Boost', icon: 'boost', short: 'Boost', val: L => `${w2Stats({ ...w2.up, boost: L }).tank.toFixed(1)} s`, what: L => { const s = w2Stats({ ...w2.up, boost: L }); return `${s.tank.toFixed(1)} s of boost, push ${s.boostAcc.toFixed(0)}`; } },
   { id: 'susp', name: 'Suspension', icon: 'spring', short: 'Springs', val: L => `lose ${Math.round(w2Stats({ ...w2.up, susp: L }).land * 100)}%`, what: L => `Lands jumps losing ${Math.round(w2Stats({ ...w2.up, susp: L }).land * 100)}% speed` },
-  { id: 'magnet', name: 'Present Magnet', icon: 'magnet', short: 'Magnet', val: L => `${w2Stats({ ...w2.up, magnet: L }).magnet.toFixed(1)} m`, what: L => `Grabs presents ${w2Stats({ ...w2.up, magnet: L }).magnet.toFixed(1)} m away` },
   { id: 'mult', name: 'Present Multiplier', icon: 'mult', short: 'Presents ×', val: L => `×${W2CFG.mult[L]}`, what: L => `×${W2CFG.mult[L]} presents every run` },
 ];
 function w2Stats(up) {
@@ -2211,7 +2210,7 @@ function w2Stats(up) {
     land: p.land[0] * (1 - up.susp * p.land[1]),   // share of speed lost landing a jump
     rough: p.rough[0] - up.susp * p.rough[1],      // friction multiplier on rough frozen snow
     jump: lin('jump', up.susp),                    // how high ramps throw you
-    magnet: lin('magnet', up.magnet),              // pickup reach (m)
+    magnet: p.magnet[0],                           // pickup reach (m): the same for every car
     mult: W2CFG.mult[up.mult || 0],                // presents earned per run are multiplied by this
   };
 }
@@ -2228,6 +2227,7 @@ function cleanW2(o) {
   for (const k of Object.keys(f)) if (k !== 'up' && typeof o[k] === typeof f[k]) f[k] = o[k];
   if (o.up && typeof o.up === 'object') for (const k of Object.keys(f.up)) f.up[k] = clamp(o.up[k] | 0, 0, 10);
   f.presents = Math.max(0, Math.floor(f.presents)); f.regions = clamp(f.regions | 0, 1, 5);
+  if (f.up.magnet > 0) { for (let L = 0; L < f.up.magnet; L++) f.presents += upCost('magnet', L); f.upgrades = Math.max(0, f.upgrades - f.up.magnet); f.up.magnet = 0; }   // Present Magnet was removed: refund it
   return f;
 }
 const w2Score = o => o.upgrades * 1e6 + o.launches * 10 + (o.done ? 5 : 0);
@@ -2505,8 +2505,8 @@ const carMats = {
   flame: new THREE.MeshBasicMaterial({ color: hdr(0x9fe6ff, 3), transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }),
   candy: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3 }),
 };
-const totalUps = up => up.sling + up.frame + up.wheels + up.boost + up.susp + up.magnet;
-const carStage = up => { const t = totalUps(up); return t >= 50 ? 6 : t >= 38 ? 5 : t >= 26 ? 4 : t >= 15 ? 3 : t >= 5 ? 2 : 1; };
+const totalUps = up => up.sling + up.frame + up.wheels + up.boost + up.susp;
+const carStage = up => { const t = totalUps(up); return t >= 42 ? 6 : t >= 32 ? 5 : t >= 22 ? 4 : t >= 12 ? 3 : t >= 4 ? 2 : 1; };
 const STAGE_NAMES = ['', 'Bare Frame', 'Basic Sled Car', 'Snow Racer', 'Christmas Racer', 'Festive Holiday Car', 'Christmas Tree Car'];
 function buildCar(up) {
   const g = new THREE.Group(), stage = carStage(up), add = (geo, mat, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); g.add(m); return m; };
@@ -2584,7 +2584,7 @@ function buildCar(up) {
   }
   // present magnet: an antenna with a ring that grows and glows
   if (up.mult > 0) for (let k = 0; k < Math.ceil(up.mult / 3.4); k++) { const s = 0.2 + up.mult * 0.012; add(new RoundedBoxGeometry(s, s, s, 2, 0.03), carMats.gold, -0.45, by + 0.5 + k * (s + 0.02), -0.95); }
-  if (up.magnet > 0) {
+  if (false) {   // the Present Magnet upgrade was removed
     const M2 = up.magnet;
     add(new THREE.CylinderGeometry(0.025, 0.025, 0.7 + M2 * 0.05, 6), carMats.silver, 0.55, by + 0.7, -0.9);
     const ring = add(new THREE.TorusGeometry(0.16 + M2 * 0.025, 0.035, 8, 22), M2 >= 6 ? new THREE.MeshBasicMaterial({ color: hdr(0x8edcf5, 2) }) : carMats.gold, 0.55, by + 1.1 + M2 * 0.025, -0.9, 0, Math.PI / 2);
