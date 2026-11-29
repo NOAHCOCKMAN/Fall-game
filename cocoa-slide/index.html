@@ -280,34 +280,6 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 #boostGlow.on { opacity: 1; animation: boostPulse .5s ease-in-out infinite alternate; }
 @keyframes boostPulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
 @media (prefers-reduced-motion: reduce) { #boostGlow.on { animation: none; } }
-/* World 4 · Candy Cane Dash: bright candy pink, mint and lemon on snow */
-.w4p { background: radial-gradient(ellipse at 50% 40%, rgba(255, 140, 190, .4), rgba(40, 10, 40, .86)); }
-.w4p h2 { text-shadow: 0 5px 0 #a8204e, 0 0 40px rgba(255, 170, 210, .5); }
-.w4p .lv { background: linear-gradient(#ff7aa8, #d8306a); border-color: rgba(255, 255, 255, .8); box-shadow: 0 4px 0 #6a1030; }
-#w4hud { position: fixed; z-index: 2; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;
-  padding: 6px 14px; border-radius: 999px; background: rgba(200, 40, 90, .62); border: 2px solid rgba(255, 255, 255, .6); white-space: nowrap; }
-#w4hud .lvl { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
-#w4hud .hearts { display: flex; gap: 2px; } #w4hud .hearts svg { width: 22px; height: 22px; fill: #ff4d5e; stroke: #fff; stroke-width: 1.5; } #w4hud .hearts svg.off { fill: rgba(255, 255, 255, .2); stroke: rgba(255, 255, 255, .5); }
-#w4hud .bells { display: flex; align-items: center; gap: 3px; font-size: 19px; font-variant-numeric: tabular-nums; } #w4hud .bells svg { width: 24px; height: 24px; }
-.w4bank { margin: 0; font-weight: 700; color: #ffd23f; }
-.w4shop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 460px); }
-.w4buy { display: flex; flex-direction: column; gap: 3px; align-items: center; padding: 10px 6px; border-radius: 16px; border: 2px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .14); color: #fff; font: 600 12px/1.2 var(--font); cursor: pointer; text-align: center; }
-.w4buy b { font-size: 14px; } .w4buy em { font-style: normal; font-weight: 700; color: #ffd23f; } .w4buy:disabled { opacity: .5; cursor: default; } .w4buy:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.howto.w4 .howcard { background: linear-gradient(#e0407a, #7a1840); border-color: rgba(255, 220, 236, .7); } .howto.w4 .eyebrow { color: #ffe17a; }
-.w4mapbar { width: min(100%, 460px); border-color: rgba(255, 255, 255, .6); } .w4mapbar .seg { background: rgba(255, 255, 255, .25); color: rgba(255, 255, 255, .8); } .w4mapbar .seg.on { background: linear-gradient(#ffd0e4, #ff9ec7); color: #6a1030; } .w4mapbar .seg.on:last-of-type { background: linear-gradient(#fff3c0, #ffd23f); }
-.w4lab { margin: 4px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
-.w4starts, .w4extras { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: min(100%, 460px); }
-.w4start { border: 2px solid #fff; border-radius: 999px; padding: 11px 18px; font: 700 15px/1.1 var(--font); color: #fff; background: rgba(255, 255, 255, .16); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.w4start.go { font-size: 20px; padding: 14px 30px; color: #6a1030; background: radial-gradient(circle at 35% 30%, #fff3c0, #ffd23f 50%, #f0a020); border-color: #fff6d8; box-shadow: 0 5px 0 #a8204e, 0 0 24px rgba(255, 210, 63, .5); }
-.w4start.fun { background: linear-gradient(#b8f04a, #6cc020); box-shadow: 0 4px 0 #3a7a10; } .w4start small { font-size: 11px; font-weight: 600; opacity: .9; }
-.w4start:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.w4bellcount { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 14px; border-radius: 16px; background: rgba(255, 255, 255, .14); border: 2px solid rgba(255, 214, 120, .7); }
-.w4bellcount b { color: #ffd23f; font-size: 18px; } .w4bellcount small { font-size: 11px; }
-#w4hud { flex-direction: column; gap: 4px; border-radius: 18px; padding: 8px 14px; min-width: 230px; }
-.w4bar { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .3); overflow: hidden; } .w4bar i { display: block; height: 100%; width: 0; background: #ffd23f; }
-.w4row { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .w4row > b { font-size: 20px; font-variant-numeric: tabular-nums; color: #fff; }
-.w4rows { display: grid; gap: 6px; width: min(100%, 340px); } .w4rows div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 14px; border-radius: 12px; background: rgba(255, 255, 255, .12); font-size: 16px; } .w4rows span:empty { display: none; } .w4rows div:has(span:empty) { justify-content: center; }
-#glabel4 b { color: #ff9ec7; } #worlds[data-world="4"] .wplay { color: #5a0a2a; }
 @keyframes popin { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { #play, #hint, .btn.go { animation: none; } }
 </style>
@@ -449,36 +421,6 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
   </div>
 </div>
 
-<div id="w4menu" class="panel w4p" hidden>
-  <div class="topbar">
-    <button class="pill" id="w4worlds" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Worlds</button>
-    <button class="pill themeBtn" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 11h-4l4 7H5l4-7H5z"/><path d="M12 20v2"/></svg><span>Christmas look</span></button>
-  </div>
-  <h2 id="w4title">Candy Cane Dash</h2>
-  <p class="sub" id="w4goal"></p>
-  <div class="map w4mapbar" id="w4map"></div>
-  <p class="w4lab">Start from</p>
-  <div class="w4starts" id="w4starts"></div>
-  <p class="w4lab">Extras, just for fun</p>
-  <div class="w4extras" id="w4extras"></div>
-  <p class="w4bank">Coins: <b id="w4bal">0</b></p>
-  <div class="w4shop" id="w4shop"></div>
-</div>
-<div id="w4hud" hidden aria-live="polite">
-  <div class="w4bar"><i id="w4fill"></i></div>
-  <div class="w4row"><b id="w4dist">0 m</b><span class="hearts" id="w4hearts"></span><span class="bells"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffd23f" stroke="#b8860b" stroke-width="2"/><path d="M12 7l1.5 3.2 3.4.4-2.5 2.3.7 3.4L12 14.6 8.9 16.3l.7-3.4-2.5-2.3 3.4-.4z" fill="#fff6c8"/></svg><b id="w4coins">0</b></span></div>
-</div>
-<div id="w4res" class="panel w4p" hidden>
-  <h2 id="w4resTitle">Nice run!</h2>
-  <p class="bigscore" id="w4resDist">0 m</p>
-  <div class="map w4mapbar" id="w4resMap"></div>
-  <div class="w4rows" id="w4resRows"></div>
-  <div class="row">
-    <button class="btn" id="w4toMenu" type="button" aria-label="World 4 menu"><svg viewBox="0 0 48 48" fill="#4a2412" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="27" y="6" width="15" height="15" rx="4"/><rect x="6" y="27" width="15" height="15" rx="4"/><rect x="27" y="27" width="15" height="15" rx="4"/></svg></button>
-    <button class="btn go" id="w4again" type="button" aria-label="Run again"><svg viewBox="0 0 48 48" fill="none" stroke="#4a2412" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M36 6v10H26"/></svg></button>
-  </div>
-</div>
-
 <div id="howto" class="howto" hidden>
   <div class="howcard" role="dialog" aria-modal="true" aria-labelledby="howTitle">
     <p class="eyebrow" id="howWorld">World 1</p>
@@ -494,7 +436,6 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
   <div class="glabel" id="glabel1" hidden><b>WORLD 1</b><span>Cocoa Village</span></div>
   <div class="glabel" id="glabel2" hidden><b>WORLD 2</b><span>FROSTBOUND: CHRISTMAS WONDERLAND</span><em>Locked</em></div>
   <div class="glabel" id="glabel3" hidden><b>WORLD 3</b><span>SANTA'S WORKSHOP</span><em>Locked</em></div>
-  <div class="glabel" id="glabel4" hidden><b>WORLD 4</b><span>CANDY CANE DASH</span><em>Locked</em></div>
   <button class="wnav" id="wPrev" type="button" aria-label="Previous world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="wnav" id="wNext" type="button" aria-label="Next world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="wcard">
@@ -504,7 +445,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
     <div class="wprog"><span id="wPct">0% complete</span><div class="wbar"><i id="wBar"></i></div></div>
     <div class="wstats" id="wStats"></div>
     <button class="wplay" id="wPlay" type="button">PLAY WORLD</button>
-    <div class="wdots" id="wDots"><i></i><i></i><i></i><i></i></div>
+    <div class="wdots" id="wDots"><i></i><i></i><i></i></div>
     <p class="whint">Swipe or use the arrows to switch worlds</p>
   </div>
 </div>
@@ -1888,7 +1829,7 @@ document.getElementById('play').addEventListener('click', () => {
   startAudio();
   started = true; startEl.hidden = true; muteEl.hidden = false;
   let lastW = 1; try { lastW = +localStorage.getItem('cocoaSlide.lastWorld') || 1; } catch (e) {}
-  if (lastW === 2 && w2Open()) enterW2(); else if (lastW === 3 && w3Open()) { enterW3(); showW3Menu(); } else if (lastW === 4 && w4Open()) { enterW4(); showW4Menu(); } else showMenu();
+  if (lastW === 2 && w2Open()) enterW2(); else if (lastW === 3 && w3Open()) { enterW3(); showW3Menu(); } else showMenu();
   try { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el)?.catch?.(() => {}); } catch (e) {}
   try { navigator.wakeLock?.request('screen').catch(() => {}); } catch (e) {}
   sfxWhee(); perf.t = 0; perf.n = 0; perf.sum = 0;
@@ -2032,7 +1973,7 @@ let best = (() => { try { const a = JSON.parse(localStorage.getItem(SAVE)); if (
 const W3L = 12, SAVE3 = 'cocoaSlide.world3';
 let best3 = (() => { try { const a = JSON.parse(localStorage.getItem(SAVE3)); if (Array.isArray(a) && a.length === W3L) return a.map(v => Math.max(0, Math.min(3, v | 0))); } catch (e) {} return Array(W3L).fill(0); })();
 const cloud = { ref: null, state: 'checking' };
-const cloudDoc = () => ({ world1: best.slice(), world2: W2M[1], world2b: W2M[2], world3: best3.slice(), world4bank: w4bank, updated: Date.now() });
+const cloudDoc = () => ({ world1: best.slice(), world2: W2M[1], world2b: W2M[2], world3: best3.slice(), updated: Date.now() });
 const saveLocal = () => { try { localStorage.setItem(SAVE, JSON.stringify(best)); } catch (e) {} };
 const saveBest = () => { saveLocal(); if (cloud.ref) cloud.ref.set(cloudDoc()).catch(() => { cloud.state = 'device'; renderSaveNote(); }); };
 function renderSaveNote() {
@@ -2061,9 +2002,6 @@ function renderSaveNote() {
     const saved3 = snap.exists ? snap.data().world3 : null;
     if (Array.isArray(saved3)) { let ch3 = false; for (let i = 0; i < W3L; i++) { const v = Math.max(0, Math.min(3, saved3[i] | 0)); if (v > best3[i]) { best3[i] = v; ch3 = true; } else if (best3[i] > v) cloudBehind = true; } if (ch3) try { localStorage.setItem(SAVE3, JSON.stringify(best3)); } catch (e) {} }
     else if (best3.some(v => v > 0)) cloudBehind = true;
-    const bank = snap.exists ? snap.data().world4bank : null;
-    if (bank) { const cb = cleanW4Bank(bank); if (w4Score(cb) > w4Score(w4bank)) { w4bank = cb; try { localStorage.setItem(SAVE4B, JSON.stringify(w4bank)); } catch (e) {} } else if (w4Score(w4bank) > w4Score(cb)) cloudBehind = true; }
-    else if (w4bank.runs > 0) cloudBehind = true;
     cloud.ref = ref; cloud.state = 'cloud';
     if (changed) { saveLocal(); if (!menuEl.hidden) showMenu(); }
     if (cloudBehind) await ref.set(cloudDoc());
@@ -2080,22 +2018,22 @@ const pauseEl = document.getElementById('pause'), pauseBtn = document.getElement
 let paused = false;
 function hideAll() { for (const el of [menuEl, introEl, doneEl, pauseEl]) el.hidden = true; paused = false; pauseBtn.hidden = true; }
 function pauseGame() {
-  const w2run = world === 2 && run.state === 'run', w3run = world === 3 && w3.state === 'play', w4run = world === 4 && w4.state === 'play';
-  if (paused || (!w2run && !w3run && !w4run && (!playing || phase !== 'ride'))) return;
+  const w2run = world === 2 && run.state === 'run', w3run = world === 3 && w3.state === 'play';
+  if (paused || (!w2run && !w3run && (!playing || phase !== 'ride'))) return;
   paused = true; pauseBtn.hidden = true; hint.hidden = true; run.boostHeld = false; boostGlow.classList.remove('on');
-  document.getElementById('pauseInfo').textContent = w4run ? `${w4.mode === 'endless' ? 'Endless Dash' : W4NAME()} · ${Math.floor(w4.st.s)} m · ${w4.coins} coins` : w3run ? `Level ${w3.L} · ${w3.bells} of 3 bells` : w2run ? `${fmt(run.st.s - W2_START)} m · ${fmt(run.st.value)} presents so far` : `Level ${current} · ${rideScore} treats so far`;
+  document.getElementById('pauseInfo').textContent = w3run ? `Level ${w3.L} · ${w3.bells} of 3 bells` : w2run ? `${fmt(run.st.s - W2_START)} m · ${fmt(run.st.value)} presents so far` : `Level ${current} · ${rideScore} treats so far`;
   document.getElementById('pauseMenuLabel').textContent = w2run ? 'Garage' : 'Levels';
   pauseEl.hidden = false; document.getElementById('pauseResume').focus();
 }
 function resumeGame() { if (!paused) return; paused = false; pauseEl.hidden = true; pauseBtn.hidden = false; last = performance.now(); }
 pauseBtn.addEventListener('click', pauseGame);
 document.getElementById('pauseResume').addEventListener('click', resumeGame);
-document.getElementById('pauseRestart').addEventListener('click', () => { startAudio(); if (world === 4) w4StartRun(w4.mode, w4.startReg); else if (world === 3) w3StartLevel(w3.L); else if (world === 2) { paused = false; pauseEl.hidden = true; startAim(); } else startLevel(current); });
-document.getElementById('pauseMenu').addEventListener('click', () => { if (world === 4) { paused = false; pauseEl.hidden = true; showW4Menu(); } else if (world === 3) { paused = false; pauseEl.hidden = true; showW3Menu(); } else if (world === 2) { paused = false; pauseEl.hidden = true; showHub(); } else showMenu(); });
+document.getElementById('pauseRestart').addEventListener('click', () => { startAudio(); if (world === 3) w3StartLevel(w3.L); else if (world === 2) { paused = false; pauseEl.hidden = true; startAim(); } else startLevel(current); });
+document.getElementById('pauseMenu').addEventListener('click', () => { if (world === 3) { paused = false; pauseEl.hidden = true; showW3Menu(); } else if (world === 2) { paused = false; pauseEl.hidden = true; showHub(); } else showMenu(); });
 addEventListener('keydown', e => { if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { if (paused) resumeGame(); else pauseGame(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 function showMenu() {
-  if (world === 2) leaveW2(); else if (world === 3) leaveW3(); else if (world === 4) leaveW4();
+  if (world === 2) leaveW2(); else if (world === 3) leaveW3();
   setTimeout(() => firstHowTo(1), 400);
   playing = false; hideAll(); clearCover(); hudEl.hidden = true; hint.hidden = true;
   if (ride && ride.L) newRide(null);
@@ -2200,7 +2138,6 @@ function tick(now) {
   if (travelStep(rdt)) { requestAnimationFrame(tick); return; }
   if (world === 2) { w2Tick(dt); requestAnimationFrame(tick); return; }
   if (world === 3) { w3Tick(dt); requestAnimationFrame(tick); return; }
-  if (world === 4) { w4Tick(dt); requestAnimationFrame(tick); return; }
   // steering
   if (keys.ArrowLeft || keys.a) { targetX = Math.max(-MAXX, targetX - 9 * dt); touched = true; }
   if (keys.ArrowRight || keys.d) { targetX = Math.min(MAXX, targetX + 9 * dt); touched = true; }
@@ -3383,8 +3320,8 @@ function paintPlanet(theme) {
   const TW = 2048, TH = 1024, mk = () => { const c = document.createElement('canvas'); c.width = TW; c.height = TH; return c; };
   const base = mk(), lit = mk(), rough = mk(), bump = mk();
   const gb = base.getContext('2d'), gl = lit.getContext('2d'), gr = rough.getContext('2d'), gh = bump.getContext('2d');
-  const r = rng([0, 1201, 2203, 3307, 4409][theme]), w1 = theme === 1, w3 = theme === 3, w4 = theme === 4;
-  gb.fillStyle = w4 ? '#ffc8dc' : w3 ? '#c23a3e' : w1 ? '#e2d9e6' : '#f6fbff'; gb.fillRect(0, 0, TW, TH);
+  const r = rng([0, 1201, 2203, 3307][theme]), w1 = theme === 1, w3 = theme === 3;
+  gb.fillStyle = w3 ? '#c23a3e' : w1 ? '#e2d9e6' : '#f6fbff'; gb.fillRect(0, 0, TW, TH);
   gl.fillStyle = '#000'; gl.fillRect(0, 0, TW, TH);
   gr.fillStyle = '#e0e0e0'; gr.fillRect(0, 0, TW, TH);
   gh.fillStyle = '#404040'; gh.fillRect(0, 0, TW, TH);
@@ -3397,35 +3334,35 @@ function paintPlanet(theme) {
     for (const off of [-1, 0, 1]) { g.save(); g.translate((u + off) * TW, v * TH); g.scale(sx, 1); const q = g.createRadialGradient(0, 0, 0, 0, 0, rad * TH); stops.forEach(([o, c]) => q.addColorStop(o, c)); g.fillStyle = q; g.fillRect(-rad * TH, -rad * TH, rad * TH * 2, rad * TH * 2); g.restore(); }
   };
   // gentle snow shading
-  for (let i = 0; i < 260; i++) blob(gb, r(), 0.1 + r() * 0.8, 0.01 + r() * 0.05, w4 ? (r() < 0.5 ? '#ffe0ec' : '#f8b0cc') : w3 ? (r() < 0.5 ? '#a82a32' : '#d85a4e') : w1 ? (r() < 0.5 ? '#d2c6da' : '#efe8ee') : (r() < 0.5 ? '#dcefff' : '#ffffff'), 0.35);
+  for (let i = 0; i < 260; i++) blob(gb, r(), 0.1 + r() * 0.8, 0.01 + r() * 0.05, w3 ? (r() < 0.5 ? '#a82a32' : '#d85a4e') : w1 ? (r() < 0.5 ? '#d2c6da' : '#efe8ee') : (r() < 0.5 ? '#dcefff' : '#ffffff'), 0.35);
   const feat = { forests: [], villages: [], lakes: [], peaks: [], path: [] };
   const lat = () => 0.22 + r() * 0.56;
   for (let i = 0; i < 9; i++) {                           // lakes: cocoa in World 1, frozen blue in World 2
     const u = r(), v = lat(), rad = 0.03 + r() * 0.04; feat.lakes.push([u, v, rad]);
-    grad(gb, u, v, rad * 1.25, w4 ? [[0, '#5ad8b0'], [0.6, '#7de8c0'], [0.85, '#c8f6e4'], [1, 'rgba(255,200,220,0)']] : w3 ? [[0, '#1d8a82'], [0.6, '#2bb3a8'], [0.85, '#7fd8cf'], [1, 'rgba(194,58,62,0)']] : w1 ? [[0, '#3c1a0a'], [0.7, '#5a2a12'], [0.85, '#8a5a3a'], [1, 'rgba(226,217,230,0)']] : [[0, '#5ca9d6'], [0.55, '#8edcf5'], [0.82, '#bdebff'], [1, 'rgba(246,251,255,0)']]);
+    grad(gb, u, v, rad * 1.25, w3 ? [[0, '#1d8a82'], [0.6, '#2bb3a8'], [0.85, '#7fd8cf'], [1, 'rgba(194,58,62,0)']] : w1 ? [[0, '#3c1a0a'], [0.7, '#5a2a12'], [0.85, '#8a5a3a'], [1, 'rgba(226,217,230,0)']] : [[0, '#5ca9d6'], [0.55, '#8edcf5'], [0.82, '#bdebff'], [1, 'rgba(246,251,255,0)']]);
     blob(gr, u, v, rad, '#141414');
   }
   for (let i = 0; i < 26; i++) {                          // mountain ranges
     const u = r(), v = 0.12 + r() * 0.76, rad = 0.018 + r() * 0.03; feat.peaks.push([u, v, rad]);
-    grad(gb, u, v, rad * 1.6, w4 ? [[0, '#ffffff'], [0.4, '#fff6d8'], [0.7, '#ffe17a'], [1, 'rgba(255,225,122,0)']] : w3 ? [[0, '#fff4c8'], [0.4, '#f2c14e'], [0.7, '#b8862a'], [1, 'rgba(184,134,42,0)']] : w1 ? [[0, '#ffffff'], [0.35, '#f1ebe6'], [0.55, '#7a5038'], [0.85, '#5a3a28'], [1, 'rgba(90,58,40,0)']] : [[0, '#ffffff'], [0.4, '#e8f6ff'], [0.65, '#a9cbe2'], [1, 'rgba(169,203,226,0)']]);
+    grad(gb, u, v, rad * 1.6, w3 ? [[0, '#fff4c8'], [0.4, '#f2c14e'], [0.7, '#b8862a'], [1, 'rgba(184,134,42,0)']] : w1 ? [[0, '#ffffff'], [0.35, '#f1ebe6'], [0.55, '#7a5038'], [0.85, '#5a3a28'], [1, 'rgba(90,58,40,0)']] : [[0, '#ffffff'], [0.4, '#e8f6ff'], [0.65, '#a9cbe2'], [1, 'rgba(169,203,226,0)']]);
     grad(gh, u, v, rad * 1.6, [[0, '#ffffff'], [1, 'rgba(64,64,64,0)']]);
   }
   for (let i = 0; i < 22; i++) {                          // forests
     const u = r(), v = lat(), rad = 0.03 + r() * 0.05; feat.forests.push([u, v, rad]);
-    for (let k = 0; k < 90; k++) { const a = r() * 6.28, d = Math.sqrt(r()) * rad; blob(gb, u + Math.cos(a) * d / 2, v + Math.sin(a) * d, 0.0035 + r() * 0.003, w4 ? '#2f9e55' : w3 ? '#1e6b4f' : w1 ? '#1f3a2a' : '#164d37', 0.85); }
+    for (let k = 0; k < 90; k++) { const a = r() * 6.28, d = Math.sqrt(r()) * rad; blob(gb, u + Math.cos(a) * d / 2, v + Math.sin(a) * d, 0.0035 + r() * 0.003, w3 ? '#1e6b4f' : w1 ? '#1f3a2a' : '#164d37', 0.85); }
   }
   for (let i = 0; i < 14; i++) {                          // villages twinkle on the night side
     const u = r(), v = lat(); feat.villages.push([u, v]);
-    for (let k = 0; k < 26; k++) { const a = r() * 6.28, d = r() * 0.025; blob(gl, u + Math.cos(a) * d / 2, v + Math.sin(a) * d, 0.0018 + r() * 0.0015, w4 ? ['#ffd27a', '#ffc070', '#ff4d5e'][k % 3] : w3 ? ['#ffd27a', '#ffffff', '#7dff8a'][k % 3] : w1 ? '#ffc070' : ['#f4d477', '#b83d48', '#8edcf5'][k % 3]); }
-    grad(gl, u, v, 0.03, [[0, w4 ? 'rgba(255,200,120,.4)' : w3 ? 'rgba(255,210,122,.35)' : w1 ? 'rgba(255,170,80,.35)' : 'rgba(244,212,119,.3)'], [1, 'rgba(0,0,0,0)']]);
+    for (let k = 0; k < 26; k++) { const a = r() * 6.28, d = r() * 0.025; blob(gl, u + Math.cos(a) * d / 2, v + Math.sin(a) * d, 0.0018 + r() * 0.0015, w3 ? ['#ffd27a', '#ffffff', '#7dff8a'][k % 3] : w1 ? '#ffc070' : ['#f4d477', '#b83d48', '#8edcf5'][k % 3]); }
+    grad(gl, u, v, 0.03, [[0, w3 ? 'rgba(255,210,122,.35)' : w1 ? 'rgba(255,170,80,.35)' : 'rgba(244,212,119,.3)'], [1, 'rgba(0,0,0,0)']]);
   }
   // the slide winds around the whole planet
   for (let k = 0; k <= 600; k++) { const u = k / 600, v = 0.5 + 0.11 * Math.sin(u * Math.PI * 6) + 0.04 * Math.sin(u * Math.PI * 14 + 1); feat.path.push([u, v]); }
-  for (const [g, col, wdt] of [[gb, w4 ? '#ff4d6a' : w3 ? '#f2c14e' : w1 ? '#5a2a12' : '#8edcf5', 0.007], [gr, '#202020', 0.007]]) {
+  for (const [g, col, wdt] of [[gb, w3 ? '#f2c14e' : w1 ? '#5a2a12' : '#8edcf5', 0.007], [gr, '#202020', 0.007]]) {
     g.strokeStyle = col; g.lineWidth = wdt * TH; g.lineCap = 'round'; g.beginPath();
     feat.path.forEach(([u, v], i) => { const x = u * TW, y = v * TH; i && Math.abs(u - feat.path[i - 1][0]) < 0.5 ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
   }
-  for (let k = 0; k < 600; k += 3) { const [u, v] = feat.path[k]; blob(gl, u, v - 0.006, 0.0016, w4 ? '#ffffff' : w3 ? '#ffffff' : w1 ? '#ffd49a' : (k % 2 ? '#f4d477' : '#dff6ff')); blob(gl, u, v + 0.006, 0.0016, w4 ? '#ffd27a' : w3 ? '#ffd27a' : w1 ? '#ffd49a' : '#dff6ff'); }
+  for (let k = 0; k < 600; k += 3) { const [u, v] = feat.path[k]; blob(gl, u, v - 0.006, 0.0016, w3 ? '#ffffff' : w1 ? '#ffd49a' : (k % 2 ? '#f4d477' : '#dff6ff')); blob(gl, u, v + 0.006, 0.0016, w3 ? '#ffd27a' : w1 ? '#ffd49a' : '#dff6ff'); }
   const tex = c => { const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t; };
   const map = tex(base); map.colorSpace = THREE.SRGBColorSpace; const lights = tex(lit); lights.colorSpace = THREE.SRGBColorSpace;
   return { map, lights, rough: tex(rough), bump: tex(bump), feat };
@@ -3441,7 +3378,7 @@ function instOn(group, kindName, mats, colors) {           // copy one of the wo
   }
 }
 function buildPlanet(theme) {
-  const g = new THREE.Group(), w1 = theme === 1, w3 = theme === 3, w4 = theme === 4, P = paintPlanet(theme), r = rng(theme * 777);
+  const g = new THREE.Group(), w1 = theme === 1, w3 = theme === 3, P = paintPlanet(theme), r = rng(theme * 777);
   const surf = new THREE.Mesh(new THREE.SphereGeometry(GR, 160, 100), new THREE.MeshStandardMaterial({
     map: P.map, emissiveMap: P.lights, emissive: new THREE.Color(1, 1, 1), emissiveIntensity: w1 ? 1.6 : 1.1, roughnessMap: P.rough, roughness: 1, bumpMap: P.bump, bumpScale: 2, metalness: 0 }));
   if (w1) surf.material.color.set(0xcdbedb);   // World 1 keeps its night-time mood
@@ -3450,7 +3387,7 @@ function buildPlanet(theme) {
   const onSurf = (d, s, yaw = r() * 6.28, sink = 0.02) => { const q = new THREE.Quaternion().setFromUnitVectors(UP, d); q.multiply(new THREE.Quaternion().setFromAxisAngle(UP, yaw)); return new THREE.Matrix4().compose(d.clone().multiplyScalar(GR - sink), q, new THREE.Vector3(s, s, s)); };
   const around = (u, v, rad) => { const a = r() * 6.28, d = Math.sqrt(r()) * rad; return dir(u + Math.cos(a) * d / 2 / Math.max(0.3, Math.sin(v * Math.PI)), clamp(v + Math.sin(a) * d, 0.04, 0.96)); };
   // mountains
-  const mtn = bake([[new THREE.ConeGeometry(1, 1, 9), w4 ? '#ffe17a' : w3 ? '#d9a640' : w1 ? '#5a3a28' : '#a9cbe2', M(0, 0.5)], [new THREE.ConeGeometry(0.46, 0.42, 9), w1 ? SNOW : '#f8fcff', M(0, 0.8)]]);
+  const mtn = bake([[new THREE.ConeGeometry(1, 1, 9), w3 ? '#d9a640' : w1 ? '#5a3a28' : '#a9cbe2', M(0, 0.5)], [new THREE.ConeGeometry(0.46, 0.42, 9), w1 ? SNOW : '#f8fcff', M(0, 0.8)]]);
   const peaks = new THREE.InstancedMesh(mtn, snowVC, 220); let pn = 0;
   for (const [u, v, rad] of P.feat.peaks) for (let k = 0; k < 7 && pn < 220; k++) {
     const s = (0.35 + r() * 0.5) * (1 - k * 0.06), d = around(u, v, rad);
@@ -3471,7 +3408,7 @@ function buildPlanet(theme) {
   // the winding slide, with its lights
   const pts = P.feat.path.filter((_, i) => i % 4 === 0).map(([u, v]) => dir(u, v).multiplyScalar(GR + 0.03));
   const curve = new THREE.CatmullRomCurve3(pts, true);
-  const slide = new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.12, 8, true), w4 ? new THREE.MeshPhysicalMaterial({ color: 0xff4d6a, roughness: 0.2, clearcoat: 1 }) : w3 ? new THREE.MeshPhysicalMaterial({ color: 0xf2c14e, metalness: 0.6, roughness: 0.25, clearcoat: 1 }) : w1 ? new THREE.MeshPhysicalMaterial({ color: 0x5a2a12, roughness: 0.2, clearcoat: 1 }) : new THREE.MeshPhysicalMaterial({ color: 0x8edcf5, roughness: 0.08, clearcoat: 1, emissive: 0x1a4a66 }));
+  const slide = new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.12, 8, true), w3 ? new THREE.MeshPhysicalMaterial({ color: 0xf2c14e, metalness: 0.6, roughness: 0.25, clearcoat: 1 }) : w1 ? new THREE.MeshPhysicalMaterial({ color: 0x5a2a12, roughness: 0.2, clearcoat: 1 }) : new THREE.MeshPhysicalMaterial({ color: 0x8edcf5, roughness: 0.08, clearcoat: 1, emissive: 0x1a4a66 }));
   slide.castShadow = true; g.add(slide);
   const bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 4), new THREE.MeshBasicMaterial({ color: w1 ? hdr(0xffd49a, 3) : hdr(0xdff6ff, 3) }), 480);
   for (let i = 0; i < 240; i++) { const t = i / 240, p = curve.getPointAt(t), tg = curve.getTangentAt(t), side = new THREE.Vector3().crossVectors(tg, p.clone().normalize()).normalize(); for (const s of [-1, 1]) bulbs.setMatrixAt(i * 2 + (s > 0 ? 1 : 0), new THREE.Matrix4().makeTranslation(p.x + side.x * 0.14 * s, p.y + side.y * 0.14 * s, p.z + side.z * 0.14 * s)); }
@@ -3484,11 +3421,6 @@ function buildPlanet(theme) {
     const mm = new THREE.InstancedMesh(mallowBodyGeo, mallowMat, 60);
     for (let i = 0; i < 60; i++) { const t = i / 60, p = curve.getPointAt(t), tg = curve.getTangentAt(t), side = new THREE.Vector3().crossVectors(tg, p.clone().normalize()).normalize().multiplyScalar(i % 2 ? 0.32 : -0.32); mm.setMatrixAt(i, onSurf(p.clone().add(side).normalize(), 0.09)); }
     mm.castShadow = true; g.add(mm); void mallows;
-  } else if (w4) {
-    // the night-flight planet: sleepy towns with lit windows and glowing trees
-    const houses = [], lamps = [], trees = [];
-    for (const [u, v] of P.feat.villages) { for (let k = 0; k < 6; k++) houses.push(onSurf(around(u, v, 0.025), 0.05 + r() * 0.02)); for (let k = 0; k < 3; k++) lamps.push(onSurf(around(u, v, 0.03), 0.05)); trees.push(onSurf(around(u, v, 0.02), 0.08)); }
-    instOn(g, 'cabin', houses); instOn(g, 'lamp', lamps); instOn(g, 'litTree', trees);
   } else if (w3) {
     // the workshop planet: piles of presents, candy canes and shiny ornaments around glowing workshops
     const gifts = [], giftC = [], canes = [], orn = [], ornC = [];
@@ -3510,14 +3442,14 @@ function buildPlanet(theme) {
     vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform vec3 c; uniform float p; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float d = dot(vN, vV); float f = pow(clamp(1.0 - abs(d), 0.0, 1.0), p); gl_FragColor = vec4(c * f * k, f); }',
   });
-  const rim = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.012, 64, 40), glowMat(w4 ? 0xffb0d0 : w3 ? 0xff8a6a : w1 ? 0xffb46a : 0xbdebff, 2.6, w1 ? 1.1 : 1.5, THREE.FrontSide)); g.add(rim);
+  const rim = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.012, 64, 40), glowMat(w3 ? 0xff8a6a : w1 ? 0xffb46a : 0xbdebff, 2.6, w1 ? 1.1 : 1.5, THREE.FrontSide)); g.add(rim);
   const halo = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.16, 64, 40), new THREE.ShaderMaterial({
-    uniforms: { c: { value: new THREE.Color(w4 ? 0xff9ec7 : w3 ? 0xff5a4a : w1 ? 0x9a6cff : 0x9fe6ff) }, k: { value: w1 ? 1.0 : 1.4 } }, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { c: { value: new THREE.Color(w3 ? 0xff5a4a : w1 ? 0x9a6cff : 0x9fe6ff) }, k: { value: w1 ? 1.0 : 1.4 } }, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform vec3 c; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(clamp(dot(vN, vV) + 0.55, 0.0, 1.0), 5.0); gl_FragColor = vec4(c * f * k, f); }',
   })); g.add(halo);
   // World 2 has its own little snowfall
-  if (!w1 && !w3 && !w4) {
+  if (!w1 && !w3) {
     const N = 700, pos = new Float32Array(N * 3), rr = rng(4);
     for (let i = 0; i < N; i++) { const d = dirFromUV(rr(), rr()).multiplyScalar(GR * (1.04 + rr() * 0.45)); pos.set([d.x, d.y, d.z], i * 3); }
     const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -3532,22 +3464,20 @@ const lat01 = r => 0.25 + r() * 0.5;
 let planetsBuilt = false;
 function ensurePlanets() {
   if (planetsBuilt) return; planetsBuilt = true;
-  for (const t of [1, 2, 3, 4]) { const p = buildPlanet(t); p.holder.position.set((t - 1) * GAP, 0, 0); planets.push(p); }
+  for (const t of [1, 2, 3]) { const p = buildPlanet(t); p.holder.position.set((t - 1) * GAP, 0, 0); planets.push(p); }
   applyTheme();
 }
 
 // ---- the world map screen
 const worldsEl = document.getElementById('worlds'), atmoEl = document.getElementById('atmo');
-const glabels = [document.getElementById('glabel1'), document.getElementById('glabel2'), document.getElementById('glabel3'), document.getElementById('glabel4')];
+const glabels = [document.getElementById('glabel1'), document.getElementById('glabel2'), document.getElementById('glabel3')];
 const w2Open = () => true;
-const w3Open = () => !!W2M[1].done;   // World 3 opens once World 2 is finished
-const w4Open = () => best3.every(v => v >= 1);   // World 4 opens once every World 3 level is finished   // World 2 is open to everyone (it used to need 3 stars on every World 1 level)
+const w3Open = () => !!W2M[1].done;   // World 3 opens once World 2 is finished   // World 2 is open to everyone (it used to need 3 stars on every World 1 level)
 let WORLDS = [];
 const worldList = () => [
   { num: 'WORLD 1', name: 'Cocoa Village', theme: 'A cozy night ride down a glowing hot chocolate slide, past marshmallow friends and twinkling cabins.', accent: '#ffc070', atmo: 'radial-gradient(circle at 50% 55%, #ffe2b8 0%, #c79060 35%, #3a2350 75%, #120a24 100%)' },
   { num: 'WORLD 2', name: XMAS ? 'Frostbound: Christmas Wonderland' : 'Frostbound: Winter Wonderland', theme: XMAS ? 'Launch your car from a Christmas slingshot across a frozen wonderland and build it into a Christmas tree car.' : 'Launch your car from a giant slingshot across a frozen wonderland and build it into the ultimate snow racer.', accent: '#bdebff', atmo: 'radial-gradient(circle at 50% 55%, #ffffff 0%, #dff6ff 40%, #8edcf5 75%, #3a6f99 100%)' },
   { num: 'WORLD 3', name: XMAS ? "Santa's Workshop" : 'Toy Factory', theme: XMAS ? 'Hop across the busy workshop floor, past toy conveyor belts, elf carts and the toy train, to reach Santa\'s door.' : 'Hop across the busy factory floor, past conveyor belts, carts and the toy train, to reach the exit.', accent: '#ff8a7a', atmo: 'radial-gradient(circle at 50% 55%, #ffe6b8 0%, #e0604a 35%, #5a1420 75%, #1a0608 100%)' },
-  { num: 'WORLD 4', name: XMAS ? 'Candy Cane Dash' : 'Snow Town Dash', theme: XMAS ? 'Run through a candy-coloured Christmas town all the way to the North Pole! Swipe to dodge, jump and slide. Extras: Endless Dash and a golden bell hunt.' : 'Run through a colourful snowy town all the way to the Town Plaza! Swipe to dodge, jump and slide. Extras: Endless Dash and a golden bell hunt.', accent: '#ff9ec7', atmo: 'radial-gradient(circle at 50% 55%, #ffffff 0%, #ffd0e4 35%, #d8507a 75%, #3a0a20 100%)' },
 ];
 WORLDS = worldList();
 function worldInfo(i) {
@@ -3555,8 +3485,6 @@ function worldInfo(i) {
     const stars = best.reduce((a, b) => a + b, 0), open = best.filter((_, k) => isOpen(k + 1)).length;
     return { pct: Math.round(stars / (LEVELS * 3) * 100), rows: [['Stars', `${stars} / ${LEVELS * 3}`], ['Levels open', `${open} / ${LEVELS}`], ['Status', 'Unlocked']], open: true };
   }
-  if (i === 3 && !w4Open()) { const done = best3.filter(v => v >= 1).length; return { pct: 0, rows: [['Status', 'Locked'], ['To unlock', 'Finish every World 3 level'], ['World 3', `${done} / ${W3L} levels`]], open: false }; }
-  if (i === 3) { const b = w4bank; return { pct: b.done ? 100 : Math.round(clamp(b.best / W4C.LEN, 0, 1) * 100), rows: [['Best run', `${b.best} m`], ['Golden bells', `${w4BellCount()} / 15`], ['Endless', b.endless ? `${b.endless} m` : 'New!']], open: true }; }
   if (i === 2 && !w3Open()) {
     const pct = W2M[1].done ? 100 : Math.round(clamp(W2M[1].best / W2CFG.T, 0, 1) * 100);
     return { pct: 0, rows: [['Status', 'Locked'], ['To unlock', 'Finish World 2'], ['World 2', `${pct}% done`]], open: false };
@@ -3582,7 +3510,7 @@ function renderWorldCard() {
   worldsEl.dataset.world = String(i + 1);
   document.getElementById('wPrev').disabled = i === 0; document.getElementById('wNext').disabled = i === WORLDS.length - 1;
   document.querySelectorAll('#wDots i').forEach((d, k) => d.classList.toggle('on', k === i));
-  glabels[1].classList.toggle('locked', !w2Open()); glabels[2].classList.toggle('locked', !w3Open()); glabels[3].classList.toggle('locked', !w4Open());
+  glabels[1].classList.toggle('locked', !w2Open()); glabels[2].classList.toggle('locked', !w3Open());
 }
 // ---- How to Play: shown the first time you enter each world, and from the "?" on the world map
 const HOWTO = {
@@ -3605,16 +3533,10 @@ HOWTO[3] = { world: "World 3 · Santa's Workshop", steps: [
   ['<svg viewBox="0 0 48 48"><rect x="4" y="18" width="40" height="16" fill="#120808"/><rect x="12" y="20" width="22" height="10" rx="3" fill="#c0392b" stroke="#f2c14e" stroke-width="2"/></svg>', 'Ride the sleds across the gaps. Do not fall in!'],
   ['<svg viewBox="0 0 48 48"><path d="M24 8c-7 0-11 6-11 14v8l-4 5h30l-4-5v-8c0-8-4-14-11-14z" fill="#f2c14e" stroke="#8a5a0e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="39" r="3.5" fill="#8a5a0e"/></svg>', 'Stars: reach the door, ring all 3 golden bells, and do not get bumped. You have 3 hearts. Finish a level to open the next one.'],
 ] };
-HOWTO[4] = { world: 'World 4 · Candy Cane Dash', steps: [
-  ['<svg viewBox="0 0 48 48" fill="none" stroke="#ff9ec7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h36M13 17l-7 7 7 7M35 17l7 7-7 7"/></svg>', 'Swipe left or right to change lanes. Swipe up (or tap) to jump, swipe down to slide. Arrow keys work too.'],
-  ['<svg viewBox="0 0 48 48"><rect x="6" y="28" width="16" height="6" fill="#e8344a"/><rect x="26" y="12" width="16" height="8" fill="#1e8a4f"/><rect x="28" y="30" width="12" height="12" fill="#ff9ec7"/></svg>', 'Jump barriers, slide under signs, and go around present piles and toy trains. You have 3 hearts per run.'],
-  ['<svg viewBox="0 0 48 48"><path d="M4 30h40" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="30" r="5" fill="#fff"/><circle cx="24" cy="30" r="5" fill="#fff"/><circle cx="36" cy="30" r="5" fill="#ffd23f"/></svg>', 'Run all the way to the North Pole to finish World 4. Every section you reach becomes a checkpoint you can start from.'],
-  ['<svg viewBox="0 0 48 48"><circle cx="16" cy="24" r="10" fill="#ffd23f" stroke="#b8860b" stroke-width="2.5"/><path d="M34 10c-5 0-8 4-8 9v6l-3 4h22l-3-4v-6c0-5-3-9-8-9z" fill="#f2c14e"/></svg>', 'Coins buy extra hearts and longer jetpacks and magnets. For fun: find all 15 golden bells, and see how far you can go in Endless Dash.'],
-] };
 const howEl = document.getElementById('howto');
 let howSeen = (() => { try { return JSON.parse(localStorage.getItem('cocoaSlide.howto')) || {}; } catch (e) { return {}; } })();
 function showHowTo(w) {
-  const H = HOWTO[w]; howEl.classList.toggle('w2', w === 2); howEl.classList.toggle('w3', w === 3); howEl.classList.toggle('w4', w === 4);
+  const H = HOWTO[w]; howEl.classList.toggle('w2', w === 2); howEl.classList.toggle('w3', w === 3);
   document.getElementById('howWorld').textContent = themeText(H.world);
   document.getElementById('howSteps').innerHTML = H.steps.map(([ic, t]) => `<li>${ic}<span>${themeText(t)}</span></li>`).join('');
   howEl.hidden = false; document.getElementById('howGo').focus();
@@ -3635,7 +3557,6 @@ function openWorlds(focus) {
   playing = false; run.boostHeld = false; run.pulling = false; boostGlow.classList.remove('on');
   travel.state = 'out'; travel.mode = 'world'; travel.t = 0; travel.freeze = true; travel.H = 0;
   for (const el of [w3menu, w3intro, w3hudEl, w3res]) el.hidden = true; if (world === 3) w3.state = 'idle';
-  for (const el of [w4menu, w4hudEl, w4res]) el.hidden = true; if (world === 4) w4.state = 'idle';
   travel.fogBase = { near: activeScene().fog.near, far: activeScene().fog.far };
   sfxWhoosh(true);
 }
@@ -3648,9 +3569,7 @@ function exitSpace() { composer.passes[0].scene = scene; composer.passes[0].came
 function enterWorld(w) {
   try { localStorage.setItem('cocoaSlide.lastWorld', String(w)); } catch (e) {}
   if (w !== 3 && world === 3) leaveW3();
-  if (w !== 4 && world === 4) leaveW4();
-  if (w === 4) enterW4();
-  else if (w === 3) enterW3();
+  if (w === 3) enterW3();
   else if (w === 2) { enterW2(); w2hub.hidden = true; }
   else { if (world === 2) leaveW2(); else newRide(null); playing = false; hideAll(); clearCover(); hudEl.hidden = true; }
 }
@@ -3713,13 +3632,13 @@ function travelStep(rdt) {
     atmoEl.style.opacity = String(1 - smooth01((t - 1.8) / 0.8));
     if (t >= 3.8) {
       travel.state = 'none'; travel.H = 0; activeScene().fog.near = travel.fogBase.near; activeScene().fog.far = travel.fogBase.far; atmoEl.style.opacity = '0';
-      if (travel.target === 2) showHub(); else if (travel.target === 3) showW3Menu(); else if (travel.target === 4) showW4Menu(); else showMenu();
+      if (travel.target === 2) showHub(); else if (travel.target === 3) showW3Menu(); else showMenu();
     }
     return false;
   }
   return false;
 }
-const activeScene = () => world === 4 ? w4scene : world === 3 ? w3scene : scene;
+const activeScene = () => world === 3 ? w3scene : scene;
 function applyTravelCam(cam = camera, lk = look, sc = scene) {
   if (!travel.H) return;
   const H = travel.H;
@@ -3732,7 +3651,7 @@ function applyTravelCam(cam = camera, lk = look, sc = scene) {
 }
 function playWorld() {
   if (travel.state !== 'select') return;
-  const i = travel.idx; if ((i === 1 && !w2Open()) || (i === 2 && !w3Open()) || (i === 3 && !w4Open())) return;
+  const i = travel.idx; if ((i === 1 && !w2Open()) || (i === 2 && !w3Open())) return;
   worldsEl.hidden = true; for (const el of glabels) el.hidden = true;
   travel.state = 'in'; travel.mode = 'space'; travel.t = 0; travel.target = i + 1; sfxWhoosh(false);
 }
@@ -4171,393 +4090,6 @@ addEventListener('keydown', e => {
 });
 function sfxHop() { if (!ctx) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(880, t + 0.07); const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2200; env(g, t, 0.06, 0.004, 0.08); o.connect(f).connect(g).connect(sfxBus); o.start(t); o.stop(t + 0.12); }
 
-// ================================================================ WORLD 4 · CANDY CANE DASH: a 3-lane runner through a candy-coloured Christmas town
-// W4PHYS-BEGIN  (pure: course maker, running and collisions; the test bot runs this too)
-const W4R = { LANES: [-2.2, 0, 2.2], JUMP: 9.6, G: 30, SLIDE: 0.75, LANE_RATE: 14 };
-const W4C = { LEN: 3000, REG: [0, 600, 1200, 1900, 2600] };            // the course to the North Pole and where each section starts
-const w4D = s => Math.min(1.35, s / W4C.LEN);                          // how hard the street is at distance s
-const w4SpeedAt = s => Math.min(18, 11 + 6 * w4D(s));
-const W4OB = { low: { y0: 0, y1: 0.9, d: 0.6 }, high: { y0: 1.15, y1: 3.2, d: 0.5 }, wall: { y0: 0, y1: 2.6, d: 1.4 }, train: { y0: 0, y1: 2.8, d: 9 } };
-// adds rows of obstacles and coins up to distance `until`; `g` keeps its place so endless runs can keep going
-function w4Gen(g, until) {
-  const r = g.r;
-  while (g.s < until) {
-    const d = w4D(g.s), s = g.s;
-    const pool = ['low', 'wall', 'wall']; if (d >= 0.18) pool.push('high', 'low'); if (d >= 0.38) pool.push('train'); if (d >= 0.6) pool.push('high', 'train');
-    const nextPath = clamp(g.path + (r() < 0.45 ? (r() < 0.5 ? -1 : 1) : 0), 0, 2);
-    const others = [0, 1, 2].filter(l => l !== nextPath).sort(() => r() - 0.5).slice(0, 1 + (r() < 0.3 + d * 0.35 ? 1 : 0));
-    if (r() < 0.22 + d * 0.3) { const k = d >= 0.18 && r() < 0.5 ? 'high' : 'low'; g.obs.push({ s, lane: nextPath, k, ...W4OB[k] }); }
-    for (const l of others) {
-      const k = pool[Math.floor(r() * pool.length)], o = { s, lane: l, k, ...W4OB[k] };
-      // a rolling train slides back past the last few rows, so it never rolls down a lane that was the clear path there
-      if (k === 'train') { o.s += 4; if (d >= 0.55 && r() < 0.35 + d * 0.25 && !g.hist.some(h => h.s > s - 34 && h.path === l)) o.v = 4 + d * 4; }
-      g.obs.push(o);
-    }
-    const lowOnPath = g.obs.some(o => o.s === s && o.lane === nextPath && o.k === 'low');
-    for (let k = 0; k < 6; k++) { const cs = s - 7 + k * 2; g.coins.push({ s: cs, lane: nextPath, y: lowOnPath ? 0.6 + 1.3 * Math.max(0, 1 - Math.abs(cs - s) / 4.5) : 0.6 }); }
-    g.hist.push({ s, path: nextPath }); if (g.hist.length > 8) g.hist.shift();
-    g.path = nextPath; g.s += Math.max(13, 20 - d * 7) * (0.9 + r() * 0.35);
-    if (g.s > g.nextPow) { g.power.push({ s: g.nextPow, lane: 1, k: g.powK = g.powK === 'jet' ? 'magnet' : 'jet' }); for (const o of g.obs) if (o.lane === 1 && Math.abs(o.s - g.nextPow) < 3) o.s = g.nextPow + 4; g.nextPow += 420; }
-  }
-}
-function w4NewGen(seed, s0 = 40) { return { r: rng(seed), s: s0, path: 1, hist: [], obs: [], coins: [], power: [], nextPow: 220, powK: 'magnet' }; }
-function w4Course() {     // the whole course, plus 15 golden bells: 3 in each section
-  const g = w4NewGen(77031); w4Gen(g, W4C.LEN - 25);
-  // each checkpoint gets a clear run-up, so starting there is never a surprise
-  g.obs = g.obs.filter(o => !W4C.REG.some(a => a > 0 && o.s > a - 6 && o.s < a + 28));
-  g.obs.sort((a, b) => a.s - b.s); g.coins.sort((a, b) => a.s - b.s);
-  g.bells = [];
-  W4C.REG.forEach((a, k) => { const b = k < 4 ? W4C.REG[k + 1] : W4C.LEN; for (const f of [0.3, 0.6, 0.86]) { const target = a + (b - a) * f; let ci = 0; g.coins.forEach((c, i) => { if (Math.abs(c.s - target) < Math.abs(g.coins[ci].s - target)) ci = i; }); const c = g.coins.splice(ci, 1)[0]; g.bells.push({ id: g.bells.length, s: c.s, lane: c.lane, y: Math.max(0.9, c.y + 0.3) }); } });
-  return g;
-}
-// moving trains start rolling when the runner gets close, so every start point plays the same
-const w4ObS = (o, st) => { if (!o.v) return o.s; if (o.t0 === undefined) { if (o.s - st.s < 55) o.t0 = st.t; else return o.s; } return o.s - o.v * (st.t - o.t0); };
-function w4Crash(obs, st, from = 0) {
-  const top = st.y + (st.slide > 0 ? 0.7 : 1.6);
-  for (let i = from; i < obs.length; i++) {
-    const o = obs[i], os = w4ObS(o, st); if (os + o.d < st.s - 1) continue; if (os - o.d > st.s + 12) { if (o.s > st.s + 70) break; continue; }
-    if (Math.abs(st.x - W4R.LANES[o.lane]) > 1.2) continue;
-    if (st.s + 0.35 < os - o.d / 2 || st.s - 0.35 > os + o.d / 2) continue;
-    if (top <= o.y0 || st.y >= o.y1) continue;
-    return o;
-  }
-  return null;
-}
-function w4Run(st, dt) {
-  const speed = w4SpeedAt(st.s); st.s += speed * dt; st.t += dt;
-  st.x += (W4R.LANES[st.lane] - st.x) * Math.min(1, dt * W4R.LANE_RATE);
-  if (st.jet > 0) { st.jet -= dt; st.y += (5.5 - st.y) * Math.min(1, dt * 4); st.vy = 0; return; }
-  if (st.y > 0 || st.vy > 0) { st.vy -= W4R.G * dt; st.y += st.vy * dt; if (st.y <= 0) { st.y = 0; st.vy = 0; if (st.slideQ) { st.slide = W4R.SLIDE; st.slideQ = false; } } }
-  if (st.slide > 0) st.slide -= dt;
-}
-function w4Act(st, a) {
-  if (a === 'left') st.lane = Math.max(0, st.lane - 1); else if (a === 'right') st.lane = Math.min(2, st.lane + 1);
-  else if (a === 'up' && st.y === 0 && st.jet <= 0) { st.vy = W4R.JUMP; st.slide = 0; }
-  else if (a === 'down' && st.jet <= 0) { if (st.y > 0) { st.vy = -16; st.slideQ = true; } else st.slide = W4R.SLIDE; }
-}
-const w4NewRun = (s0 = 0) => ({ s: s0, t: 0, x: 0, y: 0, vy: 0, lane: 1, slide: 0, slideQ: false, jet: 0 });
-// W4PHYS-END
-
-// ---- a bright, candy-coloured town on a sunny winter afternoon
-const w4scene = new THREE.Scene(); w4scene.background = new THREE.Color(0xbfe4ff); w4scene.fog = new THREE.Fog(0xbfe4ff, 45, 120);
-w4scene.environment = envTex; w4scene.environmentIntensity = 0.6;
-const w4cam = new THREE.PerspectiveCamera(62, 1, 0.1, 3000), w4look = new THREE.Vector3();
-w4scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c8e8, 1.6));
-const w4sun = new THREE.DirectionalLight(0xfff2dc, 2.2); w4scene.add(w4sun, w4sun.target);
-const w4root = new THREE.Group(); w4scene.add(w4root);
-const w4tex = {};
-const PASTEL = () => XMAS ? [0xff9ec7, 0x7de8c0, 0xffe17a, 0xc8a0ff, 0xff8a7a, 0x9fd8ff] : [0x9fd8ff, 0xffd8a0, 0xc8e8b0, 0xd8c8ff, 0xffc8c8, 0xf0f0f0];
-function makeW4Tex() {
-  w4tex.track = canvasTex(256, 256, (g, w, h) => {
-    g.fillStyle = '#f4f7fc'; g.fillRect(0, 0, w, h); const r = rng(3);
-    for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(150,170,210,${r() * 0.12})`; g.fillRect(r() * w, r() * h, 2 + r() * 6, 2); }
-    g.fillStyle = XMAS ? '#e8344a' : '#5ab0e8'; for (const x of [w / 3, w * 2 / 3]) for (let y = 0; y < h; y += 64) g.fillRect(x - 3, y, 6, 36);
-  }, true);
-  w4tex.stripe = canvasTex(64, 64, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.strokeStyle = XMAS ? '#e8344a' : '#3a8ad8'; g.lineWidth = 12; for (let k = -2; k < 4; k++) { g.beginPath(); g.moveTo(k * 24, 0); g.lineTo(k * 24 + 64, 64); g.stroke(); } }, true);
-  w4tex.sign = canvasTex(512, 128, (g, w, h) => { g.fillStyle = XMAS ? '#1e8a4f' : '#3a5ab8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffd23f'; g.lineWidth = 10; g.strokeRect(6, 6, w - 12, h - 12); g.fillStyle = '#fff'; g.font = `700 ${XMAS ? 50 : 62}px Fredoka, "Arial Rounded MT Bold", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(XMAS ? 'MERRY CHRISTMAS' : 'SNOW TOWN', w / 2, h / 2 + 4, w - 40); });
-  w4tex.finish = canvasTex(512, 128, (g, w, h) => { for (let x = 0; x < w; x += 32) for (let y = 0; y < h; y += 32) { g.fillStyle = ((x + y) / 32) % 2 ? '#1a1a1a' : '#ffffff'; g.fillRect(x, y, 32, 32); } g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(96, 30, 320, 68); g.fillStyle = '#e8344a'; g.font = '700 60px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FINISH', w / 2, h / 2 + 3); });
-}
-const w4m = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 });
-const w4box = (w, h, d, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * 0.12), m); o.position.set(x, y, z); o.castShadow = true; return o; };
-// ---- obstacles
-function w4Obstacle(o) {
-  const g = new THREE.Group(), stripe = new THREE.MeshStandardMaterial({ map: w4tex.stripe, roughness: 0.4 });
-  if (o.k === 'low') {        // a striped barrier: jump it
-    g.add(w4box(1.9, 0.32, 0.18, stripe, 0, 0.68, 0)); g.add(w4box(1.9, 0.18, 0.16, stripe, 0, 0.3, 0));
-    for (const x of [-0.85, 0.85]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.9, 8), stripe); leg.position.set(x, 0.45, 0); g.add(leg); }
-  } else if (o.k === 'high') { // a hanging sign: slide under it
-    for (const x of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 3.2, 8), stripe); p.position.set(x, 1.6, 0); g.add(p); }
-    const sg = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.9, 0.12), [w4m(0x2a1a10), w4m(0x2a1a10), w4m(0x2a1a10), w4m(0x2a1a10), new THREE.MeshStandardMaterial({ map: w4tex.sign }), new THREE.MeshStandardMaterial({ map: w4tex.sign })]);
-    sg.position.y = 1.75; g.add(sg);
-    if (XMAS) { const gar = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.09, 6, 20, Math.PI), w4m(0x1e8a4f)); gar.position.y = 2.35; g.add(gar); }
-  } else if (o.k === 'wall') { // a stack of presents (or crates): go round it
-    const cols = PASTEL(), r = rng(Math.round(o.s * 7));
-    for (let k = 0; k < 3; k++) { const s = 1.5 - k * 0.32, c = cols[Math.floor(r() * cols.length)]; g.add(w4box(s, 0.85, s, w4m(c), (r() - 0.5) * 0.2, 0.43 + k * 0.85, 0)); if (XMAS) { g.add(w4box(s + 0.03, 0.87, 0.16, w4m(0xffd23f), 0, 0.43 + k * 0.85, 0)); g.add(w4box(0.16, 0.87, s + 0.03, w4m(0xffd23f), 0, 0.43 + k * 0.85, 0)); } }
-  } else {                     // a toy train: change lanes
-    const n = 3, seg = o.d / n;
-    for (let k = 0; k < n; k++) {
-      const z = -o.d / 2 + seg / 2 + k * seg, c = k === 0 ? (XMAS ? 0xd0243a : 0x2e6fd1) : PASTEL()[k % 6];
-      g.add(w4box(1.8, 2.0, seg * 0.92, w4m(c), 0, 1.2, z));
-      for (const x of [-0.92, 0.92]) for (const zz of [-seg * 0.3, seg * 0.3]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.14, 14), w4m(0xffd23f)); wh.rotation.z = Math.PI / 2; wh.position.set(x, 0.36, z + zz); g.add(wh); }
-      if (k === 0) { const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.9, 12), w4m(0x2a2a2a)); ch.position.set(0, 2.6, z - seg * 0.25); g.add(ch); const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), new THREE.MeshBasicMaterial({ color: hdr(0xffe9a0, 2.6) })); lamp.position.set(0, 1.5, z - seg * 0.47); g.add(lamp); }
-    }
-  }
-  return g;
-}
-// ---- the runner: a flat sticker seen from behind (an elf, or a kid in a winter coat), with run, jump and slide poses
-function w4RunnerFrame(pose) {
-  const W = 256, H = 320, art = document.createElement('canvas'); art.width = W; art.height = H; const g = art.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
-  const ell = (x, y, rx, ry, c, rot = 0) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); g.fill(); };
-  const limb = (x0, y0, x1, y1, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
-  const suit = XMAS ? '#1e8a4f' : '#2e6fd1', pants = XMAS ? '#c0243a' : '#2a3a5a', hat = XMAS ? '#d0243a' : '#ff8a1e', hair = '#6a3e1e', skin = '#f1c6a0', boot = '#3a2410';
-  if (pose === 'slide') {
-    g.save(); g.translate(0, 90);
-    ell(128, 190, 70, 38, suit); limb(80, 205, 40, 230, 26, pants); limb(176, 205, 216, 230, 26, pants); ell(36, 234, 18, 12, boot); ell(220, 234, 18, 12, boot);
-    ell(128, 140, 46, 42, hair); ell(128, 118, 50, 26, hat); if (XMAS) ell(128, 92, 14, 14, '#ffffff');
-    limb(70, 175, 30, 150, 20, suit); limb(186, 175, 226, 150, 20, suit); g.restore();
-  } else {
-    const a = pose === 'run0' ? 1 : pose === 'run1' ? -1 : 0, up = pose === 'jump';
-    limb(108, 200, 108 - (up ? 18 : 0) + a * 6, 268 - a * 22 - (up ? 20 : 0), 30, pants); limb(148, 200, 148 + (up ? 18 : 0) - a * 6, 268 + a * 22 - (up ? 20 : 0), 30, pants);   // legs
-    ell(108 - (up ? 18 : 0) + a * 6, 280 - a * 22 - (up ? 20 : 0), 20, 13, boot); ell(148 + (up ? 18 : 0) - a * 6, 280 + a * 22 - (up ? 20 : 0), 20, 13, boot);
-    g.fillStyle = suit; g.beginPath(); g.moveTo(78, 210); g.lineTo(90, 120); g.quadraticCurveTo(128, 100, 166, 120); g.lineTo(178, 210); g.quadraticCurveTo(128, 222, 78, 210); g.fill();   // coat
-    g.fillStyle = '#3a2410'; g.fillRect(84, 178, 88, 14); ell(128, 185, 12, 9, '#ffd23f');                 // belt
-    limb(92, 132, up ? 52 : 70 - a * 14, up ? 70 : 190 + a * 10, 22, suit); limb(164, 132, up ? 204 : 186 + a * 14, up ? 70 : 190 - a * 10, 22, suit);   // arms
-    ell(up ? 50 : 70 - a * 14, up ? 64 : 196 + a * 10, 13, 13, XMAS ? '#ffffff' : '#ff8a1e'); ell(up ? 206 : 186 + a * 14, up ? 64 : 196 - a * 10, 13, 13, XMAS ? '#ffffff' : '#ff8a1e');   // mittens
-    ell(128, 86, 44, 44, hair);                                                                            // back of the head
-    if (XMAS) { for (const sx of [-1, 1]) { g.fillStyle = skin; g.beginPath(); g.moveTo(128 + sx * 40, 88); g.lineTo(128 + sx * 70, 70); g.lineTo(128 + sx * 42, 100); g.fill(); } }
-    else for (const sx of [-1, 1]) ell(128 + sx * 43, 92, 8, 11, skin);
-    if (XMAS) { g.fillStyle = hat; g.beginPath(); g.moveTo(84, 70); g.quadraticCurveTo(128, 30, 172, 70); g.lineTo(210, 20); g.quadraticCurveTo(150, 10, 84, 70); g.fill(); ell(128, 70, 46, 11, '#ffffff'); ell(212, 18, 15, 15, '#ffffff'); }
-    else { ell(128, 64, 46, 34, hat); ell(128, 30, 14, 14, '#ffd23f'); g.fillStyle = '#ffd23f'; g.fillRect(84, 72, 88, 12); }
-    g.fillStyle = XMAS ? '#ffd23f' : '#e8344a'; g.fillRect(96, 118, 64, 12);                                // scarf
-  }
-  const out = document.createElement('canvas'); out.width = W; out.height = H; const o = out.getContext('2d');
-  const edge = document.createElement('canvas'); edge.width = W; edge.height = H; const e = edge.getContext('2d');
-  for (let k = 0; k < 20; k++) { const an = k / 20 * Math.PI * 2; e.drawImage(art, Math.cos(an) * 8, Math.sin(an) * 8); }
-  e.globalCompositeOperation = 'source-in'; e.fillStyle = '#fff'; e.fillRect(0, 0, W, H);
-  o.shadowColor = 'rgba(0,0,0,.3)'; o.shadowBlur = 10; o.shadowOffsetY = 4; o.drawImage(edge, 0, 0); o.shadowColor = 'transparent'; o.drawImage(art, 0, 0);
-  const t = new THREE.CanvasTexture(out); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
-}
-function makeRunner() {
-  const frames = { run0: w4RunnerFrame('run0'), run1: w4RunnerFrame('run1'), jump: w4RunnerFrame('jump'), slide: w4RunnerFrame('slide') };
-  const mat = new THREE.MeshBasicMaterial({ map: frames.run0, color: 0xe4e4e4, transparent: true, depthWrite: false, toneMapped: false });
-  const g = new THREE.Group(), card = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.875), mat); card.position.y = 0.94; card.renderOrder = 2; g.add(card);
-  const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 20), new THREE.MeshBasicMaterial({ color: 0x24304a, transparent: true, opacity: 0.25, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02; g.add(sh);
-  return { g, card, mat, frames, sh };
-}
-function w4Coin() { const g = new THREE.Group(), c = new THREE.Mesh(w4Coin.geo || (w4Coin.geo = new THREE.CylinderGeometry(0.34, 0.34, 0.08, 18)), w4Coin.mat || (w4Coin.mat = new THREE.MeshStandardMaterial({ color: 0xffd23f, metalness: 0.35, roughness: 0.3, emissive: 0x9a6a00 }))); c.rotation.x = Math.PI / 2; g.add(c); return g; }
-function w4Power(k) {
-  const g = new THREE.Group();
-  if (k === 'jet') { g.add(w4box(0.5, 0.8, 0.4, w4m(0xd0243a), -0.28, 0, 0)); g.add(w4box(0.5, 0.8, 0.4, w4m(0xd0243a), 0.28, 0, 0)); for (const x of [-0.28, 0.28]) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.5, 10), new THREE.MeshBasicMaterial({ color: hdr(0xffb030, 2.6) })); f.position.set(x, -0.62, 0); f.rotation.x = Math.PI; g.add(f); } }
-  else { const m = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.14, 10, 24, Math.PI), w4m(0xd0243a)); m.rotation.z = Math.PI; g.add(m); for (const x of [-0.42, 0.42]) g.add(w4box(0.3, 0.26, 0.3, w4m(0xdce5ee), x, 0.08, 0)); }
-  const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: hdr(k === 'jet' ? 0xffb030 : 0x7dd8ff, 1.2), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); gl.scale.setScalar(2.6); g.add(gl);
-  return g;
-}
-// ---- the run: the street streams past, obstacles and coins appear just ahead and vanish behind
-const W4REGIONS = () => XMAS ? ['Candy Cane Lane', 'Gumdrop Gardens', 'Gingerbread Square', 'Toy Train Junction', 'North Pole Plaza'] : ['Maple Lane', 'Garden Path', 'Market Square', 'Train Junction', 'Town Plaza'];
-const w4 = { state: 'idle', mode: 'course', g: null, st: null, hearts: 3, coins: 0, bellsRun: 0, inv: 0, endT: 0, preview: true, runner: null, live: new Map(), tiles: [], track: null, fin: null, magnet: 0, jetCoins: [], startReg: 0, regShown: 0, newReg: false };
-const W4TILE = 140;
-function w4MakeTile(r) {       // one stretch of houses, lampposts and trees, reused over and over
-  const t = new THREE.Group(), n = W4TILE / 7, mx = new THREE.Matrix4(), q = new THREE.Quaternion(), qr = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 4), c = new THREE.Color();
-  const body = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.7 }), n * 2), roof = new THREE.InstancedMesh(new THREE.ConeGeometry(0.75, 0.6, 4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), n * 2), win = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.7, 0.8), new THREE.MeshBasicMaterial({ color: 0xfff2c8 }), n * 4);
-  const poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.1, 3.4, 8), new THREE.MeshStandardMaterial({ map: w4tex.stripe, roughness: 0.4 }), n * 2), bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.24, 10, 8), new THREE.MeshBasicMaterial({ color: hdr(0xfff1c8, 1.6) }), n * 2), trees = new THREE.InstancedMesh(kinds.tree.meshes[0].geometry, kinds.tree.meshes[0].material, n * 2);
-  let hi = 0, wi = 0, pi = 0, ti = 0;
-  for (const sx of [-1, 1]) for (let i = 0; i < n; i++) {
-    const z = -i * 7 - r() * 2, w = 4 + r() * 1.5, h = 3.5 + r() * 2.5, x = sx * (6.8 + w / 2 + r());
-    body.setMatrixAt(hi, mx.compose(new THREE.Vector3(x, h / 2, z), q, new THREE.Vector3(w, h, 5))); body.setColorAt(hi, c.set(PASTEL()[Math.floor(r() * 6)]));
-    roof.setMatrixAt(hi++, mx.compose(new THREE.Vector3(x, h + w * 0.25, z), qr, new THREE.Vector3(w * 0.98, w * 0.9, 4.9)));
-    for (const wz of [-1.2, 1.2]) win.setMatrixAt(wi++, mx.compose(new THREE.Vector3(x - sx * (w / 2 + 0.01), h * 0.55, z + wz), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -sx * Math.PI / 2), new THREE.Vector3(1, 1, 1)));
-    poles.setMatrixAt(pi, mx.compose(new THREE.Vector3(sx * 4.6, 1.7, -i * 7 - 3), q, new THREE.Vector3(1, 1, 1))); bulbs.setMatrixAt(pi++, mx.compose(new THREE.Vector3(sx * 4.6, 3.5, -i * 7 - 3), q, new THREE.Vector3(1, 1, 1)));
-    if (r() < 0.5) trees.setMatrixAt(ti++, mx.compose(new THREE.Vector3(sx * (5.6 + r() * 0.6), 0, -i * 7 - 0.5), q, new THREE.Vector3(0.45, 0.45, 0.45)));
-  }
-  body.count = roof.count = hi; win.count = wi; poles.count = bulbs.count = pi; trees.count = ti;
-  for (const m of [body, roof, win, poles, bulbs, trees]) { m.frustumCulled = false; t.add(m); }
-  return t;
-}
-function buildW4Scene() {
-  while (w4root.children.length) w4root.remove(w4root.children[0]); w4.live.clear(); w4.jetCoins = [];
-  makeW4Tex(); w4scene.background.set(XMAS ? 0xbfe4ff : 0xc8e0f4); w4scene.fog.color.set(w4scene.background);
-  const L = 420, street = new THREE.Group();
-  const track = new THREE.Mesh(new THREE.PlaneGeometry(7.2, L), new THREE.MeshStandardMaterial({ map: w4tex.track, roughness: 0.8 })); track.material.map.repeat.set(1, L / 8); track.rotation.x = -Math.PI / 2; street.add(track);
-  const snow = new THREE.Mesh(new THREE.PlaneGeometry(120, L), new THREE.MeshStandardMaterial({ color: 0xeef4ff, roughness: 0.9 })); snow.rotation.x = -Math.PI / 2; snow.position.y = -0.02; street.add(snow);
-  for (const sx of [-1, 1]) { const curb = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.25, L), new THREE.MeshStandardMaterial({ map: w4tex.stripe, roughness: 0.5 })); curb.material.map.repeat.set(1, L / 2); curb.position.set(sx * 3.8, 0.12, 0); street.add(curb); }
-  w4root.add(street); w4.track = street;
-  const r = rng(321); w4.tiles = [0, 1, 2, 3].map(() => { const t = w4MakeTile(r); w4root.add(t); return t; });
-  const fin = new THREE.Group(); for (const x of [-3.9, 3.9]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 4.6, 10), new THREE.MeshStandardMaterial({ map: w4tex.stripe })); p.position.set(x, 2.3, 0); fin.add(p); }
-  const ban = new THREE.Mesh(new THREE.PlaneGeometry(8, 2), new THREE.MeshBasicMaterial({ map: w4tex.finish, side: THREE.DoubleSide })); ban.position.y = 4.4; fin.add(ban); fin.position.z = -W4C.LEN; w4root.add(fin); w4.fin = fin;
-  if (w4.runner) w4scene.remove(w4.runner.g); w4.runner = makeRunner(); w4scene.add(w4.runner.g);
-  w4.built = XMAS;
-}
-let W4COURSE = null;
-function w4Begin(mode, reg = 0) {
-  if (w4.built !== XMAS || !w4.runner) buildW4Scene();
-  for (const [, m] of w4.live) w4root.remove(m); w4.live.clear(); for (const j of w4.jetCoins) w4root.remove(j.m); w4.jetCoins = [];
-  w4.mode = mode;
-  if (mode === 'course') {
-    W4COURSE = W4COURSE || w4Course();
-    for (const o of W4COURSE.obs) delete o.t0;
-    w4.g = { obs: W4COURSE.obs, coins: W4COURSE.coins.map(c => ({ ...c })), power: W4COURSE.power.map(p => ({ ...p })), bells: W4COURSE.bells.filter(b => !(w4bank.bells >> b.id & 1)).map(b => ({ ...b })) };
-  } else { const g = w4NewGen(Date.now() & 0xffffff); g.bells = []; w4Gen(g, 400); g.obs.sort((a, b) => a.s - b.s); g.coins.sort((a, b) => a.s - b.s); w4.g = g; }
-  w4.startReg = reg; w4.st = w4NewRun(mode === 'course' ? W4C.REG[reg] : 0);
-  Object.assign(w4, { hearts: 3 + w4bank.up.hearts, coins: 0, bellsRun: 0, inv: 1.2, endT: 0, magnet: 0, regShown: reg, newReg: false });
-  w4.fin.visible = mode === 'course';
-}
-function w4Stream() {           // make meshes for things just ahead, drop the ones behind
-  const st = w4.st, g = w4.g, ahead = st.s + 130, behind = st.s - 15;
-  const keep = (key, s, make) => { if (s > behind && s < ahead) { if (!w4.live.has(key)) { const m = make(); w4root.add(m); w4.live.set(key, m); } return w4.live.get(key); } if (w4.live.has(key)) { w4root.remove(w4.live.get(key)); w4.live.delete(key); } return null; };
-  for (const o of g.obs) { if (o.s > ahead + 80) break; const m = keep(o, w4ObS(o, st), () => w4Obstacle(o)); if (m) m.position.set(W4R.LANES[o.lane], 0, -w4ObS(o, st)); }
-  for (const c of g.coins) { if (c.s > ahead) break; const m = keep(c, c.got ? -1e9 : c.s, w4Coin); if (m && !c.pull) m.position.set(W4R.LANES[c.lane], c.y, -c.s); }
-  for (const b of g.bells) { const m = keep(b, b.got ? -1e9 : b.s, () => { const x = makeBell(); x.scale.setScalar(0.8); return x; }); if (m) m.position.set(W4R.LANES[b.lane], b.y - 0.6 + Math.sin(st.t * 3 + b.s) * 0.1, -b.s); }
-  for (const p of g.power) { const m = keep(p, p.got ? -1e9 : p.s, () => w4Power(p.k)); if (m) m.position.set(W4R.LANES[p.lane], 1.1 + Math.sin(st.t * 3) * 0.15, -p.s); }
-  if (w4.mode === 'endless') {     // keep laying street ahead, forget what is far behind
-    if (g.s < st.s + 400) { w4Gen(g, g.s + 300); g.obs.sort((a, b) => a.s - b.s); g.coins.sort((a, b) => a.s - b.s); }
-    const cut = st.s - 40; if (g.obs.length && g.obs[0].s < cut - 60) { g.obs = g.obs.filter(o => o.s > cut || w4.live.has(o)); g.coins = g.coins.filter(c => c.s > cut || w4.live.has(c)); }
-  }
-}
-function w4Hurt() {
-  if (w4.inv > 0 || w4.st.jet > 0) return;
-  w4.hearts--; w4.inv = 1.6; shake = 0.4; sfxBonk();
-  sparks.burst(new THREE.Vector3(w4.st.x, 1, -w4.st.s - 0.6), 50, ['#ffffff', '#ffd27a', '#ff8a8a'], 5);
-  renderW4Hud(); if (w4.hearts <= 0) { w4.state = 'over'; w4.endT = 0; }
-}
-function w4Collect(dt) {
-  const st = w4.st, g = w4.g, py = st.y + 0.8, me = new THREE.Vector3(st.x, py, -st.s);
-  for (const c of g.coins) {
-    if (c.s > st.s + 9) break; if (c.got || c.s < st.s - 2) continue;
-    const m = w4.live.get(c);
-    if (w4.magnet > 0 && m && c.s - st.s < 8) { c.pull = true; m.position.lerp(me, Math.min(1, dt * 12)); if (m.position.distanceTo(me) < 0.9) take(c); continue; }
-    if (Math.abs(c.s - st.s) < 0.8 && Math.abs(W4R.LANES[c.lane] - st.x) < 1 && Math.abs(c.y - py) < 1.2) take(c);
-  }
-  function take(c) { c.got = true; w4.coins++; if (ctx) chime(freq(['E6', 'G6'][w4.coins % 2]), ctx.currentTime, 0.04, 0.25, sfxBus); }
-  for (const b of g.bells) if (!b.got && Math.abs(b.s - st.s) < 1.2 && Math.abs(W4R.LANES[b.lane] - st.x) < 1 && Math.abs(b.y - py) < 1.4) { b.got = true; w4.bellsRun++; w4bank.bells |= 1 << b.id; sparks.burst(new THREE.Vector3(st.x, py, -st.s - 1), 70, ['#ffd27a', '#ffffff', '#ff6070'], 4); sfxFanfare(); w4Banner(`Golden bell! ${w4BellCount()} / 15`); }
-  for (const p of g.power) if (!p.got && Math.abs(p.s - st.s) < 1.2 && Math.abs(W4R.LANES[p.lane] - st.x) < 1.1 && st.y < 2.5) {
-    p.got = true; sfxWhee();
-    if (p.k === 'jet') { st.jet = 4 + 0.8 * w4bank.up.jet; const n = Math.floor(st.jet * w4SpeedAt(st.s) / 2.2); for (let k = 0; k < n; k++) { const m = w4Coin(), s2 = st.s + 6 + k * 2.2, ln = Math.floor(k / 8) % 3; m.position.set(W4R.LANES[ln], 6.2, -s2); w4root.add(m); w4.jetCoins.push({ s: s2, lane: ln, m, got: false }); } w4Banner('Jetpack!'); }
-    else { w4.magnet = 6 + 1.2 * w4bank.up.magnet; w4Banner('Coin magnet!'); }
-  }
-  for (const j of w4.jetCoins) if (!j.got && Math.abs(j.s - st.s) < 0.9 && Math.abs(W4R.LANES[j.lane] - st.x) < 1 && st.y > 4) { j.got = true; j.m.visible = false; w4.coins++; if (ctx) chime(freq('G6'), ctx.currentTime, 0.04, 0.25, sfxBus); }
-  w4.jetCoins = w4.jetCoins.filter(j => { if (j.s < st.s - 10) { w4root.remove(j.m); return false; } return true; });
-}
-const w4BellCount = () => { let n = 0; for (let i = 0; i < 15; i++) n += w4bank.bells >> i & 1; return n; };
-const w4banner = document.getElementById('w2banner');
-function w4Banner(html) { w4banner.innerHTML = html; w4banner.classList.remove('go'); void w4banner.offsetWidth; w4banner.classList.add('go'); }
-function w4Tick(dt) {
-  if (!w4.st) { renderer.clear(); return; }
-  const st = w4.st;
-  if (w4.state === 'play') {
-    w4.inv = Math.max(0, w4.inv - dt); w4.magnet = Math.max(0, w4.magnet - dt);
-    const wasJet = st.jet > 0; w4Run(st, dt); if (wasJet && st.jet <= 0) w4.inv = Math.max(w4.inv, 1.2);
-    if (st.jet <= 0 && w4Crash(w4.g.obs, st)) w4Hurt();
-    w4Collect(dt);
-    if (w4.mode === 'course') {
-      let reg = 0; W4C.REG.forEach((a, k) => { if (st.s >= a) reg = k; });
-      if (reg > w4.regShown) { w4.regShown = reg; if (reg + 1 > w4bank.reached) { w4bank.reached = reg + 1; w4.newReg = true; } w4Banner(`<small>Checkpoint</small>${W4REGIONS()[reg]}`); sfxGrab(); }
-      if (st.s >= W4C.LEN) { w4.state = 'won'; w4.endT = 0; sfxFanfare(); sparks.burst(new THREE.Vector3(st.x, 2, -st.s - 3), 160, ['#ff4d5e', '#ffd27a', '#7de8c0', '#ffffff', '#9fd8ff'], 7); }
-    }
-    renderW4Hud(true);
-  } else if (w4.state === 'idle') { st.t += dt; st.s += 7 * dt; st.x += (Math.sin(st.t * 0.7) * 2 - st.x) * dt; }
-  else { st.t += dt; if (w4.state === 'won') { st.s += 10 * dt; st.y = Math.max(0, st.y - dt * 4); } }
-  if ((w4.state === 'won' || w4.state === 'over') && (w4.endT += dt) > 1.5 && w4res.hidden) showW4Result();
-  w4Stream();
-  // the street follows along (its patterns repeat, so the jumps are invisible)
-  w4.track.position.z = -Math.floor(st.s / 8) * 8 - 150;
-  const base = Math.floor(st.s / W4TILE) - 1; w4.tiles.forEach((t, i) => { t.position.z = -(base + i) * W4TILE; });
-  const spin = st.t * 4; for (const [k, m] of w4.live) if (k.lane !== undefined && k.y !== undefined && !k.id && !k.k) m.rotation.y = spin; for (const j of w4.jetCoins) j.m.rotation.y = spin;
-  for (const [k, m] of w4.live) if (k.k === 'jet' || k.k === 'magnet' || k.id !== undefined) m.rotation.y = st.t * 2;
-  // the runner sticker
-  const R = w4.runner, pose = st.slide > 0 ? 'slide' : st.y > 0.05 || st.jet > 0 ? 'jump' : ((st.t * w4SpeedAt(st.s) * 0.45) | 0) % 2 ? 'run0' : 'run1';
-  if (R.mat.map !== R.frames[pose]) { R.mat.map = R.frames[pose]; R.mat.needsUpdate = true; }
-  R.g.position.set(st.x, st.y, -st.s); R.card.rotation.z = (W4R.LANES[st.lane] - st.x) * -0.12; R.sh.position.y = -st.y + 0.02; R.sh.scale.setScalar(Math.max(0.3, 1 - st.y * 0.12));
-  R.g.visible = w4.state === 'idle' || !(w4.inv > 0 && ((st.t * 12) | 0) % 2);
-  const aspect = innerWidth / innerHeight, back = aspect < 1 ? 7.5 : 6.2, up = aspect < 1 ? 4.4 : 3.6;
-  w4cam.position.set(st.x * 0.55, up + st.y * 0.5, -st.s + back); w4look.set(st.x * 0.35, 1 + st.y * 0.35, -st.s - 9);
-  w4cam.aspect = aspect; w4cam.fov = aspect < 1 ? 70 : 60; w4cam.updateProjectionMatrix(); w4cam.up.set(0, 1, 0); w4cam.lookAt(w4look);
-  if (shake > 0) { shake = Math.max(0, shake - dt); w4cam.position.x += (Math.random() - 0.5) * shake; }
-  w4sun.position.set(st.x + 12, 25, -st.s + 10); w4sun.target.position.set(st.x, 0, -st.s - 10);
-  sparks.update(dt);
-  applyTravelCam(w4cam, w4look, w4scene);
-  renderer.clear(); if (useComposer) composer.render(); else renderer.render(w4scene, w4cam);
-}
-// swipe to move, jump and slide; arrow keys or WASD too
-const w4sw = { x: 0, y: 0, on: false, done: false };
-canvas.addEventListener('pointerdown', e => { if (world !== 4 || w4.state !== 'play' || paused) return; w4sw.on = true; w4sw.done = false; w4sw.x = e.clientX; w4sw.y = e.clientY; canvas.setPointerCapture?.(e.pointerId); });
-canvas.addEventListener('pointermove', e => { if (world !== 4 || !w4sw.on || w4sw.done) return; const dx = e.clientX - w4sw.x, dy = e.clientY - w4sw.y; if (Math.hypot(dx, dy) < 28) return; w4sw.done = true; w4Do(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy < 0 ? 'up' : 'down')); });
-for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => { if (world === 4) { if (w4sw.on && !w4sw.done && ev === 'pointerup') w4Do('up'); w4sw.on = false; } });
-addEventListener('keydown', e => { if (world !== 4 || w4.state !== 'play' || e.repeat) return; const k = { arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', ' ': 'up', arrowdown: 'down', s: 'down' }[e.key.toLowerCase()]; if (k) { e.preventDefault(); w4Do(k); } });
-function w4Do(a) { if (w4.state !== 'play' || paused || travel.state !== 'none') return; w4Act(w4.st, a); if (a === 'up' && w4.st.vy > 0) sfxHop(); }
-
-// ---- saved progress: coins, upgrades, the furthest checkpoint, golden bells and the endless record
-const SAVE4B = 'cocoaSlide.world4bank';
-const freshW4Bank = () => ({ coins: 0, earned: 0, up: { jet: 0, magnet: 0, hearts: 0 }, best: 0, reached: 1, done: false, bells: 0, endless: 0, runs: 0 });
-function cleanW4Bank(b) {
-  const f = freshW4Bank(); if (!b || typeof b !== 'object') return f;
-  for (const k of ['coins', 'earned', 'best', 'bells', 'endless', 'runs']) f[k] = Math.max(0, Math.floor(+b[k] || 0));
-  f.reached = clamp(b.reached | 0, 1, 5); f.done = !!b.done;
-  f.up = { jet: clamp(b.up?.jet | 0, 0, 5), magnet: clamp(b.up?.magnet | 0, 0, 5), hearts: clamp(b.up?.hearts | 0, 0, 3) };
-  return f;
-}
-let w4bank = (() => { try { return cleanW4Bank(JSON.parse(localStorage.getItem(SAVE4B))); } catch (e) { return freshW4Bank(); } })();
-const saveW4Bank = () => { try { localStorage.setItem(SAVE4B, JSON.stringify(w4bank)); } catch (e) {} saveBest(); };
-const w4Score = b => b.earned + b.runs * 10 + (b.done ? 1e7 : 0);
-const W4SHOP = [
-  { id: 'hearts', name: 'Extra Heart', max: 3, cost: L => [250, 600, 1200][L], what: L => `Start with ${3 + L} hearts` },
-  { id: 'jet', name: 'Jetpack', max: 5, cost: L => 150 + L * 150, what: L => `${(4 + 0.8 * L).toFixed(1)} s of flying` },
-  { id: 'magnet', name: 'Coin Magnet', max: 5, cost: L => 120 + L * 120, what: L => `${(6 + 1.2 * L).toFixed(1)} s of pulling coins` },
-];
-function renderW4Shop() {
-  document.getElementById('w4bal').textContent = w4bank.coins;
-  document.getElementById('w4shop').innerHTML = W4SHOP.map(u => { const L = w4bank.up[u.id], max = L >= u.max, c = max ? 0 : u.cost(L);
-    return `<button class="w4buy" type="button" data-id="${u.id}" ${max || w4bank.coins < c ? 'disabled' : ''}><b>${u.name}</b><span>${u.what(max ? L : L + 1)}</span><em>${max ? 'Max' : `${c} coins`}</em></button>`; }).join('');
-}
-document.getElementById('w4shop').addEventListener('click', e => { const b = e.target.closest('.w4buy'); if (!b || b.disabled) return; const u = W4SHOP.find(q => q.id === b.dataset.id), L = w4bank.up[u.id]; if (L >= u.max || w4bank.coins < u.cost(L)) return; w4bank.coins -= u.cost(L); w4bank.up[u.id]++; saveW4Bank(); renderW4Shop(); sfxGrab(); });
-
-// ---- World 4 screens
-const w4menu = document.getElementById('w4menu'), w4hudEl = document.getElementById('w4hud'), w4res = document.getElementById('w4res');
-const W4NAME = () => XMAS ? 'Candy Cane Dash' : 'Snow Town Dash';
-function enterW4() {
-  if (world === 2) leaveW2(); else if (world === 3) leaveW3();
-  world = 4; playing = false; hideAll(); clearCover(); hudEl.hidden = true; hint.hidden = true;
-  composer.passes[0].scene = w4scene; composer.passes[0].camera = w4cam;
-  bloom.strength = 0.35; bloom.radius = 0.4; bloom.threshold = 1.2; renderer.toneMappingExposure = 1.0;
-  sparksTo(w4scene); buildW4Scene(); w4Begin('course', 0); w4.state = 'idle';
-}
-function leaveW4() {
-  for (const el of [w4menu, w4hudEl, w4res]) el.hidden = true;
-  w4.state = 'idle'; while (w4root.children.length) w4root.remove(w4root.children[0]); w4.live.clear(); if (w4.runner) { w4scene.remove(w4.runner.g); w4.runner = null; } w4.st = null; w4.built = null; sparksTo(scene);
-  composer.passes[0].scene = scene; composer.passes[0].camera = camera;
-  world = 1; applyLook(1); newRide(null);
-}
-function w4MapHtml(best) {
-  return W4C.REG.map((a, k) => { const b = k < 4 ? W4C.REG[k + 1] : W4C.LEN, on = w4bank.reached > k; return `<div class="seg ${on ? 'on' : ''}" style="flex:${b - a}"><span>${on ? W4REGIONS()[k] : '?'}</span></div>`; }).join('') + `<i class="mk" style="left:${clamp(best / W4C.LEN, 0, 1) * 100}%"></i>`;
-}
-function showW4Menu() {
-  w4.state = 'idle'; pauseBtn.hidden = true;
-  for (const el of [w4hudEl, w4res]) el.hidden = true;
-  if (w4.built !== XMAS) { buildW4Scene(); w4Begin('course', 0); w4.state = 'idle'; }
-  document.getElementById('w4title').textContent = W4NAME();
-  document.getElementById('w4goal').textContent = w4bank.done ? (XMAS ? 'You reached the North Pole! World 4 complete.' : 'You reached the Town Plaza! World 4 complete.') : (XMAS ? 'Run all the way to the North Pole to finish World 4.' : 'Run all the way to the Town Plaza to finish World 4.');
-  document.getElementById('w4map').innerHTML = w4MapHtml(w4bank.best);
-  document.getElementById('w4starts').innerHTML = W4C.REG.slice(0, w4bank.reached).map((a, k) => `<button class="w4start ${k === w4bank.reached - 1 ? 'go' : ''}" type="button" data-reg="${k}">${k === 0 ? 'Start' : W4REGIONS()[k]}</button>`).join('');
-  document.getElementById('w4extras').innerHTML = `<button class="w4start fun" type="button" id="w4endless">Endless Dash<small>${w4bank.endless ? `best ${w4bank.endless} m` : 'how far can you go?'}</small></button><div class="w4bellcount"><b>${w4BellCount()} / 15</b><small>golden bells found</small></div>`;
-  renderW4Shop(); w4menu.hidden = false;
-  setTimeout(() => firstHowTo(4), 400);
-}
-document.getElementById('w4starts').addEventListener('click', e => { const b = e.target.closest('.w4start'); if (b) { startAudio(); w4StartRun('course', +b.dataset.reg); } });
-document.getElementById('w4extras').addEventListener('click', e => { if (e.target.closest('#w4endless')) { startAudio(); w4StartRun('endless', 0); } });
-document.getElementById('w4worlds').addEventListener('click', () => openWorlds(3));
-function w4StartRun(mode, reg) {
-  for (const el of [w4menu, w4res, pauseEl]) el.hidden = true; paused = false;
-  w4Begin(mode, reg); w4.state = 'play'; renderW4Hud(); w4hudEl.hidden = false; pauseBtn.hidden = false; sfxWhee();
-  w4Banner(mode === 'endless' ? '<small>Extra</small>Endless Dash' : `<small>Section ${reg + 1}</small>${W4REGIONS()[reg]}`);
-}
-function renderW4Hud(light) {
-  const st = w4.st;
-  document.getElementById('w4coins').textContent = w4.coins;
-  document.getElementById('w4dist').textContent = `${Math.floor(st.s)} m`;
-  document.getElementById('w4fill').style.width = w4.mode === 'course' ? `${clamp(st.s / W4C.LEN, 0, 1) * 100}%` : '0%';
-  if (light) return;
-  document.getElementById('w4hearts').innerHTML = Array.from({ length: 3 + w4bank.up.hearts }, (_, k) => `<svg viewBox="0 0 24 24" class="${k < w4.hearts ? '' : 'off'}" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>`).join('');
-}
-function showW4Result() {
-  pauseBtn.hidden = true; w4hudEl.hidden = true;
-  const st = w4.st, m = Math.floor(st.s), won = w4.state === 'won';
-  w4bank.coins += w4.coins; w4bank.earned += w4.coins; w4bank.runs++;
-  let title, line;
-  if (w4.mode === 'endless') { const rec = m > w4bank.endless; if (rec) w4bank.endless = m; title = rec ? 'New record!' : 'Nice run!'; line = `Best ${w4bank.endless} m`; }
-  else { const rec = m > w4bank.best; if (rec) w4bank.best = Math.min(W4C.LEN, m); const first = won && !w4bank.done; if (won) w4bank.done = true;
-    title = won ? (first ? (XMAS ? 'You reached the North Pole!' : 'You reached the Town Plaza!') : 'You made it again!') : rec ? 'New record!' : 'Out of hearts!';
-    line = won && first ? 'World 4 complete!' : w4.newReg ? `New checkpoint: ${W4REGIONS()[w4bank.reached - 1]}` : `Best ${w4bank.best} m`; }
-  saveW4Bank();
-  document.getElementById('w4resTitle').textContent = title;
-  document.getElementById('w4resDist').textContent = `${m} m`;
-  document.getElementById('w4resMap').innerHTML = w4.mode === 'course' ? w4MapHtml(m) : '';
-  document.getElementById('w4resMap').hidden = w4.mode !== 'course';
-  document.getElementById('w4resRows').innerHTML = [['Coins', `+${w4.coins}`], ...(w4.bellsRun ? [['Golden bells', `+${w4.bellsRun} (${w4BellCount()} / 15)`]] : []), ['', line]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
-  w4res.hidden = false;
-  if (won) sparks.burst(new THREE.Vector3(st.x, 3, -st.s - 4), 200, ['#ff4d5e', '#ffd27a', '#7de8c0', '#ffffff'], 8);
-}
-document.getElementById('w4again').addEventListener('click', () => { startAudio(); w4StartRun(w4.mode, w4.mode === 'course' ? w4bank.reached - 1 : 0); });
-document.getElementById('w4toMenu').addEventListener('click', () => showW4Menu());
-
 // ================================================================ CHRISTMAS / BASIC LOOK for every world
 // Basic swaps the Christmas songs for everyday ones, sends Santa home, hides candy canes, tree lights and ornaments,
 // and renames the Christmas places. The choice is saved on this device.
@@ -4565,7 +4097,7 @@ const STAGE_XMAS = STAGE_NAMES.slice(), STAGE_BASIC = ['', 'Bare Frame', 'Basic 
 const STAGE_SLEIGH = ['', 'Little Sled', 'Wooden Sleigh', 'Red Sleigh', 'Twinkling Sleigh', 'Golden Sleigh', "Santa's Sleigh"], STAGE_SLEIGH_BASIC = ['', 'Little Sled', 'Wooden Sleigh', 'Blue Sleigh', 'Twinkling Sleigh', 'Golden Sleigh', 'Royal Sleigh'];
 const REGION_XMAS = W2CFG.regions.map(r => r.name), REGION_BASIC = ['Frosty Foothills', 'Crystal Forest', 'Glacier Peaks', 'Frozen Pass', 'Summit Village'];
 const REGION_SLEIGH = ['Candy Cane Lane', 'Reindeer Meadow', 'Starlight Woods', 'Aurora Ridge', 'The North Pole'], REGION_SLEIGH_BASIC = ['Sunset Lane', 'Deer Meadow', 'Starlight Woods', 'Aurora Ridge', 'Snowy Summit'];
-const BASIC_WORDS = [['Candy Cane Dash', 'Snow Town Dash'], ['present piles', 'crate piles'], ['to the North Pole', 'to the Town Plaza'], ["Santa's Workshop", 'Toy Factory'], ["Santa's door", 'the exit'], ["Santa's Village", 'Summit Village'], ['Christmas Wonderland', 'Winter Wonderland'],
+const BASIC_WORDS = [["Santa's Workshop", 'Toy Factory'], ["Santa's door", 'the exit'], ["Santa's Village", 'Summit Village'], ['Christmas Wonderland', 'Winter Wonderland'],
   ['CHRISTMAS WONDERLAND', 'WINTER WONDERLAND'], ['Christmas slingshot', 'giant slingshot'], ['a Christmas tree car', 'the Evergreen Racer'], ['Christmas tree car', 'Evergreen Racer'], ['Christmas', 'winter']];
 const themeText = t => XMAS ? t : BASIC_WORDS.reduce((a, [x, y]) => a.split(x).join(y), t);
 const FESTIVE = (kind, part) => kind === 'cane' || kind === 'ornament' || (kind === 'litTree' && part === 1);
@@ -4580,8 +4112,7 @@ function applyTheme() {
   document.querySelector('#glabel2 span').textContent = XMAS ? 'FROSTBOUND: CHRISTMAS WONDERLAND' : 'FROSTBOUND: WINTER WONDERLAND';
   document.querySelector('#glabel3 span').textContent = XMAS ? "SANTA'S WORKSHOP" : 'TOY FACTORY';
   document.querySelector('#w2end h2').textContent = XMAS ? 'YOU COMPLETED THE CHRISTMAS WONDERLAND!' : 'YOU COMPLETED THE WINTER WONDERLAND!';
-  HOWTO[3].world = `World 3 · ${W3NAME()}`; HOWTO[4].world = `World 4 · ${W4NAME()}`;
-  document.querySelector('#glabel4 span').textContent = XMAS ? 'CANDY CANE DASH' : 'SNOW TOWN DASH';
+  HOWTO[3].world = `World 3 · ${W3NAME()}`;
   document.querySelectorAll('.themeBtn').forEach(b => { b.setAttribute('aria-pressed', String(XMAS)); b.querySelector('span').textContent = XMAS ? 'Christmas look' : 'Basic look'; });
 }
 function setTheme(x) {
@@ -4591,13 +4122,12 @@ function setTheme(x) {
   if (travel.state === 'select') renderWorldCard();
   if (world === 1 && !menuEl.hidden) showMenu();
   if (world === 2 && !w2hub.hidden) { renderHub(); if (w2map === 2) refreshCar(); }
-  if (world === 4 && w4.state !== 'play') { buildW4Scene(); w4Begin('course', 0); w4.state = 'idle'; if (!w4menu.hidden) showW4Menu(); }
   if (world === 3 && w3.state !== 'play') { buildW3(w3Cfg(w3.lev ? w3.lev.cfg.L : 1)); w3Reset(); w3.snap = true; if (!w3menu.hidden) showW3Menu(); }
 }
 document.querySelectorAll('.themeBtn').forEach(b => b.addEventListener('click', () => { startAudio(); sfxGrab(); setTheme(!XMAS); }));
 applyTheme();
 
-window.cocoaDebug = { w4, w4StartRun, showW4Menu, w4Do, w4Course, get w4bank() { return w4bank; }, set w4bank(v) { w4bank = cleanW4Bank(v); saveW4Bank(); }, w3, moverX, trainX, cellBlocked, w3Hop, w3StartLevel, showW3Menu, genW3, w3Cfg, setTheme, get best3() { return best3; }, w2step: (st, dt) => w2Step(st, dt, { target: st.x, boost: false }), openWorlds, playWorld, stepWorld, get travel() { return travel; }, w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); W2M[w2map] = w2; saveW2(); }, swapW2Map, get w2map() { return w2map; }, W2M, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
+window.cocoaDebug = { w3, moverX, trainX, cellBlocked, w3Hop, w3StartLevel, showW3Menu, genW3, w3Cfg, setTheme, get best3() { return best3; }, w2step: (st, dt) => w2Step(st, dt, { target: st.x, boost: false }), openWorlds, playWorld, stepWorld, get travel() { return travel; }, w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); W2M[w2map] = w2; saveW2(); }, swapW2Map, get w2map() { return w2map; }, W2M, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
 newRide(null);
 requestAnimationFrame(tick);
 </script>
