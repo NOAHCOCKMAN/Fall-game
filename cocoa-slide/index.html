@@ -151,18 +151,19 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 .dock .sheethead, .dockrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .docktitle { min-width: 0; text-align: left; } .docktitle h2 { margin: 0; font-size: 26px; line-height: 1; } .docktitle .carname { font-size: 13px; margin-top: 3px; }
 .dock .launch { padding: 14px 28px; flex: none; }
-.dock .ups { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding: 2px 2px 6px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x; }
-.dock .up { flex: 0 0 158px; scroll-snap-align: start; }
+.dock .ups { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding: 2px; }
+.dock .up { min-width: 0; }
 .up .sn, .up .ulv { display: none; } .up .ulv { margin: 0; font-size: 12px; color: #3c6a88; min-height: 0; font-variant-numeric: tabular-nums; }
+@media (min-width: 761px) and (max-width: 1100px) { .dock .up .nm, .dock .up .ds { display: none; } .dock .up .sn, .dock .up .ulv { display: block; } .dock .up { text-align: center; align-items: center; } .dock .up .uph { flex-direction: column; gap: 2px; } }
 @media (max-width: 760px) {
-  .dock .ups { gap: 6px; }
-  .dock .up { flex: 0 0 calc((100% - 24px) / 4.7); padding: 6px 4px; gap: 4px; border-radius: 12px; text-align: center; align-items: center; }
+  .dock .ups { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .dock .up { padding: 6px 4px; gap: 4px; border-radius: 12px; text-align: center; align-items: center; }
   .dock .up .uph { flex-direction: column; gap: 2px; font-size: 12px; } .dock .up .nm, .dock .up .ds { display: none; } .dock .up .sn, .dock .up .ulv { display: block; }
   .dock .up .ulv { font-size: 10.5px; line-height: 1.2; } .dock .up .pips { width: 100%; gap: 1.5px; } .dock .up .pips i { height: 4px; }
   .dock .up .buy { padding: 6px 4px; font-size: 12.5px; width: 100%; gap: 3px; } .dock .up .buy svg { width: 14px; height: 14px; }
   .dock .launch { padding: 12px 20px; font-size: 19px; } .docktitle h2 { font-size: 22px; }
 }
-@media (min-width: 1180px) { .dock .ups { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; } .dock .up { flex: none; } }
+
 .up { background: rgba(255, 255, 255, .78); border: 1.5px solid #dce5ee; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 6px; text-align: left; min-width: 0; }
 .uph { display: flex; align-items: center; gap: 8px; font-size: 15px; } .uph .ic { color: #5ca9d6; display: grid; } .uph .ic svg { width: 22px; height: 22px; }
 .pips { display: flex; gap: 3px; } .pips i { flex: 1; height: 6px; border-radius: 3px; background: #dce5ee; }
@@ -2479,7 +2480,8 @@ function w2Step(st, dt, ctl) {
   while (st.pi < course2.presents.length && course2.presents[st.pi].s < st.s - 2) st.pi++;
   for (let k = st.pi; k < course2.presents.length && course2.presents[k].s < st.s + 2; k++) {
     const p = course2.presents[k];
-    if (!st.got.has(k) && Math.abs(p.s - st.s) < 1.4 && Math.abs(p.x - st.x) < P.magnet && Math.abs(p.h - (st.h + 0.9)) < 1.5 + P.magnet * 0.3) { st.got.add(k); st.value += W2CFG.values[p.kind]; st.events.push('get:' + k); }
+    // a present's pickup zone reaches straight up: passing over one in the air counts
+    if (!st.got.has(k) && Math.abs(p.s - st.s) < 1.4 && Math.abs(p.x - st.x) < P.magnet && st.h + 0.9 > p.h - 1.5) { st.got.add(k); st.value += W2CFG.values[p.kind]; st.events.push('get:' + k); }
   }
   st.t += dt;
 }
