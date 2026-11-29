@@ -153,6 +153,15 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 .dock .launch { padding: 14px 28px; flex: none; }
 .dock .ups { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding: 2px 2px 6px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x; }
 .dock .up { flex: 0 0 158px; scroll-snap-align: start; }
+.up .sn, .up .ulv { display: none; } .up .ulv { margin: 0; font-size: 12px; color: #3c6a88; min-height: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .dock .ups { gap: 6px; }
+  .dock .up { flex: 0 0 calc((100% - 24px) / 4.7); padding: 6px 4px; gap: 4px; border-radius: 12px; text-align: center; align-items: center; }
+  .dock .up .uph { flex-direction: column; gap: 2px; font-size: 12px; } .dock .up .nm, .dock .up .ds { display: none; } .dock .up .sn, .dock .up .ulv { display: block; }
+  .dock .up .ulv { font-size: 10.5px; line-height: 1.2; } .dock .up .pips { width: 100%; gap: 1.5px; } .dock .up .pips i { height: 4px; }
+  .dock .up .buy { padding: 6px 4px; font-size: 12.5px; width: 100%; gap: 3px; } .dock .up .buy svg { width: 14px; height: 14px; }
+  .dock .launch { padding: 12px 20px; font-size: 19px; } .docktitle h2 { font-size: 22px; }
+}
 @media (min-width: 1180px) { .dock .ups { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; } .dock .up { flex: none; } }
 .up { background: rgba(255, 255, 255, .78); border: 1.5px solid #dce5ee; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 6px; text-align: left; min-width: 0; }
 .uph { display: flex; align-items: center; gap: 8px; font-size: 15px; } .uph .ic { color: #5ca9d6; display: grid; } .uph .ic svg { width: 22px; height: 22px; }
@@ -2167,6 +2176,7 @@ const W2CFG = {
   checkpoint: [0, 300, 700, 1200, 1800],       // one-time bonus for reaching each region
   G: 9.8,
   stopV: 1.5,                                  // a run ends once the car is slower than this
+  jumpCap: 5.5,                                // the most upward speed a ramp can give (m/s), so fast jumps stay low enough to grab presents
   slope: 0.09,                                 // how steeply the whole mountain falls away
   regionMu: [1, 1.08, 1.2, 1.32, 1.42],        // the snow gets a little heavier in each later region
   // each upgrade stat = base + per-level step (frame drag and suspension landing scale down instead)
@@ -2174,18 +2184,18 @@ const W2CFG = {
     land: [0.3, 0.085], rough: [2.6, 0.17], jump: [1, 0.06], magnet: [1.2, 0.34] },
   mult: [1, 1.2, 1.4, 1.6, 1.8, 2, 2.1, 2.25, 2.5, 2.75, 3],   // Present Multiplier: presents earned per run are multiplied by this
   costs: {                                     // cost of level n = base * grow^n (rounded)
-    sling: [170, 1.54], frame: [185, 1.54], wheels: [170, 1.54], boost: [195, 1.53], susp: [185, 1.53], magnet: [135, 1.52], mult: [240, 1.57],
+    sling: [70, 1.78], frame: [75, 1.78], wheels: [70, 1.78], boost: [80, 1.77], susp: [75, 1.77], magnet: [60, 1.76], mult: [95, 1.8],
   },
 };
 const W2_START = 22;                           // where the slingshot stands on the track
 const UPS = [
-  { id: 'sling', name: 'Slingshot Power', icon: 'sling', what: L => `Launch speed ${Math.round(w2Stats({ ...w2.up, sling: L }).v0 * 3.6)} km/h` },
-  { id: 'frame', name: 'Vehicle Frame', icon: 'frame', what: L => `Keeps ${Math.round(w2Stats({ ...w2.up, frame: L }).keep * 100)}% speed when you hit ice` },
-  { id: 'wheels', name: 'Wheels', icon: 'wheel', what: L => `Rolls ${Math.round((1 - w2Stats({ ...w2.up, wheels: L }).mu / W2CFG.phys.mu[0]) * 100)}% easier on ice` },
-  { id: 'boost', name: 'Boost', icon: 'boost', what: L => { const s = w2Stats({ ...w2.up, boost: L }); return `${s.tank.toFixed(1)} s of boost, push ${s.boostAcc.toFixed(0)}`; } },
-  { id: 'susp', name: 'Suspension', icon: 'spring', what: L => `Lands jumps losing ${Math.round(w2Stats({ ...w2.up, susp: L }).land * 100)}% speed` },
-  { id: 'magnet', name: 'Present Magnet', icon: 'magnet', what: L => `Grabs presents ${w2Stats({ ...w2.up, magnet: L }).magnet.toFixed(1)} m away` },
-  { id: 'mult', name: 'Present Multiplier', icon: 'mult', what: L => `×${W2CFG.mult[L]} presents every run` },
+  { id: 'sling', name: 'Slingshot Power', icon: 'sling', short: 'Sling', val: L => `${Math.round(w2Stats({ ...w2.up, sling: L }).v0 * 3.6)} km/h`, what: L => `Launch speed ${Math.round(w2Stats({ ...w2.up, sling: L }).v0 * 3.6)} km/h` },
+  { id: 'frame', name: 'Vehicle Frame', icon: 'frame', short: 'Frame', val: L => `keeps ${Math.round(w2Stats({ ...w2.up, frame: L }).keep * 100)}%`, what: L => `Keeps ${Math.round(w2Stats({ ...w2.up, frame: L }).keep * 100)}% speed when you hit ice` },
+  { id: 'wheels', name: 'Wheels', icon: 'wheel', short: 'Wheels', val: L => `${Math.round((1 - w2Stats({ ...w2.up, wheels: L }).mu / W2CFG.phys.mu[0]) * 100)}% easier`, what: L => `Rolls ${Math.round((1 - w2Stats({ ...w2.up, wheels: L }).mu / W2CFG.phys.mu[0]) * 100)}% easier on ice` },
+  { id: 'boost', name: 'Boost', icon: 'boost', short: 'Boost', val: L => `${w2Stats({ ...w2.up, boost: L }).tank.toFixed(1)} s`, what: L => { const s = w2Stats({ ...w2.up, boost: L }); return `${s.tank.toFixed(1)} s of boost, push ${s.boostAcc.toFixed(0)}`; } },
+  { id: 'susp', name: 'Suspension', icon: 'spring', short: 'Springs', val: L => `lose ${Math.round(w2Stats({ ...w2.up, susp: L }).land * 100)}%`, what: L => `Lands jumps losing ${Math.round(w2Stats({ ...w2.up, susp: L }).land * 100)}% speed` },
+  { id: 'magnet', name: 'Present Magnet', icon: 'magnet', short: 'Magnet', val: L => `${w2Stats({ ...w2.up, magnet: L }).magnet.toFixed(1)} m`, what: L => `Grabs presents ${w2Stats({ ...w2.up, magnet: L }).magnet.toFixed(1)} m away` },
+  { id: 'mult', name: 'Present Multiplier', icon: 'mult', short: 'Presents ×', val: L => `×${W2CFG.mult[L]}`, what: L => `×${W2CFG.mult[L]} presents every run` },
 ];
 function w2Stats(up) {
   const p = W2CFG.phys, lin = (k, L) => p[k][0] + p[k][1] * L;
@@ -2408,8 +2418,8 @@ function planW2() {
     if (m > 110 && !nearPass(m) && r() < 0.16 + reg * 0.03) {
       const H = 1.5 + reg * 0.2;
       P.ramps.push({ s0: W2_START + m, s1: W2_START + m + 8, H });
-      const vN = 16 + reg * 6, vy = vN * 0.27;
-      for (let k = 1; k <= 5; k++) { const t = k * 0.22, h = H + vy * t - 0.5 * W2CFG.G * t * t; if (h > 0.6) P.presents.push({ s: W2_START + m + 8 + vN * t, x: 0, h: h + 0.6, kind: k === 3 ? pickKind(Math.min(4, reg + 1)) : pickKind(reg) }); }
+      const vN = 16 + reg * 6;
+      for (let k = 0; k < 5; k++) P.presents.push({ s: W2_START + m + 8 + 3 + k * 3.2, x: 0, h: H + 1.3, kind: k === 2 ? pickKind(Math.min(4, reg + 1)) : pickKind(reg) });
       m += 8 + vN * 1.3 + 12; continue;
     }
     const count = 3 + Math.floor(r() * (3 + reg)), mode = Math.floor(r() * 3), a = lanes[Math.floor(r() * 3)], ph = r() * 6;
@@ -2458,7 +2468,7 @@ function w2Step(st, dt, ctl) {
   }
   st.v = Math.max(0, st.v);
   const s0 = st.s; st.s += st.v * dt;
-  if (!st.air) { const rp = course2.ramps.find(q => s0 < q.s1 && st.s >= q.s1); if (rp) { st.air = true; st.h = rp.H; st.vy = st.v * 0.27 * P.jump; st.events.push('jump'); } }
+  if (!st.air) { const rp = course2.ramps.find(q => s0 < q.s1 && st.s >= q.s1); if (rp) { st.air = true; st.h = rp.H; st.vy = Math.min(st.v * 0.27, W2CFG.jumpCap) * P.jump; st.events.push('jump'); } }
   // ice blocks
   while (st.bi < course2.blocks.length && course2.blocks[st.bi].s < st.s - 1.2) st.bi++;
   for (let k = st.bi; k < course2.blocks.length && course2.blocks[k].s < st.s + 1.2; k++) {
@@ -2751,9 +2761,10 @@ function renderHub() {
   renderMap(document.getElementById('w2map'), w2.best);
   document.getElementById('w2ups').innerHTML = UPS.map(u => {
     const L = w2.up[u.id], max = L >= 10, cost = max ? 0 : upCost(u.id, L), can = !max && w2.presents >= cost;
-    return `<div class="up"><div class="uph"><span class="ic">${ICONS[u.icon]}</span><b>${u.name}</b></div>
+    return `<div class="up"><div class="uph"><span class="ic">${ICONS[u.icon]}</span><b class="nm">${u.name}</b><b class="sn">${u.short}</b></div>
+      <p class="ulv">Lv ${L} · ${u.val(L)}</p>
       <div class="pips">${Array.from({ length: 10 }, (_, i) => `<i class="${i < L ? 'on' : ''}"></i>`).join('')}</div>
-      <p>${max ? u.what(L) : u.what(L + 1)}</p>
+      <p class="ds">${max ? u.what(L) : u.what(L + 1)}</p>
       <button class="fbtn buy" type="button" data-up="${u.id}" ${can ? '' : 'disabled'}>${max ? 'Max' : `${ICONS.present}<span>${fmt(cost)}</span>`}</button></div>`;
   }).join('');
   document.getElementById('w2stats').textContent = `${w2.launches} launches · best ${fmt(w2.best)} m${w2.done ? ' · Christmas Wonderland complete!' : ''}`;
@@ -3394,7 +3405,7 @@ function sfxWhoosh(up) {
   chime(freq(up ? 'G5' : 'C6'), t + 1.4, 0.1, 1.2, sfxBus); chime(freq(up ? 'D6' : 'G6'), t + 1.5, 0.08, 1.2, sfxBus);
 }
 
-window.cocoaDebug = { openWorlds, playWorld, stepWorld, get travel() { return travel; }, w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); saveW2(); }, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
+window.cocoaDebug = { w2step: (st, dt) => w2Step(st, dt, { target: st.x, boost: false }), openWorlds, playWorld, stepWorld, get travel() { return travel; }, w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); saveW2(); }, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
 newRide(null);
 requestAnimationFrame(tick);
 </script>
