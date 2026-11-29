@@ -2386,15 +2386,15 @@ const ICE = '#bdebff', CRYSTAL = hdr(0x8edcf5, 2.2), GOLD = '#f4d477', CRAN = '#
 // ---- presents (the currency) and ice blocks
 const presentW2 = (() => {
   const t = {};
-  const spec = { small: [0.5, '#bdebff', '#dce5ee', 0x8edcf5], medium: [0.65, '#f8fcff', '#8edcf5', 0xbdebff], large: [0.85, '#dce5ee', '#f4d477', 0xf4d477], golden: [0.95, '#f4d477', '#ffffff', 0xffe6a0] };
+  const spec = { small: [0.55, '#d8263a', '#f4d477', 0xff6070], medium: [0.68, '#1f6fd1', '#ffffff', 0x6fb4ff], large: [0.85, '#1c9a5c', '#f4d477', 0x6fe0a0], golden: [0.95, '#f4d477', '#ffffff', 0xffe6a0] };   // bright colours that stand out on snow
   for (const [k, [s, box, rib, glow]] of Object.entries(spec)) {
     const g = new THREE.Group();
-    const bm = new THREE.MeshStandardMaterial({ color: box, roughness: k === 'golden' ? 0.2 : 0.45, metalness: k === 'golden' ? 0.8 : 0.1, emissive: k === 'golden' ? 0x6a4a00 : 0x0a1a24 });
+    const bm = new THREE.MeshStandardMaterial({ color: box, roughness: k === 'golden' ? 0.2 : 0.35, metalness: k === 'golden' ? 0.8 : 0.1, emissive: k === 'golden' ? 0x6a4a00 : new THREE.Color(box).multiplyScalar(0.35) });
     const rm = new THREE.MeshStandardMaterial({ color: rib, roughness: 0.3, metalness: 0.5, emissive: 0x1a1a1a });
     g.add(new THREE.Mesh(new RoundedBoxGeometry(s, s * 0.9, s, 2, s * 0.08), bm));
     g.add(new THREE.Mesh(new THREE.BoxGeometry(s * 1.03, s * 0.92, s * 0.2), rm)); g.add(new THREE.Mesh(new THREE.BoxGeometry(s * 0.2, s * 0.92, s * 1.03), rm));
     for (const sx of [-1, 1]) { const b = new THREE.Mesh(new THREE.TorusGeometry(s * 0.2, s * 0.07, 6, 12), rm); b.position.set(sx * s * 0.17, s * 0.58, 0); b.rotation.z = sx * -0.6; g.add(b); }
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: k === 'golden' ? 0.9 : 0.5 })); sp.scale.setScalar(s * (k === 'golden' ? 4 : 2.6)); g.add(sp);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: k === 'golden' ? 0.9 : 0.6 })); sp.scale.setScalar(s * (k === 'golden' ? 4 : 2.9)); g.add(sp);
     t[k] = g;
   }
   const block = new THREE.Group();
