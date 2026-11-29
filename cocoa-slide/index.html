@@ -267,7 +267,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 #w3hud .hearts { display: flex; gap: 3px; } #w3hud .hearts svg { width: 24px; height: 24px; fill: #ff4d5e; stroke: #fff; stroke-width: 1.5; } #w3hud .hearts svg.off { fill: rgba(255, 255, 255, .15); stroke: rgba(255, 255, 255, .4); }
 #w3hud .bells { display: flex; align-items: center; gap: 4px; font-size: 22px; font-variant-numeric: tabular-nums; } #w3hud .bells svg { width: 28px; height: 28px; }
 .howto.w3 .howcard { background: linear-gradient(#9a2030, #4a0c14); border-color: rgba(255, 214, 150, .65); } .howto.w3 .eyebrow { color: #ffd27a; }
-#glabel3 b { color: #ff8a7a; } #worlds[data-world="3"] .wplay { color: #3a0a10; }
+#glabel3 b { color: #ff8a7a; } #worlds[data-world="3"] .wplay { color: #3a0a10; } #worlds .wplay:disabled { color: rgba(255, 255, 255, .7); }
 .wtheme-toggle { pointer-events: auto; position: absolute; top: calc(48px + env(safe-area-inset-top, 0px)); left: 0; right: 0; display: flex; justify-content: center; }
 .themeBtn[aria-pressed="false"] svg { opacity: .5; }
 @keyframes popin { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
@@ -423,7 +423,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
   <div class="wtheme-toggle"><button class="pill themeBtn" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 11h-4l4 7H5l4-7H5z"/><path d="M12 20v2"/></svg><span>Christmas look</span></button></div>
   <div class="glabel" id="glabel1" hidden><b>WORLD 1</b><span>Cocoa Village</span></div>
   <div class="glabel" id="glabel2" hidden><b>WORLD 2</b><span>FROSTBOUND: CHRISTMAS WONDERLAND</span><em>Locked</em></div>
-  <div class="glabel" id="glabel3" hidden><b>WORLD 3</b><span>SANTA'S WORKSHOP</span></div>
+  <div class="glabel" id="glabel3" hidden><b>WORLD 3</b><span>SANTA'S WORKSHOP</span><em>Locked</em></div>
   <button class="wnav" id="wPrev" type="button" aria-label="Previous world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="wnav" id="wNext" type="button" aria-label="Next world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="wcard">
@@ -1817,7 +1817,7 @@ document.getElementById('play').addEventListener('click', () => {
   startAudio();
   started = true; startEl.hidden = true; muteEl.hidden = false;
   let lastW = 1; try { lastW = +localStorage.getItem('cocoaSlide.lastWorld') || 1; } catch (e) {}
-  if (lastW === 2 && w2Open()) enterW2(); else showMenu();
+  if (lastW === 2 && w2Open()) enterW2(); else if (lastW === 3 && w3Open()) { enterW3(); showW3Menu(); } else showMenu();
   try { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el)?.catch?.(() => {}); } catch (e) {}
   try { navigator.wakeLock?.request('screen').catch(() => {}); } catch (e) {}
   sfxWhee(); perf.t = 0; perf.n = 0; perf.sum = 0;
@@ -3338,7 +3338,8 @@ function ensurePlanets() {
 // ---- the world map screen
 const worldsEl = document.getElementById('worlds'), atmoEl = document.getElementById('atmo');
 const glabels = [document.getElementById('glabel1'), document.getElementById('glabel2'), document.getElementById('glabel3')];
-const w2Open = () => true;   // World 2 is open to everyone (it used to need 3 stars on every World 1 level)
+const w2Open = () => true;
+const w3Open = () => !!w2.done;   // World 3 opens once World 2 is finished   // World 2 is open to everyone (it used to need 3 stars on every World 1 level)
 let WORLDS = [];
 const worldList = () => [
   { num: 'WORLD 1', name: 'Cocoa Village', theme: 'A cozy night ride down a glowing hot chocolate slide, past marshmallow friends and twinkling cabins.', accent: '#ffc070', atmo: 'radial-gradient(circle at 50% 55%, #ffe2b8 0%, #c79060 35%, #3a2350 75%, #120a24 100%)' },
@@ -3350,6 +3351,10 @@ function worldInfo(i) {
   if (i === 0) {
     const stars = best.reduce((a, b) => a + b, 0), open = best.filter((_, k) => isOpen(k + 1)).length;
     return { pct: Math.round(stars / (LEVELS * 3) * 100), rows: [['Stars', `${stars} / ${LEVELS * 3}`], ['Levels open', `${open} / ${LEVELS}`], ['Status', 'Unlocked']], open: true };
+  }
+  if (i === 2 && !w3Open()) {
+    const pct = w2.done ? 100 : Math.round(clamp(w2.best / W2CFG.T, 0, 1) * 100);
+    return { pct: 0, rows: [['Status', 'Locked'], ['To unlock', 'Finish World 2'], ['World 2', `${pct}% done`]], open: false };
   }
   if (i === 2) {
     const stars = best3.reduce((a, b) => a + b, 0), open = best3.filter((_, k) => w3open(k + 1)).length;
@@ -3372,7 +3377,7 @@ function renderWorldCard() {
   worldsEl.dataset.world = String(i + 1);
   document.getElementById('wPrev').disabled = i === 0; document.getElementById('wNext').disabled = i === WORLDS.length - 1;
   document.querySelectorAll('#wDots i').forEach((d, k) => d.classList.toggle('on', k === i));
-  glabels[1].classList.toggle('locked', !w2Open());
+  glabels[1].classList.toggle('locked', !w2Open()); glabels[2].classList.toggle('locked', !w3Open());
 }
 // ---- How to Play: shown the first time you enter each world, and from the "?" on the world map
 const HOWTO = {
@@ -3513,7 +3518,7 @@ function applyTravelCam(cam = camera, lk = look, sc = scene) {
 }
 function playWorld() {
   if (travel.state !== 'select') return;
-  const i = travel.idx; if (i === 1 && !w2Open()) return;
+  const i = travel.idx; if ((i === 1 && !w2Open()) || (i === 2 && !w3Open())) return;
   worldsEl.hidden = true; for (const el of glabels) el.hidden = true;
   travel.state = 'in'; travel.mode = 'space'; travel.t = 0; travel.target = i + 1; sfxWhoosh(false);
 }
