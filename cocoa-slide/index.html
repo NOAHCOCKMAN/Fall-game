@@ -255,6 +255,21 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 .howto.w2 .howsteps li { background: rgba(255, 255, 255, .8); border: 1.5px solid #dce5ee; }
 .howto.w2 .howgo { color: #fff; background: linear-gradient(#8edcf5, #5ca9d6); box-shadow: 0 5px 0 #2c6f99, 0 0 18px rgba(142, 220, 245, .7); }
 .whelp { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font: 700 14px/1 var(--font); cursor: pointer; padding: 0; vertical-align: 1px; margin-left: 4px; }
+/* World 3 · Santa's Workshop: crimson, warm wood and gold */
+.w3p { background: radial-gradient(ellipse at 50% 40%, rgba(120, 20, 30, .55), rgba(30, 6, 10, .88)); }
+.w3p h2 { text-shadow: 0 5px 0 #5a0f18, 0 0 40px rgba(255, 140, 110, .45); }
+.w3grid { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 420px); }
+.w3p .lv { background: linear-gradient(#c0392b, #7a1820); border-color: rgba(255, 214, 150, .75); box-shadow: 0 4px 0 #3a0a10; }
+.w3goals .goal { font-size: 18px; text-align: left; justify-content: flex-start; } .w3goals .goal.top { font-size: 18px; }
+#w3hud { position: fixed; z-index: 2; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px;
+  padding: 6px 16px; border-radius: 999px; background: rgba(60, 10, 16, .6); border: 2px solid rgba(255, 214, 150, .45); white-space: nowrap; }
+#w3hud .lvl { font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 246, 230, .85); }
+#w3hud .hearts { display: flex; gap: 3px; } #w3hud .hearts svg { width: 24px; height: 24px; fill: #ff4d5e; stroke: #fff; stroke-width: 1.5; } #w3hud .hearts svg.off { fill: rgba(255, 255, 255, .15); stroke: rgba(255, 255, 255, .4); }
+#w3hud .bells { display: flex; align-items: center; gap: 4px; font-size: 22px; font-variant-numeric: tabular-nums; } #w3hud .bells svg { width: 28px; height: 28px; }
+.howto.w3 .howcard { background: linear-gradient(#9a2030, #4a0c14); border-color: rgba(255, 214, 150, .65); } .howto.w3 .eyebrow { color: #ffd27a; }
+#glabel3 b { color: #ff8a7a; } #worlds[data-world="3"] .wplay { color: #3a0a10; }
+.wtheme-toggle { pointer-events: auto; position: absolute; top: calc(48px + env(safe-area-inset-top, 0px)); left: 0; right: 0; display: flex; justify-content: center; }
+.themeBtn[aria-pressed="false"] svg { opacity: .5; }
 @keyframes popin { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { #play, #hint, .btn.go { animation: none; } }
 </style>
@@ -299,6 +314,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
     <button class="pill" id="toWorlds" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Worlds</button>
     <button class="pill" id="resetAsk" type="button">Reset progress</button>
     <span id="resetConfirm" hidden><button class="pill warn" id="resetYes" type="button">Erase all stars</button> <button class="pill" id="resetNo" type="button">Cancel</button></span>
+    <button class="pill themeBtn" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 11h-4l4 7H5l4-7H5z"/><path d="M12 20v2"/></svg><span>Christmas look</span></button>
   </div>
   <h2>Cocoa Village</h2>
   <p class="sub" id="saveNote" style="font-size:13px;opacity:.75">Loading your saved progress…</p>
@@ -358,6 +374,41 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
   </div>
 </div>
 
+<div id="w3menu" class="panel w3p" hidden>
+  <div class="topbar">
+    <button class="pill" id="w3worlds" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Worlds</button>
+    <button class="pill themeBtn" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 11h-4l4 7H5l4-7H5z"/><path d="M12 20v2"/></svg><span>Christmas look</span></button>
+  </div>
+  <h2 id="w3title">Santa's Workshop</h2>
+  <p class="sub">World 3 · 12 levels</p>
+  <div class="grid w3grid" id="w3grid"></div>
+  <p class="sub" id="w3note" style="font-size:14px;opacity:.8"></p>
+</div>
+<div id="w3intro" class="panel w3p" hidden>
+  <h2 id="w3introTitle">Level 1</h2>
+  <p class="sub">Hop to the door! Each goal is a star.</p>
+  <div class="goals w3goals" id="w3goals"></div>
+  <div class="row">
+    <button class="btn" id="w3introMenu" type="button" aria-label="All levels"><svg viewBox="0 0 48 48" fill="#4a2412" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="27" y="6" width="15" height="15" rx="4"/><rect x="6" y="27" width="15" height="15" rx="4"/><rect x="27" y="27" width="15" height="15" rx="4"/></svg></button>
+    <button class="btn go" id="w3go" type="button" aria-label="Start level"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4l26 16-26 16z" fill="#4a2412" stroke="#4a2412" stroke-width="4" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+<div id="w3hud" hidden aria-live="polite">
+  <span class="lvl">Level <span id="w3lvl">1</span></span>
+  <span class="hearts" id="w3hearts"></span>
+  <span class="bells"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8c-7 0-11 6-11 14v8l-4 5h30l-4-5v-8c0-8-4-14-11-14z" fill="#f2c14e" stroke="#8a5a0e" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="39" r="3.5" fill="#8a5a0e"/></svg><b id="w3bells">0/3</b></span>
+</div>
+<div id="w3res" class="panel w3p" hidden>
+  <h2 id="w3resTitle">You made it!</h2>
+  <div class="bigstars" id="w3resStars"></div>
+  <div class="goals w3goals" id="w3resGoals"></div>
+  <div class="row">
+    <button class="btn" id="w3toMenu" type="button" aria-label="All levels"><svg viewBox="0 0 48 48" fill="#4a2412" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="27" y="6" width="15" height="15" rx="4"/><rect x="6" y="27" width="15" height="15" rx="4"/><rect x="27" y="27" width="15" height="15" rx="4"/></svg></button>
+    <button class="btn" id="w3again" type="button" aria-label="Try again"><svg viewBox="0 0 48 48" fill="none" stroke="#4a2412" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M36 6v10H26"/></svg></button>
+    <button class="btn go" id="w3next" type="button" aria-label="Next level"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4l26 16-26 16z" fill="#4a2412" stroke="#4a2412" stroke-width="4" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
 <div id="howto" class="howto" hidden>
   <div class="howcard" role="dialog" aria-modal="true" aria-labelledby="howTitle">
     <p class="eyebrow" id="howWorld">World 1</p>
@@ -369,8 +420,10 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 <div id="atmo"></div>
 <div id="worlds" hidden>
   <p class="wtitle">Choose a world</p>
+  <div class="wtheme-toggle"><button class="pill themeBtn" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 11h-4l4 7H5l4-7H5z"/><path d="M12 20v2"/></svg><span>Christmas look</span></button></div>
   <div class="glabel" id="glabel1" hidden><b>WORLD 1</b><span>Cocoa Village</span></div>
   <div class="glabel" id="glabel2" hidden><b>WORLD 2</b><span>FROSTBOUND: CHRISTMAS WONDERLAND</span><em>Locked</em></div>
+  <div class="glabel" id="glabel3" hidden><b>WORLD 3</b><span>SANTA'S WORKSHOP</span></div>
   <button class="wnav" id="wPrev" type="button" aria-label="Previous world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="wnav" id="wNext" type="button" aria-label="Next world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="wcard">
@@ -380,7 +433,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
     <div class="wprog"><span id="wPct">0% complete</span><div class="wbar"><i id="wBar"></i></div></div>
     <div class="wstats" id="wStats"></div>
     <button class="wplay" id="wPlay" type="button">PLAY WORLD</button>
-    <div class="wdots" id="wDots"><i></i><i></i></div>
+    <div class="wdots" id="wDots"><i></i><i></i><i></i></div>
     <p class="whint">Swipe or use the arrows to switch worlds</p>
   </div>
 </div>
@@ -435,6 +488,8 @@ const hProf = x => HC * Math.pow(Math.min(1, Math.abs(x) / W), CPOW);
 const yawAt = s => 0.42 * Math.sin(s / 61) + 0.30 * Math.sin(s / 37 + 1.3) + 0.16 * Math.sin(s / 23 + 4.1);
 const bumpAt = s => 0.9 * (0.5 + 0.5 * Math.sin(s / 27)) + 0.4 * (0.5 + 0.5 * Math.sin(s / 11 + 2));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// Christmas or basic look for every world (saved on this device)
+let XMAS = (() => { try { return localStorage.getItem('cocoaSlide.theme') !== 'basic'; } catch (e) { return true; } })();
 let rideOff = 0;
 
 // ---------------------------------------------------------------- levels: World 1, Cocoa Village
@@ -1601,6 +1656,22 @@ const SONGS = [
          'G5 1.5 F5 .5 E5 1 D5 1 C5 1 D5 1 E5 1 C5 1 A5 .5 A5 .5 A5 .5 A5 .5 G5 1.5 F5 .5 E5 1 D5 1 C5 2',
     chords: 'C C G G.C C C G G.C G C D G C C F G.C' },
 ];
+// the basic theme plays everyday songs instead: Twinkle Twinkle, Ode to Joy, Mary Had a Little Lamb (no sleigh bells)
+const BASIC_SONGS = [
+  { bpm: 120, bar: 4, bells: false,
+    mel: 'C5 1 C5 1 G5 1 G5 1 A5 1 A5 1 G5 2 F5 1 F5 1 E5 1 E5 1 D5 1 D5 1 C5 2 ' + 'G5 1 G5 1 F5 1 F5 1 E5 1 E5 1 D5 2 '.repeat(2) +
+         'C5 1 C5 1 G5 1 G5 1 A5 1 A5 1 G5 2 F5 1 F5 1 E5 1 E5 1 D5 1 D5 1 C5 2',
+    chords: 'C F.C F.C G.C C.F C.G C.F C.G C F.C F.C G.C' },
+  { bpm: 132, bar: 4, bells: false,
+    mel: 'E5 1 E5 1 F5 1 G5 1 G5 1 F5 1 E5 1 D5 1 C5 1 C5 1 D5 1 E5 1 E5 1.5 D5 .5 D5 2 ' +
+         'E5 1 E5 1 F5 1 G5 1 G5 1 F5 1 E5 1 D5 1 C5 1 C5 1 D5 1 E5 1 D5 1.5 C5 .5 C5 2 ' +
+         'D5 1 D5 1 E5 1 C5 1 D5 1 E5 .5 F5 .5 E5 1 C5 1 D5 1 E5 .5 F5 .5 E5 1 D5 1 C5 1 D5 1 G4 2 ' +
+         'E5 1 E5 1 F5 1 G5 1 G5 1 F5 1 E5 1 D5 1 C5 1 C5 1 D5 1 E5 1 D5 1.5 C5 .5 C5 2',
+    chords: 'C G C G C G C G.C G.C G.C G C.G C G C G.C' },
+  { bpm: 126, bar: 4, bells: false,
+    mel: 'E5 1.5 D5 .5 C5 1 D5 1 E5 1 E5 1 E5 2 D5 1 D5 1 D5 2 E5 1 G5 1 G5 2 E5 1.5 D5 .5 C5 1 D5 1 E5 1 E5 1 E5 1 E5 1 D5 1 D5 1 E5 1 D5 1 C5 4',
+    chords: 'C C G C C C G C' },
+];
 function compile(song) {
   const ev = []; let beat = 0; const tk = song.mel.trim().split(/\s+/);
   for (let i = 0; i < tk.length; i += 2) { const d = parseFloat(tk[i + 1]); if (tk[i] !== 'R') ev.push({ b: beat, kind: 'lead', f: freq(tk[i]), d }); beat += d; }
@@ -1615,11 +1686,11 @@ function compile(song) {
     }
   });
   const total = Math.max(beat, bars.length * song.bar);
-  for (let b = 0; b < total; b += song.jingle ? 0.5 : 1) ev.push({ b, kind: 'bell', v: b % 1 ? 0.5 : 1 });
+  if (song.bells !== false) for (let b = 0; b < total; b += song.jingle ? 0.5 : 1) ev.push({ b, kind: 'bell', v: b % 1 ? 0.5 : 1 });
   ev.sort((a, b) => a.b - b.b);
   return { ev, total, spb: 60 / song.bpm };
 }
-const compiled = SONGS.map(compile);
+let compiled = (XMAS ? SONGS : BASIC_SONGS).map(compile);
 let songI = 0, evI = 0, songT0 = 0, noiseBuf = null;
 function env(g, t, peak, attack, decay) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay); }
 function osc(type, f, t, end, dest, gain = 1) { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; let n = o; if (gain !== 1) { const g = ctx.createGain(); g.gain.value = gain; o.connect(g); n = g; } n.connect(dest); o.start(t); o.stop(end); return o; }
@@ -1887,9 +1958,12 @@ const SAVE = 'cocoaSlide.world1';
 let best = (() => { try { const a = JSON.parse(localStorage.getItem(SAVE)); if (Array.isArray(a) && a.length === LEVELS) return a.map(v => Math.max(0, Math.min(3, v | 0))); } catch (e) {} return Array(LEVELS).fill(0); })();
 // progress lives in two places: this browser, and the player's own private record in their claude.ai account
 // (that copy survives updates, cleared browsers and other devices). On load the two are merged, best stars win.
+const W3L = 12, SAVE3 = 'cocoaSlide.world3';
+let best3 = (() => { try { const a = JSON.parse(localStorage.getItem(SAVE3)); if (Array.isArray(a) && a.length === W3L) return a.map(v => Math.max(0, Math.min(3, v | 0))); } catch (e) {} return Array(W3L).fill(0); })();
 const cloud = { ref: null, state: 'checking' };
+const cloudDoc = () => ({ world1: best.slice(), world2: w2, world3: best3.slice(), updated: Date.now() });
 const saveLocal = () => { try { localStorage.setItem(SAVE, JSON.stringify(best)); } catch (e) {} };
-const saveBest = () => { saveLocal(); if (cloud.ref) cloud.ref.set({ world1: best.slice(), world2: w2, updated: Date.now() }).catch(() => { cloud.state = 'device'; renderSaveNote(); }); };
+const saveBest = () => { saveLocal(); if (cloud.ref) cloud.ref.set(cloudDoc()).catch(() => { cloud.state = 'device'; renderSaveNote(); }); };
 function renderSaveNote() {
   const el = document.getElementById('saveNote'); if (!el) return;
   el.textContent = cloud.state === 'cloud' ? 'Progress saves to your account automatically.' : cloud.state === 'checking' ? 'Loading your saved progress…' : 'Progress saves on this device. Sign in to claude.ai to keep it in your account too.';
@@ -1911,9 +1985,12 @@ function renderSaveNote() {
     const saved2 = snap.exists ? snap.data().world2 : null;
     if (saved2) { const c2 = cleanW2(saved2); if (w2Score(c2) > w2Score(w2)) { w2 = c2; saveW2Local(); } else if (w2Score(w2) > w2Score(c2)) cloudBehind = true; }
     else if (w2.launches > 0) cloudBehind = true;
+    const saved3 = snap.exists ? snap.data().world3 : null;
+    if (Array.isArray(saved3)) { let ch3 = false; for (let i = 0; i < W3L; i++) { const v = Math.max(0, Math.min(3, saved3[i] | 0)); if (v > best3[i]) { best3[i] = v; ch3 = true; } else if (best3[i] > v) cloudBehind = true; } if (ch3) try { localStorage.setItem(SAVE3, JSON.stringify(best3)); } catch (e) {} }
+    else if (best3.some(v => v > 0)) cloudBehind = true;
     cloud.ref = ref; cloud.state = 'cloud';
     if (changed) { saveLocal(); if (!menuEl.hidden) showMenu(); }
-    if (cloudBehind) await ref.set({ world1: best.slice(), world2: w2, updated: Date.now() });
+    if (cloudBehind) await ref.set(cloudDoc());
   } catch (e) { cloud.ref = null; cloud.state = 'device'; }
   renderSaveNote();
 })();
@@ -1927,22 +2004,22 @@ const pauseEl = document.getElementById('pause'), pauseBtn = document.getElement
 let paused = false;
 function hideAll() { for (const el of [menuEl, introEl, doneEl, pauseEl]) el.hidden = true; paused = false; pauseBtn.hidden = true; }
 function pauseGame() {
-  const w2run = world === 2 && run.state === 'run';
-  if (paused || (!w2run && (!playing || phase !== 'ride'))) return;
+  const w2run = world === 2 && run.state === 'run', w3run = world === 3 && w3.state === 'play';
+  if (paused || (!w2run && !w3run && (!playing || phase !== 'ride'))) return;
   paused = true; pauseBtn.hidden = true; hint.hidden = true; run.boostHeld = false;
-  document.getElementById('pauseInfo').textContent = w2run ? `${fmt(run.st.s - W2_START)} m · ${fmt(run.st.value)} presents so far` : `Level ${current} · ${rideScore} treats so far`;
+  document.getElementById('pauseInfo').textContent = w3run ? `Level ${w3.L} · ${w3.bells} of 3 bells` : w2run ? `${fmt(run.st.s - W2_START)} m · ${fmt(run.st.value)} presents so far` : `Level ${current} · ${rideScore} treats so far`;
   document.getElementById('pauseMenuLabel').textContent = w2run ? 'Garage' : 'Levels';
   pauseEl.hidden = false; document.getElementById('pauseResume').focus();
 }
 function resumeGame() { if (!paused) return; paused = false; pauseEl.hidden = true; pauseBtn.hidden = false; last = performance.now(); }
 pauseBtn.addEventListener('click', pauseGame);
 document.getElementById('pauseResume').addEventListener('click', resumeGame);
-document.getElementById('pauseRestart').addEventListener('click', () => { startAudio(); if (world === 2) { paused = false; pauseEl.hidden = true; startAim(); } else startLevel(current); });
-document.getElementById('pauseMenu').addEventListener('click', () => { if (world === 2) { paused = false; pauseEl.hidden = true; showHub(); } else showMenu(); });
+document.getElementById('pauseRestart').addEventListener('click', () => { startAudio(); if (world === 3) w3StartLevel(w3.L); else if (world === 2) { paused = false; pauseEl.hidden = true; startAim(); } else startLevel(current); });
+document.getElementById('pauseMenu').addEventListener('click', () => { if (world === 3) { paused = false; pauseEl.hidden = true; showW3Menu(); } else if (world === 2) { paused = false; pauseEl.hidden = true; showHub(); } else showMenu(); });
 addEventListener('keydown', e => { if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { if (paused) resumeGame(); else pauseGame(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 function showMenu() {
-  if (world === 2) leaveW2();
+  if (world === 2) leaveW2(); else if (world === 3) leaveW3();
   setTimeout(() => firstHowTo(1), 400);
   playing = false; hideAll(); clearCover(); hudEl.hidden = true; hint.hidden = true;
   if (ride && ride.L) newRide(null);
@@ -1956,7 +2033,7 @@ function showMenu() {
   gridEl.innerHTML = html;
   const total = best.reduce((a, b) => a + b, 0), all3 = best.every(v => v === 3);
   document.getElementById('world2').innerHTML = (void all3, w2Open())
-    ? `<b>World 2: Frostbound is open!</b>${w2.launches ? ` ${fmt(w2.best)} m best · ${fmt(w2.presents)} presents${w2.done ? ' · complete' : ''}` : ' A frozen Christmas wonderland.'}<button class="fbtn w2go" id="w2enter" type="button">Fly to Frostbound</button>`
+    ? `<b>World 2: Frostbound is open!</b>${w2.launches ? ` ${fmt(w2.best)} m best · ${fmt(w2.presents)} presents${w2.done ? ' · complete' : ''}` : (XMAS ? ' A frozen Christmas wonderland.' : ' A frozen winter wonderland.')}<button class="fbtn w2go" id="w2enter" type="button">Fly to Frostbound</button>`
     : `World 2: Frostbound opens when every level has 3 stars. <b>${total} / ${LEVELS * 3}</b> stars so far.`;
   menuEl.hidden = false; renderSaveNote();
 }
@@ -2013,6 +2090,7 @@ document.getElementById('go').addEventListener('click', () => { startAudio(); st
 
 function updateSanta(dt) {
   const s = santa;
+  if (!XMAS) { if (s.t >= 0) { s.t = -1; s.g.visible = false; } return; }
   if (s.t < 0) {
     s.next -= dt;
     if (s.next <= 0 && phase === 'ride' && dist < END - 40) { s.t = 0; s.side = Math.random() < 0.5 ? 1 : -1; s.g.visible = true; sfxSanta(); }
@@ -2045,6 +2123,7 @@ function tick(now) {
   }
   if (travelStep(rdt)) { requestAnimationFrame(tick); return; }
   if (world === 2) { w2Tick(dt); requestAnimationFrame(tick); return; }
+  if (world === 3) { w3Tick(dt); requestAnimationFrame(tick); return; }
   // steering
   if (keys.ArrowLeft || keys.a) { targetX = Math.max(-MAXX, targetX - 9 * dt); touched = true; }
   if (keys.ArrowRight || keys.d) { targetX = Math.min(MAXX, targetX + 9 * dt); touched = true; }
@@ -2795,7 +2874,7 @@ function renderHub() {
       <p class="ds">${max ? u.what(L) : u.what(L + 1)}</p>
       <button class="fbtn buy" type="button" data-up="${u.id}" ${can ? '' : 'disabled'}>${max ? 'Max' : `${ICONS.present}<span>${fmt(cost)}</span>`}</button></div>`;
   }).join('');
-  document.getElementById('w2stats').textContent = `${w2.launches} launches · best ${fmt(w2.best)} m${w2.done ? ' · Christmas Wonderland complete!' : ''}`;
+  document.getElementById('w2stats').textContent = `${w2.launches} launches · best ${fmt(w2.best)} m${w2.done ? (XMAS ? ' · Christmas Wonderland complete!' : ' · Winter Wonderland complete!') : ''}`;
 }
 function renderMap(el, bestM) {
   const T = W2CFG.T;
@@ -3108,8 +3187,8 @@ function paintPlanet(theme) {
   const TW = 2048, TH = 1024, mk = () => { const c = document.createElement('canvas'); c.width = TW; c.height = TH; return c; };
   const base = mk(), lit = mk(), rough = mk(), bump = mk();
   const gb = base.getContext('2d'), gl = lit.getContext('2d'), gr = rough.getContext('2d'), gh = bump.getContext('2d');
-  const r = rng(theme === 1 ? 1201 : 2203), w1 = theme === 1;
-  gb.fillStyle = w1 ? '#e2d9e6' : '#f6fbff'; gb.fillRect(0, 0, TW, TH);
+  const r = rng([0, 1201, 2203, 3307][theme]), w1 = theme === 1, w3 = theme === 3;
+  gb.fillStyle = w3 ? '#c23a3e' : w1 ? '#e2d9e6' : '#f6fbff'; gb.fillRect(0, 0, TW, TH);
   gl.fillStyle = '#000'; gl.fillRect(0, 0, TW, TH);
   gr.fillStyle = '#e0e0e0'; gr.fillRect(0, 0, TW, TH);
   gh.fillStyle = '#404040'; gh.fillRect(0, 0, TW, TH);
@@ -3122,35 +3201,35 @@ function paintPlanet(theme) {
     for (const off of [-1, 0, 1]) { g.save(); g.translate((u + off) * TW, v * TH); g.scale(sx, 1); const q = g.createRadialGradient(0, 0, 0, 0, 0, rad * TH); stops.forEach(([o, c]) => q.addColorStop(o, c)); g.fillStyle = q; g.fillRect(-rad * TH, -rad * TH, rad * TH * 2, rad * TH * 2); g.restore(); }
   };
   // gentle snow shading
-  for (let i = 0; i < 260; i++) blob(gb, r(), 0.1 + r() * 0.8, 0.01 + r() * 0.05, w1 ? (r() < 0.5 ? '#d2c6da' : '#efe8ee') : (r() < 0.5 ? '#dcefff' : '#ffffff'), 0.35);
+  for (let i = 0; i < 260; i++) blob(gb, r(), 0.1 + r() * 0.8, 0.01 + r() * 0.05, w3 ? (r() < 0.5 ? '#a82a32' : '#d85a4e') : w1 ? (r() < 0.5 ? '#d2c6da' : '#efe8ee') : (r() < 0.5 ? '#dcefff' : '#ffffff'), 0.35);
   const feat = { forests: [], villages: [], lakes: [], peaks: [], path: [] };
   const lat = () => 0.22 + r() * 0.56;
   for (let i = 0; i < 9; i++) {                           // lakes: cocoa in World 1, frozen blue in World 2
     const u = r(), v = lat(), rad = 0.03 + r() * 0.04; feat.lakes.push([u, v, rad]);
-    grad(gb, u, v, rad * 1.25, w1 ? [[0, '#3c1a0a'], [0.7, '#5a2a12'], [0.85, '#8a5a3a'], [1, 'rgba(226,217,230,0)']] : [[0, '#5ca9d6'], [0.55, '#8edcf5'], [0.82, '#bdebff'], [1, 'rgba(246,251,255,0)']]);
+    grad(gb, u, v, rad * 1.25, w3 ? [[0, '#1d8a82'], [0.6, '#2bb3a8'], [0.85, '#7fd8cf'], [1, 'rgba(194,58,62,0)']] : w1 ? [[0, '#3c1a0a'], [0.7, '#5a2a12'], [0.85, '#8a5a3a'], [1, 'rgba(226,217,230,0)']] : [[0, '#5ca9d6'], [0.55, '#8edcf5'], [0.82, '#bdebff'], [1, 'rgba(246,251,255,0)']]);
     blob(gr, u, v, rad, '#141414');
   }
   for (let i = 0; i < 26; i++) {                          // mountain ranges
     const u = r(), v = 0.12 + r() * 0.76, rad = 0.018 + r() * 0.03; feat.peaks.push([u, v, rad]);
-    grad(gb, u, v, rad * 1.6, w1 ? [[0, '#ffffff'], [0.35, '#f1ebe6'], [0.55, '#7a5038'], [0.85, '#5a3a28'], [1, 'rgba(90,58,40,0)']] : [[0, '#ffffff'], [0.4, '#e8f6ff'], [0.65, '#a9cbe2'], [1, 'rgba(169,203,226,0)']]);
+    grad(gb, u, v, rad * 1.6, w3 ? [[0, '#fff4c8'], [0.4, '#f2c14e'], [0.7, '#b8862a'], [1, 'rgba(184,134,42,0)']] : w1 ? [[0, '#ffffff'], [0.35, '#f1ebe6'], [0.55, '#7a5038'], [0.85, '#5a3a28'], [1, 'rgba(90,58,40,0)']] : [[0, '#ffffff'], [0.4, '#e8f6ff'], [0.65, '#a9cbe2'], [1, 'rgba(169,203,226,0)']]);
     grad(gh, u, v, rad * 1.6, [[0, '#ffffff'], [1, 'rgba(64,64,64,0)']]);
   }
   for (let i = 0; i < 22; i++) {                          // forests
     const u = r(), v = lat(), rad = 0.03 + r() * 0.05; feat.forests.push([u, v, rad]);
-    for (let k = 0; k < 90; k++) { const a = r() * 6.28, d = Math.sqrt(r()) * rad; blob(gb, u + Math.cos(a) * d / 2, v + Math.sin(a) * d, 0.0035 + r() * 0.003, w1 ? '#1f3a2a' : '#164d37', 0.85); }
+    for (let k = 0; k < 90; k++) { const a = r() * 6.28, d = Math.sqrt(r()) * rad; blob(gb, u + Math.cos(a) * d / 2, v + Math.sin(a) * d, 0.0035 + r() * 0.003, w3 ? '#1e6b4f' : w1 ? '#1f3a2a' : '#164d37', 0.85); }
   }
   for (let i = 0; i < 14; i++) {                          // villages twinkle on the night side
     const u = r(), v = lat(); feat.villages.push([u, v]);
-    for (let k = 0; k < 26; k++) { const a = r() * 6.28, d = r() * 0.025; blob(gl, u + Math.cos(a) * d / 2, v + Math.sin(a) * d, 0.0018 + r() * 0.0015, w1 ? '#ffc070' : ['#f4d477', '#b83d48', '#8edcf5'][k % 3]); }
-    grad(gl, u, v, 0.03, [[0, w1 ? 'rgba(255,170,80,.35)' : 'rgba(244,212,119,.3)'], [1, 'rgba(0,0,0,0)']]);
+    for (let k = 0; k < 26; k++) { const a = r() * 6.28, d = r() * 0.025; blob(gl, u + Math.cos(a) * d / 2, v + Math.sin(a) * d, 0.0018 + r() * 0.0015, w3 ? ['#ffd27a', '#ffffff', '#7dff8a'][k % 3] : w1 ? '#ffc070' : ['#f4d477', '#b83d48', '#8edcf5'][k % 3]); }
+    grad(gl, u, v, 0.03, [[0, w3 ? 'rgba(255,210,122,.35)' : w1 ? 'rgba(255,170,80,.35)' : 'rgba(244,212,119,.3)'], [1, 'rgba(0,0,0,0)']]);
   }
   // the slide winds around the whole planet
   for (let k = 0; k <= 600; k++) { const u = k / 600, v = 0.5 + 0.11 * Math.sin(u * Math.PI * 6) + 0.04 * Math.sin(u * Math.PI * 14 + 1); feat.path.push([u, v]); }
-  for (const [g, col, wdt] of [[gb, w1 ? '#5a2a12' : '#8edcf5', 0.007], [gr, '#202020', 0.007]]) {
+  for (const [g, col, wdt] of [[gb, w3 ? '#f2c14e' : w1 ? '#5a2a12' : '#8edcf5', 0.007], [gr, '#202020', 0.007]]) {
     g.strokeStyle = col; g.lineWidth = wdt * TH; g.lineCap = 'round'; g.beginPath();
     feat.path.forEach(([u, v], i) => { const x = u * TW, y = v * TH; i && Math.abs(u - feat.path[i - 1][0]) < 0.5 ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
   }
-  for (let k = 0; k < 600; k += 3) { const [u, v] = feat.path[k]; blob(gl, u, v - 0.006, 0.0016, w1 ? '#ffd49a' : (k % 2 ? '#f4d477' : '#dff6ff')); blob(gl, u, v + 0.006, 0.0016, w1 ? '#ffd49a' : '#dff6ff'); }
+  for (let k = 0; k < 600; k += 3) { const [u, v] = feat.path[k]; blob(gl, u, v - 0.006, 0.0016, w3 ? '#ffffff' : w1 ? '#ffd49a' : (k % 2 ? '#f4d477' : '#dff6ff')); blob(gl, u, v + 0.006, 0.0016, w3 ? '#ffd27a' : w1 ? '#ffd49a' : '#dff6ff'); }
   const tex = c => { const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t; };
   const map = tex(base); map.colorSpace = THREE.SRGBColorSpace; const lights = tex(lit); lights.colorSpace = THREE.SRGBColorSpace;
   return { map, lights, rough: tex(rough), bump: tex(bump), feat };
@@ -3162,11 +3241,11 @@ function instOn(group, kindName, mats, colors) {           // copy one of the wo
   for (const src of kinds[kindName].meshes) {
     const m = new THREE.InstancedMesh(src.geometry, src.material, mats.length);
     mats.forEach((mx, i) => { m.setMatrixAt(i, mx); if (src.tint && colors) m.setColorAt(i, colors[i]); });
-    m.castShadow = !src.material.isMeshBasicMaterial && !src.material.transparent; m.receiveShadow = true; group.add(m);
+    m.castShadow = !src.material.isMeshBasicMaterial && !src.material.transparent; m.receiveShadow = true; m.userData.kind = kindName; m.userData.part = kinds[kindName].meshes.indexOf(src); group.add(m);
   }
 }
 function buildPlanet(theme) {
-  const g = new THREE.Group(), w1 = theme === 1, P = paintPlanet(theme), r = rng(theme * 777);
+  const g = new THREE.Group(), w1 = theme === 1, w3 = theme === 3, P = paintPlanet(theme), r = rng(theme * 777);
   const surf = new THREE.Mesh(new THREE.SphereGeometry(GR, 160, 100), new THREE.MeshStandardMaterial({
     map: P.map, emissiveMap: P.lights, emissive: new THREE.Color(1, 1, 1), emissiveIntensity: w1 ? 1.6 : 1.1, roughnessMap: P.rough, roughness: 1, bumpMap: P.bump, bumpScale: 2, metalness: 0 }));
   if (w1) surf.material.color.set(0xcdbedb);   // World 1 keeps its night-time mood
@@ -3175,7 +3254,7 @@ function buildPlanet(theme) {
   const onSurf = (d, s, yaw = r() * 6.28, sink = 0.02) => { const q = new THREE.Quaternion().setFromUnitVectors(UP, d); q.multiply(new THREE.Quaternion().setFromAxisAngle(UP, yaw)); return new THREE.Matrix4().compose(d.clone().multiplyScalar(GR - sink), q, new THREE.Vector3(s, s, s)); };
   const around = (u, v, rad) => { const a = r() * 6.28, d = Math.sqrt(r()) * rad; return dir(u + Math.cos(a) * d / 2 / Math.max(0.3, Math.sin(v * Math.PI)), clamp(v + Math.sin(a) * d, 0.04, 0.96)); };
   // mountains
-  const mtn = bake([[new THREE.ConeGeometry(1, 1, 9), w1 ? '#5a3a28' : '#a9cbe2', M(0, 0.5)], [new THREE.ConeGeometry(0.46, 0.42, 9), w1 ? SNOW : '#f8fcff', M(0, 0.8)]]);
+  const mtn = bake([[new THREE.ConeGeometry(1, 1, 9), w3 ? '#d9a640' : w1 ? '#5a3a28' : '#a9cbe2', M(0, 0.5)], [new THREE.ConeGeometry(0.46, 0.42, 9), w1 ? SNOW : '#f8fcff', M(0, 0.8)]]);
   const peaks = new THREE.InstancedMesh(mtn, snowVC, 220); let pn = 0;
   for (const [u, v, rad] of P.feat.peaks) for (let k = 0; k < 7 && pn < 220; k++) {
     const s = (0.35 + r() * 0.5) * (1 - k * 0.06), d = around(u, v, rad);
@@ -3196,7 +3275,7 @@ function buildPlanet(theme) {
   // the winding slide, with its lights
   const pts = P.feat.path.filter((_, i) => i % 4 === 0).map(([u, v]) => dir(u, v).multiplyScalar(GR + 0.03));
   const curve = new THREE.CatmullRomCurve3(pts, true);
-  const slide = new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.12, 8, true), w1 ? new THREE.MeshPhysicalMaterial({ color: 0x5a2a12, roughness: 0.2, clearcoat: 1 }) : new THREE.MeshPhysicalMaterial({ color: 0x8edcf5, roughness: 0.08, clearcoat: 1, emissive: 0x1a4a66 }));
+  const slide = new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.12, 8, true), w3 ? new THREE.MeshPhysicalMaterial({ color: 0xf2c14e, metalness: 0.6, roughness: 0.25, clearcoat: 1 }) : w1 ? new THREE.MeshPhysicalMaterial({ color: 0x5a2a12, roughness: 0.2, clearcoat: 1 }) : new THREE.MeshPhysicalMaterial({ color: 0x8edcf5, roughness: 0.08, clearcoat: 1, emissive: 0x1a4a66 }));
   slide.castShadow = true; g.add(slide);
   const bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 4), new THREE.MeshBasicMaterial({ color: w1 ? hdr(0xffd49a, 3) : hdr(0xdff6ff, 3) }), 480);
   for (let i = 0; i < 240; i++) { const t = i / 240, p = curve.getPointAt(t), tg = curve.getTangentAt(t), side = new THREE.Vector3().crossVectors(tg, p.clone().normalize()).normalize(); for (const s of [-1, 1]) bulbs.setMatrixAt(i * 2 + (s > 0 ? 1 : 0), new THREE.Matrix4().makeTranslation(p.x + side.x * 0.14 * s, p.y + side.y * 0.14 * s, p.z + side.z * 0.14 * s)); }
@@ -3209,6 +3288,12 @@ function buildPlanet(theme) {
     const mm = new THREE.InstancedMesh(mallowBodyGeo, mallowMat, 60);
     for (let i = 0; i < 60; i++) { const t = i / 60, p = curve.getPointAt(t), tg = curve.getTangentAt(t), side = new THREE.Vector3().crossVectors(tg, p.clone().normalize()).normalize().multiplyScalar(i % 2 ? 0.32 : -0.32); mm.setMatrixAt(i, onSurf(p.clone().add(side).normalize(), 0.09)); }
     mm.castShadow = true; g.add(mm); void mallows;
+  } else if (w3) {
+    // the workshop planet: piles of presents, candy canes and shiny ornaments around glowing workshops
+    const gifts = [], giftC = [], canes = [], orn = [], ornC = [];
+    for (const [u, v] of P.feat.villages) { for (let k = 0; k < 6; k++) { gifts.push(onSurf(around(u, v, 0.03), 0.05 + r() * 0.03)); giftC.push(new THREE.Color([0x2bb3a8, 0x6b3fa0, 0x2e6fd1, 0xf2c14e, 0xffffff][gifts.length % 5])); } canes.push(onSurf(around(u, v, 0.03), 0.05)); orn.push(onSurf(around(u, v, 0.03), 0.05)); ornC.push(new THREE.Color([0x2bb3a8, 0xf2c14e, 0x6b3fa0][orn.length % 3])); }
+    for (const [u, v, rad] of P.feat.lakes) for (let k = 0; k < 4; k++) { gifts.push(onSurf(around(u, v, rad * 1.4), 0.06 + r() * 0.04)); giftC.push(new THREE.Color([0x2bb3a8, 0x6b3fa0, 0x2e6fd1, 0xf2c14e][k])); }
+    instOn(g, 'present', gifts, giftC); instOn(g, 'cane', canes); instOn(g, 'ornament', orn, ornC);
   } else {
     // ice peaks, crystals, frozen waterfalls, giant trees, ornaments and reindeer
     const spires = [], crystals = [], falls = [], orn = [], ornC = [], deer = [], giants = [];
@@ -3224,14 +3309,14 @@ function buildPlanet(theme) {
     vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform vec3 c; uniform float p; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float d = dot(vN, vV); float f = pow(clamp(1.0 - abs(d), 0.0, 1.0), p); gl_FragColor = vec4(c * f * k, f); }',
   });
-  const rim = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.012, 64, 40), glowMat(w1 ? 0xffb46a : 0xbdebff, 2.6, w1 ? 1.1 : 1.5, THREE.FrontSide)); g.add(rim);
+  const rim = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.012, 64, 40), glowMat(w3 ? 0xff8a6a : w1 ? 0xffb46a : 0xbdebff, 2.6, w1 ? 1.1 : 1.5, THREE.FrontSide)); g.add(rim);
   const halo = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.16, 64, 40), new THREE.ShaderMaterial({
-    uniforms: { c: { value: new THREE.Color(w1 ? 0x9a6cff : 0x9fe6ff) }, k: { value: w1 ? 1.0 : 1.4 } }, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { c: { value: new THREE.Color(w3 ? 0xff5a4a : w1 ? 0x9a6cff : 0x9fe6ff) }, k: { value: w1 ? 1.0 : 1.4 } }, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform vec3 c; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(clamp(dot(vN, vV) + 0.55, 0.0, 1.0), 5.0); gl_FragColor = vec4(c * f * k, f); }',
   })); g.add(halo);
   // World 2 has its own little snowfall
-  if (!w1) {
+  if (!w1 && !w3) {
     const N = 700, pos = new Float32Array(N * 3), rr = rng(4);
     for (let i = 0; i < N; i++) { const d = dirFromUV(rr(), rr()).multiplyScalar(GR * (1.04 + rr() * 0.45)); pos.set([d.x, d.y, d.z], i * 3); }
     const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -3246,21 +3331,29 @@ const lat01 = r => 0.25 + r() * 0.5;
 let planetsBuilt = false;
 function ensurePlanets() {
   if (planetsBuilt) return; planetsBuilt = true;
-  for (const t of [1, 2]) { const p = buildPlanet(t); p.holder.position.set((t - 1) * GAP, 0, 0); planets.push(p); }
+  for (const t of [1, 2, 3]) { const p = buildPlanet(t); p.holder.position.set((t - 1) * GAP, 0, 0); planets.push(p); }
+  applyTheme();
 }
 
 // ---- the world map screen
 const worldsEl = document.getElementById('worlds'), atmoEl = document.getElementById('atmo');
-const glabels = [document.getElementById('glabel1'), document.getElementById('glabel2')];
+const glabels = [document.getElementById('glabel1'), document.getElementById('glabel2'), document.getElementById('glabel3')];
 const w2Open = () => true;   // World 2 is open to everyone (it used to need 3 stars on every World 1 level)
-const WORLDS = [
+let WORLDS = [];
+const worldList = () => [
   { num: 'WORLD 1', name: 'Cocoa Village', theme: 'A cozy night ride down a glowing hot chocolate slide, past marshmallow friends and twinkling cabins.', accent: '#ffc070', atmo: 'radial-gradient(circle at 50% 55%, #ffe2b8 0%, #c79060 35%, #3a2350 75%, #120a24 100%)' },
-  { num: 'WORLD 2', name: 'Frostbound: Christmas Wonderland', theme: 'Launch your car from a Christmas slingshot across a frozen wonderland and build it into a Christmas tree car.', accent: '#bdebff', atmo: 'radial-gradient(circle at 50% 55%, #ffffff 0%, #dff6ff 40%, #8edcf5 75%, #3a6f99 100%)' },
+  { num: 'WORLD 2', name: XMAS ? 'Frostbound: Christmas Wonderland' : 'Frostbound: Winter Wonderland', theme: XMAS ? 'Launch your car from a Christmas slingshot across a frozen wonderland and build it into a Christmas tree car.' : 'Launch your car from a giant slingshot across a frozen wonderland and build it into the ultimate snow racer.', accent: '#bdebff', atmo: 'radial-gradient(circle at 50% 55%, #ffffff 0%, #dff6ff 40%, #8edcf5 75%, #3a6f99 100%)' },
+  { num: 'WORLD 3', name: XMAS ? "Santa's Workshop" : 'Toy Factory', theme: XMAS ? 'Hop across the busy workshop floor, past toy conveyor belts, elf carts and the toy train, to reach Santa\'s door.' : 'Hop across the busy factory floor, past conveyor belts, carts and the toy train, to reach the exit.', accent: '#ff8a7a', atmo: 'radial-gradient(circle at 50% 55%, #ffe6b8 0%, #e0604a 35%, #5a1420 75%, #1a0608 100%)' },
 ];
+WORLDS = worldList();
 function worldInfo(i) {
   if (i === 0) {
     const stars = best.reduce((a, b) => a + b, 0), open = best.filter((_, k) => isOpen(k + 1)).length;
     return { pct: Math.round(stars / (LEVELS * 3) * 100), rows: [['Stars', `${stars} / ${LEVELS * 3}`], ['Levels open', `${open} / ${LEVELS}`], ['Status', 'Unlocked']], open: true };
+  }
+  if (i === 2) {
+    const stars = best3.reduce((a, b) => a + b, 0), open = best3.filter((_, k) => w3open(k + 1)).length;
+    return { pct: Math.round(stars / (W3L * 3) * 100), rows: [['Stars', `${stars} / ${W3L * 3}`], ['Levels open', `${open} / ${W3L}`], ['Status', 'Unlocked']], open: true };
   }
   if (!w2Open()) { const stars = best.reduce((a, b) => a + b, 0); return { pct: 0, rows: [['Status', 'Locked'], ['To unlock', 'Get 3 stars on every World 1 level'], ['World 1 stars', `${stars} / ${LEVELS * 3}`]], open: false }; }
   const pct = w2.done ? 100 : Math.round(clamp(w2.best / W2CFG.T, 0, 1) * 100);
@@ -3277,7 +3370,7 @@ function renderWorldCard() {
   const play = document.getElementById('wPlay'); play.disabled = !info.open; play.textContent = info.open ? 'PLAY WORLD' : 'LOCKED';
   worldsEl.style.setProperty('--accent', W_.accent);
   worldsEl.dataset.world = String(i + 1);
-  document.getElementById('wPrev').disabled = i === 0; document.getElementById('wNext').disabled = i === 1;
+  document.getElementById('wPrev').disabled = i === 0; document.getElementById('wNext').disabled = i === WORLDS.length - 1;
   document.querySelectorAll('#wDots i').forEach((d, k) => d.classList.toggle('on', k === i));
   glabels[1].classList.toggle('locked', !w2Open());
 }
@@ -3296,12 +3389,18 @@ const HOWTO = {
     ['<svg viewBox="0 0 48 48" fill="none" stroke="#5ca9d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40V28M20 40V20M32 40V12M44 40V6"/><path d="M6 40h40" stroke="#183b55"/></svg>', 'Spend presents on upgrades to go further each time, and turn your car into a Christmas tree car on the way to Santa\'s Village.'],
   ] },
 };
+HOWTO[3] = { world: "World 3 · Santa's Workshop", steps: [
+  ['<svg viewBox="0 0 48 48" fill="none" stroke="#ff8a7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40V10M14 20l10-10 10 10"/></svg>', 'Tap to hop forward one step. Swipe left, right or down to hop sideways or back. Arrow keys work too.'],
+  ['<svg viewBox="0 0 48 48"><rect x="4" y="20" width="40" height="14" rx="3" fill="#2c2a2e"/><rect x="10" y="10" width="12" height="12" rx="2" fill="#2bb3a8"/><rect x="28" y="12" width="10" height="10" rx="2" fill="#6b3fa0"/><path d="M4 27h40" stroke="#f2c14e" stroke-width="2" stroke-dasharray="4 4"/></svg>', 'Dodge the toys on the conveyor belts, the carts and the toy train. When the red light flashes, the train is coming!'],
+  ['<svg viewBox="0 0 48 48"><rect x="4" y="18" width="40" height="16" fill="#120808"/><rect x="12" y="20" width="22" height="10" rx="3" fill="#c0392b" stroke="#f2c14e" stroke-width="2"/></svg>', 'Ride the sleds across the gaps. Do not fall in!'],
+  ['<svg viewBox="0 0 48 48"><path d="M24 8c-7 0-11 6-11 14v8l-4 5h30l-4-5v-8c0-8-4-14-11-14z" fill="#f2c14e" stroke="#8a5a0e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="39" r="3.5" fill="#8a5a0e"/></svg>', 'Stars: reach the door, ring all 3 golden bells, and do not get bumped. You have 3 hearts. Finish a level to open the next one.'],
+] };
 const howEl = document.getElementById('howto');
 let howSeen = (() => { try { return JSON.parse(localStorage.getItem('cocoaSlide.howto')) || {}; } catch (e) { return {}; } })();
 function showHowTo(w) {
-  const H = HOWTO[w]; howEl.classList.toggle('w2', w === 2);
-  document.getElementById('howWorld').textContent = H.world;
-  document.getElementById('howSteps').innerHTML = H.steps.map(([ic, t]) => `<li>${ic}<span>${t}</span></li>`).join('');
+  const H = HOWTO[w]; howEl.classList.toggle('w2', w === 2); howEl.classList.toggle('w3', w === 3);
+  document.getElementById('howWorld').textContent = themeText(H.world);
+  document.getElementById('howSteps').innerHTML = H.steps.map(([ic, t]) => `<li>${ic}<span>${themeText(t)}</span></li>`).join('');
   howEl.hidden = false; document.getElementById('howGo').focus();
   howSeen[w] = true; try { localStorage.setItem('cocoaSlide.howto', JSON.stringify(howSeen)); } catch (e) {}
 }
@@ -3319,7 +3418,8 @@ function openWorlds(focus) {
   hudEl.hidden = true; hint.hidden = true; pauseBtn.hidden = true; paused = false; clearCover();
   playing = false; run.boostHeld = false; run.pulling = false;
   travel.state = 'out'; travel.mode = 'world'; travel.t = 0; travel.freeze = true; travel.H = 0;
-  travel.fogBase = { near: scene.fog.near, far: scene.fog.far };
+  for (const el of [w3menu, w3intro, w3hudEl, w3res]) el.hidden = true; if (world === 3) w3.state = 'idle';
+  travel.fogBase = { near: activeScene().fog.near, far: activeScene().fog.far };
   sfxWhoosh(true);
 }
 function enterSpace() {
@@ -3330,7 +3430,9 @@ function enterSpace() {
 function exitSpace() { composer.passes[0].scene = scene; composer.passes[0].camera = camera; applyLook(world); }
 function enterWorld(w) {
   try { localStorage.setItem('cocoaSlide.lastWorld', String(w)); } catch (e) {}
-  if (w === 2) { enterW2(); w2hub.hidden = true; }
+  if (w !== 3 && world === 3) leaveW3();
+  if (w === 3) enterW3();
+  else if (w === 2) { enterW2(); w2hub.hidden = true; }
   else { if (world === 2) leaveW2(); else newRide(null); playing = false; hideAll(); clearCover(); hudEl.hidden = true; }
 }
 const spaceDist = () => { const a = innerWidth / innerHeight, t = Math.tan(THREE.MathUtils.degToRad(21)); return Math.max(GR / (0.33 * t), GR / (0.36 * t * a)); };
@@ -3347,7 +3449,7 @@ function spaceFrame(rdt) {
   dust.rotation.y += rdt * 0.01;
   spaceCam.position.copy(_sp); spaceCam.lookAt(_sl);
   { const W_ = innerWidth, H_ = innerHeight; if (spaceCam.aspect !== W_ / H_) { spaceCam.aspect = W_ / H_; } spaceCam.setViewOffset(W_, H_, 0, H_ * (W_ < H_ ? 0.17 : 0.1), W_, H_); }
-  const fc = Math.round(clamp(travel.camX / GAP, 0, 1)) * GAP;
+  const fc = Math.round(clamp(travel.camX / GAP, 0, WORLDS.length - 1)) * GAP;
   sunL.position.set(fc - 34, 24, 30); sunL.target.position.set(fc, 0, 0);
   // labels under each planet
   planets.forEach((p, i) => {
@@ -3365,7 +3467,7 @@ function travelStep(rdt) {
     if (travel.mode === 'world') {                         // rise out of the landscape
       const k = clamp(t / 1.7, 0, 1); travel.H = 700 * k * k * k;
       atmoEl.style.opacity = String(smooth01((t - 1.15) / 0.55)); atmoEl.style.background = WORLDS[world - 1].atmo;
-      if (t >= 1.7) { travel.mode = 'space'; travel.H = 0; scene.fog.near = travel.fogBase.near; scene.fog.far = travel.fogBase.far; travel.freeze = false; if (world === 2) run.state = 'hub'; enterSpace(); travel.camX = (world - 1) * GAP; }
+      if (t >= 1.7) { travel.mode = 'space'; travel.H = 0; activeScene().fog.near = travel.fogBase.near; activeScene().fog.far = travel.fogBase.far; travel.freeze = false; if (world === 2) run.state = 'hub'; enterSpace(); travel.camX = (world - 1) * GAP; }
       return false;
     }
     const k = smooth01((t - 1.7) / 1.9);                    // the planet shrinks into view
@@ -3385,28 +3487,29 @@ function travelStep(rdt) {
       atmoEl.style.background = WORLDS[travel.target - 1].atmo; atmoEl.style.opacity = String(smooth01((t - 1.25) / 0.55));
       if (t >= 1.8) {
         travel.mode = 'world'; exitSpace(); enterWorld(travel.target);
-        travel.fogBase = { near: scene.fog.near, far: scene.fog.far }; travel.H = 700;
+        travel.fogBase = { near: activeScene().fog.near, far: activeScene().fog.far }; travel.H = 700;
       } else { spaceFrame(rdt); return true; }
     }
     const k = smooth01((t - 1.8) / 2.0); travel.H = 700 * Math.pow(1 - k, 3);   // fly down into the world
     atmoEl.style.opacity = String(1 - smooth01((t - 1.8) / 0.8));
     if (t >= 3.8) {
-      travel.state = 'none'; travel.H = 0; scene.fog.near = travel.fogBase.near; scene.fog.far = travel.fogBase.far; atmoEl.style.opacity = '0';
-      if (travel.target === 2) showHub(); else showMenu();
+      travel.state = 'none'; travel.H = 0; activeScene().fog.near = travel.fogBase.near; activeScene().fog.far = travel.fogBase.far; atmoEl.style.opacity = '0';
+      if (travel.target === 2) showHub(); else if (travel.target === 3) showW3Menu(); else showMenu();
     }
     return false;
   }
   return false;
 }
-function applyTravelCam() {
+const activeScene = () => world === 3 ? w3scene : scene;
+function applyTravelCam(cam = camera, lk = look, sc = scene) {
   if (!travel.H) return;
   const H = travel.H;
-  _tv.set(camera.position.x - look.x, 0, camera.position.z - look.z); if (_tv.lengthSq() < 1e-6) _tv.set(0, 0, 1); _tv.normalize();
-  camera.clearViewOffset();
-  camera.position.y += H; camera.position.addScaledVector(_tv, H * 0.45);
-  camera.up.set(0, 1, 0); camera.lookAt(look.x, look.y - H * 0.08, look.z);
-  scene.fog.near = travel.fogBase.near + H * 0.9; scene.fog.far = travel.fogBase.far + H * 3;
-  sky.position.copy(camera.position);
+  _tv.set(cam.position.x - lk.x, 0, cam.position.z - lk.z); if (_tv.lengthSq() < 1e-6) _tv.set(0, 0, 1); _tv.normalize();
+  cam.clearViewOffset();
+  cam.position.y += H; cam.position.addScaledVector(_tv, H * 0.45);
+  cam.up.set(0, 1, 0); cam.lookAt(lk.x, lk.y - H * 0.08, lk.z);
+  sc.fog.near = travel.fogBase.near + H * 0.9; sc.fog.far = travel.fogBase.far + H * 3;
+  if (sc === scene) sky.position.copy(cam.position);
 }
 function playWorld() {
   if (travel.state !== 'select') return;
@@ -3414,7 +3517,7 @@ function playWorld() {
   worldsEl.hidden = true; for (const el of glabels) el.hidden = true;
   travel.state = 'in'; travel.mode = 'space'; travel.t = 0; travel.target = i + 1; sfxWhoosh(false);
 }
-function stepWorld(d) { if (travel.state !== 'select') return; const n = clamp(travel.idx + d, 0, 1); if (n !== travel.idx) { travel.idx = n; renderWorldCard(); sfxGrab(); } }
+function stepWorld(d) { if (travel.state !== 'select') return; const n = clamp(travel.idx + d, 0, WORLDS.length - 1); if (n !== travel.idx) { travel.idx = n; renderWorldCard(); sfxGrab(); } }
 document.getElementById('wPrev').addEventListener('click', () => stepWorld(-1));
 document.getElementById('wNext').addEventListener('click', () => stepWorld(1));
 document.getElementById('wPlay').addEventListener('click', playWorld);
@@ -3437,7 +3540,451 @@ function sfxWhoosh(up) {
   chime(freq(up ? 'G5' : 'C6'), t + 1.4, 0.1, 1.2, sfxBus); chime(freq(up ? 'D6' : 'G6'), t + 1.5, 0.08, 1.2, sfxBus);
 }
 
-window.cocoaDebug = { w2step: (st, dt) => w2Step(st, dt, { target: st.x, boost: false }), openWorlds, playWorld, stepWorld, get travel() { return travel; }, w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); saveW2(); }, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
+// ================================================================ WORLD 3 · SANTA'S WORKSHOP: hop across the busy workshop floor
+// A hop-across-the-lanes world in its own warm crimson, wood and gold palette. 12 levels; each has three stars:
+// reach the door, ring all 3 golden bells, and don't get bumped.
+const CELL = 2, HALF = 4;                      // the play area is 9 cells wide (columns -4..4)
+const w3scene = new THREE.Scene(); w3scene.background = new THREE.Color(0x2a120e); w3scene.fog = new THREE.Fog(0x2a120e, 40, 95);
+w3scene.environment = envTex; w3scene.environmentIntensity = 0.5;
+const w3cam = new THREE.PerspectiveCamera(48, 1, 0.1, 3000);
+const w3hemi = new THREE.HemisphereLight(0xfff0dc, 0x5a2a1a, 1.3); w3scene.add(w3hemi);
+const w3sun = new THREE.DirectionalLight(0xffe2b0, 2.4); w3sun.castShadow = true; w3sun.shadow.mapSize.set(2048, 2048);
+Object.assign(w3sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 120 }); w3sun.shadow.bias = -0.0005; w3sun.shadow.normalBias = 0.03;
+w3scene.add(w3sun, w3sun.target);
+const w3root = new THREE.Group(); w3scene.add(w3root);
+const w3look = new THREE.Vector3();
+const W3PAL = () => XMAS
+  ? { bg: 0x2a120e, rug: '#a8202e', rugEdge: '#f2c14e', tileA: '#f6ead2', tileB: '#b8323c', wall: '#7a4a2a', trim: '#1e6b4f', glow: 0xffc070, sign: "SANTA'S WORKSHOP" }
+  : { bg: 0x1c2230, rug: '#2bb3a8', rugEdge: '#f2c14e', tileA: '#eef0f2', tileB: '#5a6a80', wall: '#6a6f78', trim: '#2bb3a8', glow: 0xfff1d0, sign: 'TOY FACTORY EXIT' };
+
+// ---- textures for the workshop floor
+const w3tex = {};
+function makeW3Tex() {
+  const P = W3PAL();
+  w3tex.planks = canvasTex(256, 256, (g, w, h) => {
+    const r = rng(31);
+    for (let y = 0; y < h; y += 32) { const v = 0.9 + r() * 0.2; g.fillStyle = `rgb(${200 * v | 0},${140 * v | 0},${86 * v | 0})`; g.fillRect(0, y, w, 32);
+      for (let k = 0; k < 10; k++) { g.strokeStyle = `rgba(110,60,25,${0.15 + r() * 0.2})`; g.beginPath(); const yy = y + 3 + r() * 26; g.moveTo(0, yy); g.bezierCurveTo(w / 3, yy + 3, w * 2 / 3, yy - 3, w, yy); g.stroke(); }
+      g.fillStyle = 'rgba(70,35,15,.8)'; g.fillRect(0, y, w, 2); g.fillRect((r() * w) | 0, y, 2, 32); }
+  }, true);
+  w3tex.rug = canvasTex(256, 64, (g, w, h) => {
+    g.fillStyle = P.rug; g.fillRect(0, 0, w, h); g.fillStyle = P.rugEdge; g.fillRect(0, 4, w, 4); g.fillRect(0, h - 8, w, 4);
+    for (let x = 8; x < w; x += 24) { g.beginPath(); g.moveTo(x, 32); g.lineTo(x + 8, 22); g.lineTo(x + 16, 32); g.lineTo(x + 8, 42); g.fill(); }
+  }, true);
+  w3tex.belt = canvasTex(128, 64, (g, w, h) => {
+    g.fillStyle = '#2c2a2e'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 6; for (let x = -h; x < w + h; x += 22) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 14, h / 2); g.lineTo(x, h); g.stroke(); }
+    g.fillStyle = '#f2c14e'; g.fillRect(0, 0, w, 5); g.fillRect(0, h - 5, w, 5);
+  }, true);
+  w3tex.tile = canvasTex(128, 128, (g, w, h) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { g.fillStyle = (x + y) % 2 ? P.tileB : P.tileA; g.fillRect(x * 32, y * 32, 32, 32); } }, true);
+  w3tex.track = canvasTex(128, 64, (g, w, h) => {
+    g.fillStyle = '#3a2a22'; g.fillRect(0, 0, w, h); g.fillStyle = '#6b4a2e'; for (let x = 4; x < w; x += 20) g.fillRect(x, 6, 10, h - 12);
+    g.fillStyle = '#c9ccd4'; g.fillRect(0, 16, w, 5); g.fillRect(0, h - 21, w, 5);
+  }, true);
+  w3tex.pit = canvasTex(128, 128, (g, w, h) => {
+    g.fillStyle = '#120808'; g.fillRect(0, 0, w, h); const r = rng(6);
+    for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(255,${190 + r() * 60 | 0},90,${0.4 + r() * 0.6})`; g.beginPath(); g.arc(r() * w, r() * h, 0.6 + r() * 1.8, 0, 7); g.fill(); }
+  }, true);
+}
+
+// ---- levels: the same layout every time, busier and longer as you go
+function w3Cfg(L) { const d = (L - 1) / (W3L - 1); return { L, d, rows: 20 + Math.round((L - 1) * 3.6), seed: 7100 + L * 613 }; }
+function spacedItems(r, lens, gapMin, gapMax) {
+  const it = []; let pos = r() * 2;
+  while (true) { const len = lens[Math.floor(r() * lens.length)]; if (pos + len > 18 && it.length >= 2) break; it.push({ off: pos + len / 2, len }); pos += len + gapMin + r() * (gapMax - gapMin); if (it.length > 8) break; }
+  return { items: it, P: Math.max(18, pos) };
+}
+function genW3(cfg) {
+  const r = rng(cfg.seed), rows = [{ type: 'safe', obs: [] }];
+  const pool = ['belt', 'belt', 'cart']; if (cfg.L >= 3) pool.push('pit'); if (cfg.L >= 5) pool.push('train'); if (cfg.L >= 8) pool.push('pit', 'belt');
+  let run = 0, lastObs = false;
+  const sp = 1 + cfg.d * 1.25;
+  for (let i = 1; i < cfg.rows - 2; i++) {
+    const maxRun = 2 + Math.round(cfg.d * 3);
+    const type = (run >= maxRun || r() < 0.34 - cfg.d * 0.16) ? 'safe' : pool[Math.floor(r() * pool.length)];
+    const row = { type, dir: r() < 0.5 ? -1 : 1 };
+    if (type === 'safe') {
+      run = 0; row.obs = [];
+      if (!lastObs && i > 1 && r() < 0.7) { const n = 1 + (r() < 0.45 ? 1 : 0); while (row.obs.length < n) { const c = Math.floor(r() * 9) - 4; if (!row.obs.includes(c)) row.obs.push(c); } }
+      lastObs = row.obs.length > 0; row.rug = r() < 0.25;
+    } else {
+      run++; lastObs = false;
+      if (type === 'belt') { row.speed = (1.3 + r() * 1.3) * sp; Object.assign(row, spacedItems(r, [1, 1, 2], 2.6 - cfg.d * 0.7, 5 - cfg.d * 1.4)); row.items.forEach(it => { it.kind = it.len > 1 ? 'truck' : (r() < 0.5 ? 'soldier' : 'gift'); it.hue = Math.floor(r() * 5); }); }
+      if (type === 'cart') { row.speed = (0.9 + r() * 0.9) * sp; Object.assign(row, spacedItems(r, [2], 3.2 - cfg.d * 0.6, 5.5 - cfg.d * 1.5)); }
+      if (type === 'pit') { row.speed = (0.8 + r() * 0.7) * sp; Object.assign(row, spacedItems(r, cfg.d > 0.5 ? [2, 2, 3] : [2, 3, 3], 1.1 + cfg.d * 0.5, 2.2 + cfg.d * 0.6)); }
+      if (type === 'train') { row.period = 5.5 - cfg.d * 1.6 + r() * 2; row.phase = r() * row.period; row.len = 9; row.speed = 15 + cfg.d * 4; }
+    }
+    rows.push(row);
+  }
+  rows.push({ type: 'safe', obs: [], finish: true }, { type: 'safe', obs: [], finish: true });
+  // three golden bells spread along the level, on safe floor or belts
+  const bells = [];
+  for (const f of [0.27, 0.56, 0.84]) {
+    let i = Math.round(f * (rows.length - 3)); while (i < rows.length - 3 && !['safe', 'belt', 'cart'].includes(rows[i].type)) i++;
+    let c = Math.floor(r() * 7) - 3; if (rows[i].obs && rows[i].obs.includes(c)) c = c > 0 ? c - 1 : c + 1;
+    bells.push({ row: i, x: c, got: false });
+  }
+  return { rows, bells, cfg };
+}
+const modP = (v, P) => ((v % P) + P) % P;
+function moverX(row, it, t) { return modP(it.off + row.dir * row.speed * t, row.P) - row.P / 2; }
+function trainX(row, t) {   // front-to-back centre of the train, or null when it is not on screen
+  const tc = modP(t + row.phase, row.period), run = (2 * 10 + row.len) / row.speed;
+  if (tc > run) return null;
+  return row.dir * (-(10 + row.len / 2) + row.speed * tc);
+}
+const trainWarn = (row, t) => { const tc = modP(t + row.phase, row.period); return tc > row.period - 1.3 || tc < 0.4; };
+
+// ---- models (blocky, toy-like)
+const wm = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, ...o });
+const W3M = {
+  red: wm(0xc0392b), green: wm(0x1e6b4f), gold: wm(0xf2c14e, { metalness: 0.7, roughness: 0.3 }), wood: wm(0x9a6236), woodD: wm(0x5e3a1e),
+  cream: wm(0xfbf1dc), skin: wm(0xf1c6a0), teal: wm(0x2bb3a8), plum: wm(0x6b3fa0), blue: wm(0x2e6fd1), black: wm(0x1a1414), white: wm(0xffffff), grey: wm(0x8a8f99),
+  glowRed: new THREE.MeshBasicMaterial({ color: hdr(0xff3030, 3) }), glowGold: new THREE.MeshBasicMaterial({ color: hdr(0xffd27a, 2.6) }), glowOff: new THREE.MeshBasicMaterial({ color: 0x3a1010 }),
+};
+const HUES = () => [W3M.red, W3M.teal, W3M.plum, W3M.blue, W3M.green];
+const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * 0.12), m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; return o; };
+const cyl = (r1, r2, h, m, x = 0, y = 0, z = 0, rx = 0, rz = 0) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 14), m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.castShadow = true; return o; };
+function makeElf() {     // the player: an elf, or a factory worker in the basic theme
+  const g = new THREE.Group();
+  const suit = XMAS ? W3M.green : W3M.blue;
+  g.add(box(0.9, 0.85, 0.7, suit, 0, 0.75, 0));
+  g.add(box(0.95, 0.14, 0.75, W3M.black, 0, 0.55, 0));
+  g.add(box(0.2, 0.12, 0.08, W3M.gold, 0, 0.55, 0.38));
+  g.add(box(0.75, 0.7, 0.7, W3M.skin, 0, 1.5, 0));
+  for (const sx of [-1, 1]) {
+    g.add(box(0.1, 0.12, 0.05, W3M.black, sx * 0.18, 1.58, 0.36));
+    if (XMAS) { const ear = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.38, 6), W3M.skin); ear.position.set(sx * 0.48, 1.55, 0); ear.rotation.z = -sx * 1.2; g.add(ear); }
+    g.add(box(0.28, 0.35, 0.4, W3M.black, sx * 0.22, 0.17, 0.05));
+  }
+  g.add(box(0.3, 0.08, 0.05, wm(0xd0604a), 0, 1.33, 0.36));
+  if (XMAS) {
+    const hat = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.95, 12), W3M.red); hat.position.set(0, 2.25, -0.05); hat.rotation.x = -0.35; hat.castShadow = true; g.add(hat);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), W3M.white); pom.position.set(0, 2.62, -0.38); g.add(pom);
+    g.add(cyl(0.42, 0.42, 0.14, W3M.white, 0, 1.86, 0));
+  } else { g.add(box(0.85, 0.22, 0.85, wm(0xf2c14e), 0, 1.92, 0)); g.add(box(0.5, 0.08, 0.3, wm(0xf2c14e), 0, 1.86, 0.45)); }
+  return g;
+}
+function makeMover(row, it) {
+  const g = new THREE.Group(), L = it.len * CELL, hue = HUES()[(it.hue || 0) % 5];
+  if (row.type === 'belt') {
+    if (it.kind === 'truck') { g.add(box(L * 0.92, 0.9, 1.3, hue, 0, 0.75, 0)); g.add(box(L * 0.3, 0.7, 1.2, W3M.cream, L * 0.25, 1.5, 0)); for (const x of [-L * 0.3, L * 0.3]) for (const z of [-0.6, 0.6]) g.add(cyl(0.32, 0.32, 0.2, W3M.black, x, 0.32, z, Math.PI / 2)); }
+    else if (it.kind === 'soldier') { g.add(cyl(0.45, 0.5, 1.2, hue, 0, 0.7, 0)); g.add(box(0.7, 0.6, 0.7, W3M.skin, 0, 1.6, 0)); g.add(cyl(0.38, 0.38, 0.7, W3M.black, 0, 2.2, 0)); g.add(box(1.1, 0.12, 0.2, W3M.gold, 0, 1.0, 0.45)); }
+    else { g.add(box(1.4, 1.2, 1.4, hue, 0, 0.6, 0)); g.add(box(1.44, 1.24, 0.25, W3M.gold, 0, 0.6, 0)); g.add(box(0.25, 1.24, 1.44, W3M.gold, 0, 0.6, 0)); }
+  } else if (row.type === 'cart') {
+    const front = row.dir;
+    g.add(box(L * 0.6, 0.8, 1.4, XMAS ? W3M.red : W3M.teal, front * L * 0.12, 0.75, 0));
+    for (const x of [-0.5, 0.5]) for (const z of [-0.6, 0.6]) g.add(cyl(0.22, 0.22, 0.15, W3M.black, front * L * 0.12 + x, 0.25, z, Math.PI / 2));
+    g.add(box(0.5, 0.5, 0.5, W3M.gold, front * L * 0.12 - 0.3, 1.4, 0.2)); g.add(box(0.45, 0.45, 0.45, W3M.plum, front * L * 0.12 + 0.3, 1.38, -0.2));
+    const w = makeElf(); w.scale.setScalar(0.75); w.position.x = -front * L * 0.3; w.rotation.y = front > 0 ? Math.PI / 2 : -Math.PI / 2; g.add(w);
+  } else if (row.type === 'pit') {
+    if (XMAS && (it.off * 7 | 0) % 2) { g.add(box(L * 0.95, 0.35, 1.6, W3M.wood, 0, -0.2, 0)); for (const z of [-0.7, 0.7]) g.add(box(L * 0.95, 0.12, 0.12, W3M.gold, 0, -0.45, z)); g.add(box(0.2, 0.6, 1.6, W3M.red, L * 0.45, 0.1, 0)); }
+    else { g.add(box(L * 0.95, 0.5, 1.7, XMAS ? W3M.red : W3M.teal, 0, -0.25, 0)); g.add(box(L * 0.95, 0.52, 0.25, W3M.gold, 0, -0.25, 0)); }
+  }
+  return g;
+}
+function makeTrain(row) {
+  const g = new THREE.Group(), n = 3, seg = row.len * CELL / n, f = row.dir;
+  for (let k = 0; k < n; k++) {
+    const x = f * (row.len * CELL / 2 - seg / 2 - k * seg);
+    g.add(box(seg * 0.92, 1.3, 1.6, k === 0 ? (XMAS ? W3M.red : W3M.blue) : (k % 2 ? W3M.green : W3M.plum), x, 0.95, 0));
+    for (const xx of [-seg * 0.3, seg * 0.3]) for (const z of [-0.75, 0.75]) g.add(cyl(0.3, 0.3, 0.15, W3M.gold, x + xx, 0.32, z, Math.PI / 2));
+    if (k === 0) { g.add(cyl(0.25, 0.32, 0.8, W3M.black, x + f * seg * 0.25, 2.0, 0)); g.add(box(seg * 0.35, 0.9, 1.4, W3M.cream, x - f * seg * 0.2, 2.0, 0)); g.add(new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), W3M.glowGold)); g.children[g.children.length - 1].position.set(x + f * seg * 0.48, 1.0, 0); }
+  }
+  return g;
+}
+function makeBell() {
+  const g = new THREE.Group(), pts = [];
+  for (let i = 0; i <= 10; i++) { const t = i / 10; pts.push(new THREE.Vector2(0.15 + 0.5 * Math.pow(t, 1.6) + (t > 0.9 ? 0.08 : 0), 1 - t)); }
+  const b = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), new THREE.MeshStandardMaterial({ color: 0xf2c14e, metalness: 1, roughness: 0.2, emissive: 0x6a4a00, side: THREE.DoubleSide })); b.position.y = 0.6; g.add(b);
+  const bow = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.06, 8, 16), XMAS ? W3M.red : W3M.teal); bow.position.y = 1.7; g.add(bow);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffd27a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.7 })); sp.position.y = 1.1; sp.scale.setScalar(3); g.add(sp);
+  return g;
+}
+
+// ---- building a level in the scene
+const w3 = { state: 'idle', L: 1, lev: null, t: 0, px: 0, row: 0, hop: null, queue: null, hearts: 3, bells: 0, hit: false, inv: 0, check: 0, movers: [], trains: [], belts: [], bellMeshes: [], elf: null, signals: [], camT: new THREE.Vector3(), dieT: 0, preview: false };
+const rowZ = i => -i * CELL, colX = c => c * CELL;
+function clearW3() { while (w3root.children.length) { const o = w3root.children.pop(); o.traverse(n => { if (n.geometry && !n.userData.keepGeo) n.geometry.dispose(); }); } w3.movers = []; w3.trains = []; w3.belts = []; w3.bellMeshes = []; w3.signals = []; }
+function buildW3(cfg) {
+  clearW3(); makeW3Tex();
+  const P = W3PAL(); w3scene.background.set(P.bg); w3scene.fog.color.set(P.bg);
+  const lev = genW3(cfg); w3.lev = lev;
+  const WIDE = (HALF * 2 + 1) * CELL + 34, matCache = {};
+  const mat = (k, map, extra = {}) => matCache[k] || (matCache[k] = new THREE.MeshStandardMaterial({ map, roughness: 0.75, ...extra }));
+  const side = mat('side', w3tex.planks, { color: 0x8a6a50 });
+  lev.rows.forEach((row, i) => {
+    const z = rowZ(i);
+    if (row.type === 'pit') {
+      const pit = new THREE.Mesh(new THREE.BoxGeometry(WIDE, 0.4, CELL), mat('pit', w3tex.pit, { emissive: 0xffffff, emissiveIntensity: 0.25, emissiveMap: w3tex.pit })); pit.position.set(0, -3, z); w3root.add(pit);
+      for (const sx of [-1, 1]) { const ledge = new THREE.Mesh(new THREE.BoxGeometry(17, 3, CELL), side); ledge.position.set(sx * (HALF * CELL + CELL / 2 + 8.5 + 1.2), -1.5, z); ledge.receiveShadow = true; w3root.add(ledge); }
+    } else {
+      let m;
+      if (row.type === 'belt') m = mat('belt', w3tex.belt, { roughness: 0.6 });
+      else if (row.type === 'cart') m = mat('tile', w3tex.tile);
+      else if (row.type === 'train') m = mat('track', w3tex.track);
+      else if (row.finish) m = mat('fin', w3tex.planks, { color: 0xffe6a0, emissive: 0x3a2a00 });
+      else m = row.rug ? mat('rug', w3tex.rug) : mat('plank', w3tex.planks);
+      const geo = new THREE.BoxGeometry(WIDE, 3, CELL);
+      const fl = new THREE.Mesh(geo, [side, side, m, side, side, side]); fl.position.set(0, -1.5, z); fl.receiveShadow = true; w3root.add(fl);
+      if (row.type === 'belt') { m.map.repeat.set(WIDE / 4, 1); w3.belts.push({ row, map: m.map }); for (const sx of [-1, 1]) { const mac = box(4.6, 3.4, CELL * 0.95, XMAS ? W3M.red : W3M.grey, sx * (HALF * CELL + 4.4), 1.4, z); w3root.add(mac); const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.25, 8, 6), W3M.glowGold); lamp.position.set(sx * (HALF * CELL + 3.2), 2.6, z + 0.6); w3root.add(lamp); w3root.add(box(4.7, 0.3, CELL, W3M.gold, sx * (HALF * CELL + 4.4), 3.1, z)); } }
+      if (row.type === 'train') for (const sx of [-1, 1]) { const post = cyl(0.12, 0.12, 2.6, W3M.black, sx * (HALF * CELL + 1.6), 1.3, z + 0.7); w3root.add(post); const l = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), W3M.glowOff); l.position.set(sx * (HALF * CELL + 1.6), 2.6, z + 0.7); w3root.add(l); w3.signals.push({ row, mesh: l }); }
+    }
+    // things moving across this row
+    if (row.items) for (const it of row.items) { const g = makeMover(row, it); g.position.z = z; w3root.add(g); w3.movers.push({ row, it, g }); }
+    if (row.type === 'train') { const g = makeTrain(row); g.position.z = z; w3root.add(g); w3.trains.push({ row, g }); }
+    // obstacles on safe floor
+    if (row.obs) for (const c of row.obs) {
+      const g = new THREE.Group(); g.position.set(colX(c), 0, z);
+      if (XMAS && (c + i) % 2) { const t = new THREE.Mesh(kinds.litTree.meshes[0].geometry, kinds.litTree.meshes[0].material); t.scale.setScalar(0.32); t.castShadow = true; g.add(t); const tb = new THREE.Mesh(kinds.litTree.meshes[1].geometry, kinds.litTree.meshes[1].material); tb.scale.setScalar(0.32); g.add(tb); g.add(box(1.1, 0.7, 1.1, W3M.red, 0, 0.35, 0)); }
+      else { g.add(box(1.5, 1.1, 1.5, HUES()[(c + 9 + i) % 5], 0, 0.55, 0)); g.add(box(1.1, 0.9, 1.1, HUES()[(c + 11 + i) % 5], 0.1, 1.55, 0.05)); g.add(box(1.54, 1.12, 0.22, W3M.gold, 0, 0.55, 0)); }
+      w3root.add(g);
+    }
+    // the workshop around the floor: shelves of toys, trees, lamps, presents, walls with snowy windows
+    const rr = rng(cfg.seed + i * 17);
+    for (const sx of [-1, 1]) {
+      const bx = sx * (HALF * CELL + CELL + 7 + rr() * 6);
+      if (row.type !== 'pit' && row.type !== 'belt' && rr() < 0.55) {
+        const pick = rr();
+        if (pick < 0.3) { const t = new THREE.Mesh((XMAS ? kinds.litTree : kinds.tree).meshes[0].geometry, kinds.tree.meshes[0].material); t.position.set(bx, 0, z); t.scale.setScalar(0.5 + rr() * 0.3); t.castShadow = true; w3root.add(t); if (XMAS) { const tb = new THREE.Mesh(kinds.litTree.meshes[1].geometry, kinds.litTree.meshes[1].material); tb.position.copy(t.position); tb.scale.copy(t.scale); w3root.add(tb); } }
+        else if (pick < 0.65) { for (let k = 0; k < 3; k++) w3root.add(box(1.2 - k * 0.25, 0.9, 1.2 - k * 0.25, HUES()[(i + k) % 5], bx + (rr() - 0.5) * 0.4, 0.45 + k * 0.9, z)); }
+        else { const sh = new THREE.Group(); sh.position.set(bx, 0, z); sh.add(box(3.4, 0.2, 1.4, W3M.woodD, 0, 1.2, 0)); sh.add(box(3.4, 0.2, 1.4, W3M.woodD, 0, 2.5, 0)); for (const xx of [-1.6, 1.6]) sh.add(box(0.2, 3, 1.4, W3M.woodD, xx, 1.5, 0)); for (let k = 0; k < 4; k++) sh.add(box(0.55, 0.55, 0.55, HUES()[(i + k) % 5], -1.1 + k * 0.72, 1.6, 0)); for (let k = 0; k < 3; k++) sh.add(cyl(0.25, 0.3, 0.7, HUES()[(i + k + 2) % 5], -0.9 + k * 0.9, 2.95, 0)); w3root.add(sh); }
+      }
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(1.2, 9, CELL), new THREE.MeshStandardMaterial({ color: P.wall, map: w3tex.planks, roughness: 0.85 })); wall.position.set(sx * (HALF * CELL + CELL + 16), 3, z); wall.receiveShadow = true; w3root.add(wall);
+      if (i % 5 === 2) { const win = new THREE.Mesh(new THREE.PlaneGeometry(CELL * 2.2, 3.2), new THREE.MeshBasicMaterial({ color: XMAS ? hdr(0xbfe6ff, 1.4) : hdr(0xdff0ff, 1.2) })); win.position.set(sx * (HALF * CELL + CELL + 15.35), 4, z); win.rotation.y = -sx * Math.PI / 2; w3root.add(win); w3root.add(box(0.3, 0.3, CELL * 2.3, W3M.woodD, sx * (HALF * CELL + CELL + 15.3), 2.3, z)); }
+      if (XMAS && i % 3 === 0) { const gar = cyl(0.35, 0.35, CELL, W3M.green, sx * (HALF * CELL + CELL + 15.2), 7.2, z, Math.PI / 2); w3root.add(gar); const b = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), [W3M.glowGold, W3M.glowRed][i % 2]); b.position.set(sx * (HALF * CELL + CELL + 15), 6.8, z); w3root.add(b); }
+    }
+    if (i % 6 === 3) for (let k = -5; k <= 5; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), new THREE.MeshBasicMaterial({ color: XMAS ? hdr([0xff4d5e, 0xf2c14e, 0x2bb3a8, 0x7dff8a][(k + 8) % 4], 2.6) : hdr(0xfff1d0, 2.4) })); b.position.set(k * 3.2, 8.2 - Math.cos(k / 5 * Math.PI / 2) * 1.4, z); w3root.add(b); }
+  });
+  // more workshop floor behind the start, so the view never shows an empty edge
+  { const back = new THREE.Mesh(new THREE.BoxGeometry(WIDE, 3, 30), mat('plank', w3tex.planks)); back.position.set(0, -1.5, CELL / 2 + 15); back.receiveShadow = true; w3root.add(back);
+    for (const sx of [-1, 1]) { const wall = new THREE.Mesh(new THREE.BoxGeometry(1.2, 9, 30), new THREE.MeshStandardMaterial({ color: P.wall, map: w3tex.planks, roughness: 0.85 })); wall.position.set(sx * (HALF * CELL + CELL + 16), 3, CELL / 2 + 15); w3root.add(wall); } }
+  // the door at the end: Santa's Workshop (or the factory exit)
+  const fz = rowZ(lev.rows.length - 1) - CELL * 0.8, door = new THREE.Group(); door.position.z = fz;
+  door.add(box(HALF * CELL * 2 + 6, 9, 1.2, XMAS ? W3M.red : W3M.grey, 0, 4.5, -1.2));
+  door.add(box(6, 6.4, 0.4, W3M.woodD, 0, 3.2, -0.5)); door.add(box(0.5, 0.5, 0.3, W3M.gold, 1.8, 3.2, -0.25));
+  const sign = canvasTex(1024, 160, (g, w, h) => { g.fillStyle = XMAS ? '#1e6b4f' : '#2a3a4a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#f2c14e'; g.lineWidth = 10; g.strokeRect(8, 8, w - 16, h - 16); g.fillStyle = '#f2c14e'; g.font = '700 84px Fredoka, "Arial Rounded MT Bold", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(P.sign, w / 2, h / 2 + 4); });
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(14, 2.2), new THREE.MeshBasicMaterial({ map: sign })); sg.position.set(0, 7.8, -0.55); door.add(sg);
+  if (XMAS) { const wr = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.35, 10, 24), W3M.green); wr.position.set(0, 5.4, -0.2); door.add(wr); const bw = box(0.6, 0.4, 0.2, W3M.red, 0, 4.4, -0.05); door.add(bw);
+    const santa = new THREE.Group(); santa.position.set(-5.5, 0, 0.5); santa.add(cyl(0.9, 1.1, 2.2, W3M.red, 0, 1.1, 0)); santa.add(cyl(1.0, 1.0, 0.25, W3M.black, 0, 1.0, 0)); santa.add(new THREE.Mesh(new THREE.SphereGeometry(0.6, 14, 10), W3M.skin)); santa.children[2].position.y = 2.75; const beard = new THREE.Mesh(new THREE.SphereGeometry(0.6, 12, 10), W3M.white); beard.position.set(0, 2.45, 0.3); beard.scale.set(1, 1.1, 0.7); santa.add(beard); const sh = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.1, 12), W3M.red); sh.position.y = 3.6; sh.rotation.z = 0.35; santa.add(sh); const pm = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), W3M.white); pm.position.set(-0.4, 4.05, 0); santa.add(pm); door.add(santa); w3.santa = santa; }
+  else w3.santa = null;
+  for (let k = 0; k < 14; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshBasicMaterial({ color: hdr(XMAS ? [0xff4d5e, 0xf2c14e, 0x7dff8a][k % 3] : 0xfff1d0, 2.6) })); b.position.set(-7.5 + k * 1.15, 9.2, -0.5); door.add(b); }
+  w3root.add(door);
+  // bells and the elf
+  for (const b of lev.bells) { const m = makeBell(); m.position.set(colX(b.x), 0, rowZ(b.row)); w3root.add(m); w3.bellMeshes.push(m); }
+  w3.elf = makeElf(); w3.elf.rotation.y = Math.PI; w3root.add(w3.elf);
+  return lev;
+}
+
+// ---- playing a level
+function w3Reset() {
+  Object.assign(w3, { t: 0, px: 0, row: 0, hop: null, queue: null, hearts: 3, bells: 0, hit: false, inv: 0, check: 0, dieT: 0 });
+  w3.lev.bells.forEach((b, k) => { b.got = false; w3.bellMeshes[k].visible = true; });
+}
+function cellBlocked(row, c) { const r = w3.lev.rows[row]; return !!(r && r.obs && r.obs.includes(Math.round(c))); }
+function w3Hop(dx, dr) {
+  if (w3.state !== 'play' || paused || travel.state !== 'none') return;
+  if (w3.hop) { w3.queue = [dx, dr]; return; }
+  const nr = clamp(w3.row + dr, 0, w3.lev.rows.length - 1), onPit = w3.lev.rows[w3.row].type === 'pit';
+  let nx = (onPit && dr === 0) ? w3.px + dx : Math.round(w3.px) + dx;
+  if (Math.abs(nx) > HALF + 0.01 || (nr === w3.row && dx === 0)) return;
+  if (cellBlocked(nr, nx)) { sfxPlop(); return; }
+  w3.hop = { x0: w3.px, r0: w3.row, x1: nx, r1: nr, t: 0 };
+  w3.elf.rotation.y = dr > 0 ? Math.PI : dr < 0 ? 0 : (dx > 0 ? Math.PI / 2 : -Math.PI / 2) + Math.PI;
+  sfxHop();
+}
+function w3Hurt(fall) {
+  if (w3.inv > 0) return;
+  w3.hearts--; w3.hit = true; shake = 0.35; w3.inv = 1.6; w3.hop = null; w3.queue = null;
+  const at = new THREE.Vector3(colX(w3.px), 1, rowZ(w3.row));
+  if (fall) { sparks.burst(at.setY(-1), 40, ['#ffd27a', '#ffffff'], 3); sfxWhoosh(false); } else { sparks.burst(at, 50, ['#ffffff', '#ffd27a', '#ff8a8a'], 5); sfxBonk(); }
+  renderW3Hud();
+  if (w3.hearts <= 0) { w3.state = 'dead'; w3.dieT = 0; return; }
+  w3.row = w3.check; let c = Math.round(clamp(w3.px, -HALF, HALF)); if (cellBlocked(w3.row, c)) c = cellBlocked(w3.row, c - 1) ? c + 1 : c - 1; w3.px = c;
+}
+function w3Step(dt) {
+  w3.t += dt; const lev = w3.lev;
+  w3.inv = Math.max(0, w3.inv - dt);
+  // hopping
+  if (w3.hop) {
+    const h = w3.hop; h.t += dt / 0.14; const k = Math.min(1, h.t);
+    w3.px = h.x0 + (h.x1 - h.x0) * k; w3.row = k > 0.5 ? h.r1 : h.r0;
+    if (k >= 1) {
+      w3.hop = null; w3.px = h.x1; w3.row = h.r1;
+      const row = lev.rows[w3.row];
+      if (row.type !== 'pit') { w3.px = Math.round(w3.px); if (row.type === 'safe') w3.check = w3.row; }
+      if (row.finish) { w3Win(); return; }
+      if (w3.queue) { const q = w3.queue; w3.queue = null; w3Hop(q[0], q[1]); }
+    }
+  }
+  const row = lev.rows[w3.row], mid = !w3.hop || w3.hop.t > 0.5;
+  // riding a sled over a gap, or falling in
+  if (row.type === 'pit' && !w3.hop) {
+    let on = null; for (const m of w3.movers) if (m.row === row && Math.abs(moverX(row, m.it, w3.t) - w3.px) < m.it.len / 2 + 0.05) on = m;
+    if (!on) return w3Hurt(true);
+    w3.px += row.dir * row.speed * dt; if (Math.abs(w3.px) > HALF + 0.6) return w3Hurt(true);
+  }
+  // getting bumped
+  if (mid && (row.type === 'belt' || row.type === 'cart')) for (const m of w3.movers) if (m.row === row && Math.abs(moverX(row, m.it, w3.t) - w3.px) < m.it.len / 2 + 0.3) return w3Hurt(false);
+  if (mid && row.type === 'train') { const tx = trainX(row, w3.t); if (tx !== null && Math.abs(tx - w3.px) < row.len / 2 + 0.3) return w3Hurt(false); }
+  // ringing bells
+  lev.bells.forEach((b, k) => { if (!b.got && b.row === w3.row && Math.abs(b.x - w3.px) < 0.6) { b.got = true; w3.bells++; w3.bellMeshes[k].visible = false; sparks.burst(new THREE.Vector3(colX(b.x), 1.4, rowZ(b.row)), 60, ['#ffd27a', '#ffffff', '#ff6070'], 4); sfxFanfare(); renderW3Hud(); } });
+}
+function w3Win() {
+  w3.state = 'won'; w3.dieT = 0; sfxFanfare();
+  const at = new THREE.Vector3(colX(w3.px), 3, rowZ(w3.row)); sparks.burst(at, 160, ['#ff4d5e', '#f2c14e', '#2bb3a8', '#ffffff', '#7dff8a'], 7);
+}
+function w3Tick(dt) {
+  if (w3.state === 'play' && !w3.preview) w3Step(dt); else if (w3.preview || w3.state !== 'play') w3.t += dt;
+  if ((w3.state === 'won' || w3.state === 'dead') && (w3.dieT += dt) > 1.4 && w3res.hidden) showW3Result();
+  const lev = w3.lev; if (!lev) { renderer.clear(); return; }
+  // movers
+  for (const m of w3.movers) { m.g.position.x = colX(moverX(m.row, m.it, w3.t)); if (m.row.type === 'pit') m.g.position.y = Math.sin(w3.t * 3 + m.it.off) * 0.08; }
+  for (const tr of w3.trains) { const x = trainX(tr.row, w3.t); tr.g.visible = x !== null; if (x !== null) tr.g.position.x = colX(x); }
+  for (const s of w3.signals) s.mesh.material = trainWarn(s.row, w3.t) && ((w3.t * 6) | 0) % 2 ? W3M.glowRed : W3M.glowOff;
+  for (const b of w3.belts) b.map.offset.x -= b.row.dir * b.row.speed * dt * 0.5;
+  w3.bellMeshes.forEach((m, k) => { m.rotation.y += dt * 2; m.position.y = Math.sin(w3.t * 3 + k) * 0.15; });
+  if (w3.santa) w3.santa.rotation.y = Math.sin(w3.t * 2) * 0.25;
+  // the elf
+  const e = w3.elf, hopK = w3.hop ? Math.min(1, w3.hop.t) : 0, rowNow = w3.hop ? w3.hop.r0 + (w3.hop.r1 - w3.hop.r0) * hopK : w3.row;
+  e.position.set(colX(w3.px), (w3.hop ? Math.sin(hopK * Math.PI) * 0.9 : 0) + (w3.lev.rows[w3.row].type === 'pit' && !w3.hop ? 0.05 : 0), rowZ(rowNow));
+  e.visible = !(w3.inv > 0 && ((w3.t * 12) | 0) % 2) && w3.state !== 'dead';
+  e.scale.set(1, w3.hop ? 1.1 - Math.sin(hopK * Math.PI) * 0.15 : 1, 1);
+  // camera
+  const portrait = innerWidth < innerHeight;
+  w3.camT.set(colX(w3.preview ? Math.sin(w3.t * 0.3) * 1.5 : w3.px) * 0.55, 0, rowZ(w3.preview ? (Math.sin(w3.t * 0.15) * 0.5 + 0.5) * (lev.rows.length - 8) + 3 : rowNow));
+  const cp = new THREE.Vector3(w3.camT.x, portrait ? 21 : 16, w3.camT.z + (portrait ? 15 : 12));
+  const k = Math.min(1, dt * 4) || 0.08;
+  w3cam.position.lerp(cp, w3.snap ? 1 : k); w3look.lerp(new THREE.Vector3(w3.camT.x, 0, w3.camT.z - (portrait ? 7 : 6)), w3.snap ? 1 : k); w3.snap = false;
+  w3cam.aspect = innerWidth / innerHeight; w3cam.fov = portrait ? 56 : 46; w3cam.updateProjectionMatrix(); w3cam.lookAt(w3look);
+  w3sun.position.set(w3.camT.x + 14, 30, w3.camT.z + 12); w3sun.target.position.set(w3.camT.x, 0, w3.camT.z - 6);
+  if (shake > 0) { shake = Math.max(0, shake - dt); w3cam.position.x += (Math.random() - 0.5) * shake; }
+  sparks.update(dt);
+  applyTravelCam(w3cam, w3look, w3scene);
+  renderer.clear();
+  if (useComposer) composer.render(); else renderer.render(w3scene, w3cam);
+}
+// sparkles live in the main scene; for World 3 move them over
+function sparksTo(sc) { const pts = scene.children.concat(w3scene.children).filter(o => o.isPoints && o.material.vertexColors && o.material.size === 0.6); for (const p of pts) sc.add(p); }
+
+// ---- World 3 progress, screens and input
+const saveW3 = () => { try { localStorage.setItem(SAVE3, JSON.stringify(best3)); } catch (e) {} saveBest(); };
+const w3open = L => L === 1 || best3[L - 2] >= 1;
+const w3menu = document.getElementById('w3menu'), w3intro = document.getElementById('w3intro'), w3hudEl = document.getElementById('w3hud'), w3res = document.getElementById('w3res');
+const W3NAME = () => XMAS ? "Santa's Workshop" : 'Toy Factory';
+const GOALS3 = () => [XMAS ? "Reach Santa's workshop door" : 'Reach the factory exit', 'Ring all 3 golden bells', "Don't get bumped"];
+function enterW3() {
+  if (world === 2) leaveW2();
+  world = 3; playing = false; hideAll(); clearCover(); hudEl.hidden = true; hint.hidden = true;
+  composer.passes[0].scene = w3scene; composer.passes[0].camera = w3cam;
+  bloom.strength = 0.5; bloom.radius = 0.4; bloom.threshold = 1.3; renderer.toneMappingExposure = 1.0;
+  sparksTo(w3scene);
+  buildW3(w3Cfg(Math.min(W3L, best3.filter(v => v > 0).length + 1))); w3Reset(); w3.preview = true; w3.state = 'idle'; w3.snap = true;
+}
+function leaveW3() {
+  for (const el of [w3menu, w3intro, w3hudEl, w3res]) el.hidden = true;
+  w3.state = 'idle'; clearW3(); sparksTo(scene);
+  composer.passes[0].scene = scene; composer.passes[0].camera = camera;
+  world = 1; applyLook(1); newRide(null);
+}
+function showW3Menu() {
+  w3.state = 'idle'; w3.preview = true; pauseBtn.hidden = true;
+  for (const el of [w3intro, w3hudEl, w3res]) el.hidden = true;
+  document.getElementById('w3title').textContent = W3NAME();
+  let html = '';
+  for (let L = 1; L <= W3L; L++) html += w3open(L)
+    ? `<button class="lv" type="button" data-l="${L}" aria-label="Level ${L}, ${best3[L - 1]} of 3 stars">${L}<span class="s">${stars(best3[L - 1])}</span></button>`
+    : `<button class="lv" type="button" disabled aria-label="Level ${L}, locked"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>`;
+  document.getElementById('w3grid').innerHTML = html;
+  const tot = best3.reduce((a, b) => a + b, 0); document.getElementById('w3note').textContent = `${tot} / ${W3L * 3} stars · finish a level to open the next one`;
+  w3menu.hidden = false;
+  setTimeout(() => firstHowTo(3), 400);
+}
+document.getElementById('w3grid').addEventListener('click', e => { const b = e.target.closest('.lv'); if (b && !b.disabled) showW3Intro(+b.dataset.l); });
+document.getElementById('w3worlds').addEventListener('click', () => openWorlds(2));
+function showW3Intro(L) {
+  w3.L = L; w3menu.hidden = true; w3res.hidden = true;
+  if (!w3.lev || w3.lev.cfg.L !== L) buildW3(w3Cfg(L));
+  w3Reset(); w3.preview = true; w3.snap = true;
+  document.getElementById('w3introTitle').textContent = `Level ${L}`;
+  document.getElementById('w3goals').innerHTML = GOALS3().map((g, k) => `<div class="goal ${k === 0 ? 'need' : ''}"><span class="s">${filled(1)}</span><span>${g}</span></div>`).join('');
+  w3intro.hidden = false;
+}
+document.getElementById('w3introMenu').addEventListener('click', () => showW3Menu());
+document.getElementById('w3go').addEventListener('click', () => { startAudio(); w3StartLevel(w3.L); });
+function w3StartLevel(L) {
+  w3.L = L; for (const el of [w3menu, w3intro, w3res, pauseEl]) el.hidden = true; paused = false;
+  if (!w3.lev || w3.lev.cfg.L !== L) buildW3(w3Cfg(L));
+  w3Reset(); w3.preview = false; w3.state = 'play'; w3.snap = true; renderW3Hud(); w3hudEl.hidden = false; pauseBtn.hidden = false; sfxWhee();
+}
+function renderW3Hud() {
+  document.getElementById('w3lvl').textContent = w3.L;
+  document.getElementById('w3hearts').innerHTML = [0, 1, 2].map(k => `<svg viewBox="0 0 24 24" class="${k < w3.hearts ? '' : 'off'}" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>`).join('');
+  document.getElementById('w3bells').textContent = `${w3.bells}/3`;
+}
+function showW3Result() {
+  pauseBtn.hidden = true; w3hudEl.hidden = true;
+  const won = w3.state === 'won', got = [won, won && w3.bells === 3, won && !w3.hit], n = got.filter(Boolean).length, L = w3.L;
+  if (n > best3[L - 1]) { best3[L - 1] = n; saveW3(); }
+  document.getElementById('w3resTitle').textContent = !won ? 'Bumped out!' : n === 3 ? 'Perfect!' : 'You made it!';
+  document.getElementById('w3resStars').innerHTML = stars(n);
+  document.getElementById('w3resGoals').innerHTML = GOALS3().map((g, k) => `<div class="goal ${got[k] ? 'top' : ''}"><span>${got[k] ? '✓' : '✗'}</span><span>${g}</span></div>`).join('');
+  document.getElementById('w3next').hidden = !(won && L < W3L);
+  document.getElementById('w3again').classList.toggle('go', !(won && L < W3L));
+  w3res.hidden = false;
+}
+document.getElementById('w3again').addEventListener('click', () => { startAudio(); w3StartLevel(w3.L); });
+document.getElementById('w3next').addEventListener('click', () => { startAudio(); showW3Intro(w3.L + 1); });
+document.getElementById('w3toMenu').addEventListener('click', () => showW3Menu());
+// tap to hop forward, swipe to hop sideways or back; arrow keys or WASD too
+const w3sw = { x: 0, y: 0, on: false };
+canvas.addEventListener('pointerdown', e => { if (world !== 3 || w3.state !== 'play') return; w3sw.on = true; w3sw.x = e.clientX; w3sw.y = e.clientY; });
+canvas.addEventListener('pointerup', e => {
+  if (world !== 3 || !w3sw.on) return; w3sw.on = false; const dx = e.clientX - w3sw.x, dy = e.clientY - w3sw.y;
+  if (Math.hypot(dx, dy) < 24) w3Hop(0, 1); else if (Math.abs(dx) > Math.abs(dy)) w3Hop(dx > 0 ? 1 : -1, 0); else w3Hop(0, dy < 0 ? 1 : -1);
+});
+addEventListener('keydown', e => {
+  if (world !== 3 || w3.state !== 'play') return;
+  const k = e.key.toLowerCase(), map = { arrowup: [0, 1], w: [0, 1], ' ': [0, 1], arrowdown: [0, -1], s: [0, -1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
+  if (map[k]) { e.preventDefault(); if (!e.repeat) w3Hop(...map[k]); }
+});
+function sfxHop() { if (!ctx) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(880, t + 0.07); const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2200; env(g, t, 0.06, 0.004, 0.08); o.connect(f).connect(g).connect(sfxBus); o.start(t); o.stop(t + 0.12); }
+
+// ================================================================ CHRISTMAS / BASIC LOOK for every world
+// Basic swaps the Christmas songs for everyday ones, sends Santa home, hides candy canes, tree lights and ornaments,
+// and renames the Christmas places. The choice is saved on this device.
+const STAGE_XMAS = STAGE_NAMES.slice(), STAGE_BASIC = ['', 'Bare Frame', 'Basic Sled Car', 'Snow Racer', 'Rally Racer', 'Turbo Racer', 'Evergreen Racer'];
+const REGION_XMAS = W2CFG.regions.map(r => r.name), REGION_BASIC = ['Frosty Foothills', 'Crystal Forest', 'Glacier Peaks', 'Frozen Pass', 'Summit Village'];
+const BASIC_WORDS = [["Santa's Workshop", 'Toy Factory'], ["Santa's door", 'the exit'], ["Santa's Village", 'Summit Village'], ['Christmas Wonderland', 'Winter Wonderland'],
+  ['CHRISTMAS WONDERLAND', 'WINTER WONDERLAND'], ['Christmas slingshot', 'giant slingshot'], ['a Christmas tree car', 'the Evergreen Racer'], ['Christmas tree car', 'Evergreen Racer'], ['Christmas', 'winter']];
+const themeText = t => XMAS ? t : BASIC_WORDS.reduce((a, [x, y]) => a.split(x).join(y), t);
+const FESTIVE = (kind, part) => kind === 'cane' || kind === 'ornament' || (kind === 'litTree' && part === 1);
+function applyTheme() {
+  for (const k of ['cane', 'ornament']) if (kinds[k]) kinds[k].meshes.forEach(m => { m.visible = XMAS; });
+  kinds.litTree.meshes[1].visible = XMAS;
+  for (const p of planets) p.holder.traverse(o => { if (o.userData.kind && FESTIVE(o.userData.kind, o.userData.part)) o.visible = XMAS; });
+  STAGE_NAMES.splice(0, STAGE_NAMES.length, ...(XMAS ? STAGE_XMAS : STAGE_BASIC));
+  W2CFG.regions.forEach((r, i) => { r.name = (XMAS ? REGION_XMAS : REGION_BASIC)[i]; });
+  WORLDS = worldList();
+  document.querySelector('#glabel2 span').textContent = XMAS ? 'FROSTBOUND: CHRISTMAS WONDERLAND' : 'FROSTBOUND: WINTER WONDERLAND';
+  document.querySelector('#glabel3 span').textContent = XMAS ? "SANTA'S WORKSHOP" : 'TOY FACTORY';
+  document.querySelector('#w2end h2').textContent = XMAS ? 'YOU COMPLETED THE CHRISTMAS WONDERLAND!' : 'YOU COMPLETED THE WINTER WONDERLAND!';
+  HOWTO[3].world = `World 3 · ${W3NAME()}`;
+  document.querySelectorAll('.themeBtn').forEach(b => { b.setAttribute('aria-pressed', String(XMAS)); b.querySelector('span').textContent = XMAS ? 'Christmas look' : 'Basic look'; });
+}
+function setTheme(x) {
+  XMAS = !!x; try { localStorage.setItem('cocoaSlide.theme', XMAS ? 'xmas' : 'basic'); } catch (e) {}
+  compiled = (XMAS ? SONGS : BASIC_SONGS).map(compile); songI = 0; evI = 0; if (ctx) songT0 = ctx.currentTime + 0.5;
+  applyTheme();
+  if (travel.state === 'select') renderWorldCard();
+  if (world === 1 && !menuEl.hidden) showMenu();
+  if (world === 2 && !w2hub.hidden) renderHub();
+  if (world === 3 && w3.state !== 'play') { buildW3(w3Cfg(w3.lev ? w3.lev.cfg.L : 1)); w3Reset(); w3.snap = true; if (!w3menu.hidden) showW3Menu(); }
+}
+document.querySelectorAll('.themeBtn').forEach(b => b.addEventListener('click', () => { startAudio(); sfxGrab(); setTheme(!XMAS); }));
+applyTheme();
+
+window.cocoaDebug = { w3, moverX, trainX, cellBlocked, w3Hop, w3StartLevel, showW3Menu, genW3, w3Cfg, setTheme, get best3() { return best3; }, w2step: (st, dt) => w2Step(st, dt, { target: st.x, boost: false }), openWorlds, playWorld, stepWorld, get travel() { return travel; }, w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); saveW2(); }, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
 newRide(null);
 requestAnimationFrame(tick);
 </script>
