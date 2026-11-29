@@ -439,7 +439,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 <canvas id="w4cv" hidden></canvas>
 <div id="w4hud" hidden>
   <div class="w4info"><p id="w4goal">Level 1</p><b id="w4score">0</b><p id="w4drops"></p></div>
-  <div class="w4nextbox"><span>Next</span><canvas id="w4next" width="52" height="52"></canvas></div>
+  <div class="w4nextbox"><span>Next</span><canvas id="w4nextCv" width="52" height="52"></canvas></div>
 </div>
 <div id="w4chain" hidden></div>
 <div id="w4menu" class="panel w4p" hidden>
@@ -4067,8 +4067,8 @@ const W4 = { W: 100, H: 150, LINE: 26, SPAWN_Y: 12, G: 320 };
 const W4R = [4.4, 5.8, 7.4, 9.2, 11.2, 13.4, 15.8, 18.4, 21.2, 24.4, 28];
 const W4PTS = [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66];
 const W4TOP = W4R.length - 1;
-function w4Pick(s) { const w = [30, 26, 20, 14, 10]; let x = s.rng() * 100; for (let i = 0; i < 5; i++) { x -= w[i]; if (x < 0) return i; } return 0; }
-function w4New(seed) { const s = { bodies: [], score: 0, drops: 0, made: new Array(W4R.length).fill(0), rng: rng(seed), cur: 0, next: 0, over: false, overT: 0, danger: 0, t: 0, events: [], id: 0 }; s.cur = w4Pick(s); s.next = w4Pick(s); return s; }
+function w4Pick(s) { const w = [30, 26, 20, 14, 10].slice(0, s.maxT + 1), tot = w.reduce((a, b) => a + b, 0); let x = s.rng() * tot; for (let i = 0; i < w.length; i++) { x -= w[i]; if (x < 0) return i; } return 0; }
+function w4New(seed, maxT = 4) { const s = { maxT, bodies: [], score: 0, drops: 0, made: new Array(W4R.length).fill(0), rng: rng(seed), cur: 0, next: 0, over: false, overT: 0, danger: 0, t: 0, events: [], id: 0 }; s.cur = w4Pick(s); s.next = w4Pick(s); return s; }
 function w4Drop(s, x) {
   const r = W4R[s.cur]; x = Math.max(r, Math.min(W4.W - r, x));
   s.bodies.push({ id: s.id++, t: s.cur, x, y: W4.SPAWN_Y, vx: 0, vy: 0, r, age: 0, grow: 1, dead: false });
@@ -4131,8 +4131,10 @@ function w4Bot(s) {                // aims like a careful player: onto a matchin
 }
 // W4PHYS-END
 // each level asks for a treat; the stars are for making it in fewer drops
-const W4LEVELS = [[3, 9524, 12, 9], [4, 9955, 20, 15], [4, 10344, 25, 20], [5, 10670, 32, 25], [5, 11052, 40, 30], [5, 11539, 40, 30],
-  [6, 11914, 45, 35], [6, 12282, 55, 40], [6, 12678, 60, 45], [7, 13011, 105, 75], [7, 13421, 115, 85], [8, 13803, 170, 125]].map(([target, seed, d2, d3]) => ({ target, seed, d2, d3 }));
+// in a level only treats at least two steps below the goal drop in, so the goal is always made by squishing
+const w4MaxT = target => Math.min(4, target - 2);
+const W4LEVELS = [[3, 9594, 13, 8], [4, 9913, 18, 13], [4, 10267, 26, 18], [5, 10691, 28, 22], [5, 11066, 37, 28], [5, 11448, 45, 32],
+  [6, 11837, 55, 34], [6, 12282, 56, 40], [6, 12671, 60, 45], [7, 13074, 100, 70], [7, 13449, 125, 85], [8, 13831, 165, 115]].map(([target, seed, d2, d3]) => ({ target, seed, d2, d3 }));
 
 // ---- the treats, painted with cute faces (Christmas set, or an everyday set for the basic look)
 const W4NAMES = () => XMAS
@@ -4275,7 +4277,7 @@ function w4Layout() {
 // ---- game state, drawing and input
 const w4 = { state: 'idle', mode: 'level', L: 1, s: null, aim: 50, aimTarget: 50, cool: 0, endT: 0, fx: [], pops: [], won: false, preview: true, demoT: 0 };
 function w4Begin(mode, L) {
-  w4.mode = mode; w4.L = L || 1; w4.s = w4New(mode === 'level' ? W4LEVELS[w4.L - 1].seed : (Date.now() & 0xffffff));
+  w4.mode = mode; w4.L = L || 1; w4.s = w4New(mode === 'level' ? W4LEVELS[w4.L - 1].seed : (Date.now() & 0xffffff), mode === 'level' ? w4MaxT(W4LEVELS[w4.L - 1].target) : 4);
   w4.aim = w4.aimTarget = 50; w4.cool = 0.3; w4.endT = 0; w4.fx = []; w4.pops = []; w4.won = false; w4.preview = false; w4.state = 'play';
 }
 function w4Demo() {                // a gentle self-playing jar behind the menus
@@ -4384,7 +4386,7 @@ function renderW4Hud(light) {
   const st = w4.s; if (!st) return;
   document.getElementById('w4score').textContent = st.score;
   if (light) return;
-  const nx = document.getElementById('w4next'), g = nx.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+  const nx = document.getElementById('w4nextCv'), g = nx.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
   nx.width = nx.height = Math.round(52 * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.translate(26, 26); w4Art(g, st.next, 15 + st.next * 1.1);
   if (w4.mode === 'level') {
     const Lv = W4LEVELS[w4.L - 1], d = st.drops;
@@ -4395,7 +4397,7 @@ function renderW4Hud(light) {
     document.getElementById('w4goal').textContent = 'Play for fun';
     document.getElementById('w4drops').textContent = `Best ${best4.high}`;
   }
-  w4chain.querySelectorAll('canvas').forEach(c => { const t = +c.dataset.t; c.classList.toggle('made', st.made[t] > 0 || t <= 4); c.classList.toggle('goal', w4.mode === 'level' && t === W4LEVELS[w4.L - 1].target); });
+  w4chain.querySelectorAll('canvas').forEach(c => { const t = +c.dataset.t; c.classList.toggle('made', st.made[t] > 0 || t <= st.maxT); c.classList.toggle('goal', w4.mode === 'level' && t === W4LEVELS[w4.L - 1].target); });
 }
 function enterW4() {
   if (world === 2) leaveW2(); else if (world === 3) leaveW3();
