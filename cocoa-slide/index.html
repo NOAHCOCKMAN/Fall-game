@@ -142,6 +142,11 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 .fbtn svg { width: 20px; height: 20px; }
 .fbtn.launch { font-size: 22px; padding: 14px 44px; background: linear-gradient(#bdebff, #5ca9d6); }
 .fbtn.ghost { background: rgba(255, 255, 255, .8); color: #183b55; box-shadow: 0 3px 0 #a9cbe2; border-color: #dce5ee; }
+#w2hub .sheethead { flex-wrap: wrap; }
+.maptabs { order: 3; flex: 1 0 100%; justify-content: center; display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .7); border: 1.5px solid #dce5ee; }
+.maptab { flex: 1; border: 0; border-radius: 999px; padding: 8px 11px; font: 700 13px/1 var(--font); color: #2c6f99; background: transparent; cursor: pointer; white-space: nowrap; }
+.maptab.on { color: #fff; background: linear-gradient(#e8586a, #b8243a); box-shadow: 0 2px 0 #7a1020; } .maptab:first-child.on { background: linear-gradient(#8edcf5, #5ca9d6); box-shadow: 0 2px 0 #2c6f99; }
+.maptab:focus-visible { outline: 3px solid #f4d477; outline-offset: 2px; }
 .fbtn:disabled { opacity: .45; box-shadow: none; cursor: default; }
 .fbtn:focus-visible { outline: 3px solid #f4d477; outline-offset: 3px; }
 .ups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
@@ -353,10 +358,11 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 <div id="w2hub" class="dock frost" hidden>
   <div class="sheethead">
     <button class="fbtn ghost" id="w2back" type="button">Worlds</button>
+    <div class="maptabs" id="w2tabs"><button class="maptab on" type="button" data-map="1" aria-pressed="true"><span>Frostbound</span></button><button class="maptab" type="button" data-map="2" aria-pressed="false"><span>Santa's Sleigh</span></button></div>
     <div class="bal" aria-label="Presents"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#8edcf5" stroke="#2c6f99" stroke-width="1.6"/><rect x="2" y="6" width="20" height="4" rx="1.5" fill="#bdebff" stroke="#2c6f99" stroke-width="1.6"/><path d="M12 6v15" stroke="#f4d477" stroke-width="2.4"/><path d="M12 6c-3-4-7-2-4 0M12 6c3-4 7-2 4 0" fill="none" stroke="#f4d477" stroke-width="1.8"/></svg><b id="w2bal">0</b></div>
   </div>
   <div class="dockrow">
-    <div class="docktitle"><h2>Frostbound</h2><p class="carname">Your car: <b id="w2car">Bare Frame</b> · <span id="w2stats"></span></p></div>
+    <div class="docktitle"><h2 id="w2title">Frostbound</h2><p class="carname"><span id="w2carLbl">Your car:</span> <b id="w2car">Bare Frame</b> · <span id="w2stats"></span></p></div>
     <button class="fbtn launch" id="w2launch" type="button">Launch</button>
   </div>
   <div class="map" id="w2map"></div>
@@ -373,7 +379,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 
 <div id="w2end" class="w2end" hidden>
   <div class="endcard frost">
-    <p class="eyebrow">World 2 · Frostbound</p>
+    <p class="eyebrow" id="w2endEyebrow">World 2 · Frostbound</p>
     <h2>YOU COMPLETED THE CHRISTMAS WONDERLAND!</h2>
     <div class="rows" id="w2endStats"></div>
     <div class="row2"><button class="fbtn ghost" id="w2endHub" type="button">Keep upgrading</button><button class="fbtn launch" id="w2endAgain" type="button">Ride again</button></div>
@@ -1967,7 +1973,7 @@ let best = (() => { try { const a = JSON.parse(localStorage.getItem(SAVE)); if (
 const W3L = 12, SAVE3 = 'cocoaSlide.world3';
 let best3 = (() => { try { const a = JSON.parse(localStorage.getItem(SAVE3)); if (Array.isArray(a) && a.length === W3L) return a.map(v => Math.max(0, Math.min(3, v | 0))); } catch (e) {} return Array(W3L).fill(0); })();
 const cloud = { ref: null, state: 'checking' };
-const cloudDoc = () => ({ world1: best.slice(), world2: w2, world3: best3.slice(), updated: Date.now() });
+const cloudDoc = () => ({ world1: best.slice(), world2: W2M[1], world2b: W2M[2], world3: best3.slice(), updated: Date.now() });
 const saveLocal = () => { try { localStorage.setItem(SAVE, JSON.stringify(best)); } catch (e) {} };
 const saveBest = () => { saveLocal(); if (cloud.ref) cloud.ref.set(cloudDoc()).catch(() => { cloud.state = 'device'; renderSaveNote(); }); };
 function renderSaveNote() {
@@ -1988,9 +1994,11 @@ function renderSaveNote() {
       const v = Math.max(0, Math.min(3, saved[i] | 0));
       if (v > best[i]) { best[i] = v; changed = true; } else if (best[i] > v) cloudBehind = true;
     }
-    const saved2 = snap.exists ? snap.data().world2 : null;
-    if (saved2) { const c2 = cleanW2(saved2); if (w2Score(c2) > w2Score(w2)) { w2 = c2; saveW2Local(); } else if (w2Score(w2) > w2Score(c2)) cloudBehind = true; }
-    else if (w2.launches > 0) cloudBehind = true;
+    for (const [mapN, key, field] of [[1, SAVE2, 'world2'], [2, SAVE2B, 'world2b']]) {
+      const sv = snap.exists ? snap.data()[field] : null;
+      if (sv) { const c2 = cleanW2(sv); if (w2Score(c2) > w2Score(W2M[mapN])) { W2M[mapN] = c2; if (w2map === mapN) w2 = c2; try { localStorage.setItem(key, JSON.stringify(c2)); } catch (e) {} } else if (w2Score(W2M[mapN]) > w2Score(c2)) cloudBehind = true; }
+      else if (W2M[mapN].launches > 0) cloudBehind = true;
+    }
     const saved3 = snap.exists ? snap.data().world3 : null;
     if (Array.isArray(saved3)) { let ch3 = false; for (let i = 0; i < W3L; i++) { const v = Math.max(0, Math.min(3, saved3[i] | 0)); if (v > best3[i]) { best3[i] = v; ch3 = true; } else if (best3[i] > v) cloudBehind = true; } if (ch3) try { localStorage.setItem(SAVE3, JSON.stringify(best3)); } catch (e) {} }
     else if (best3.some(v => v > 0)) cloudBehind = true;
@@ -2318,8 +2326,17 @@ function cleanW2(o) {
 }
 const w2Score = o => o.upgrades * 1e6 + o.launches * 10 + (o.done ? 5 : 0);
 let w2 = (() => { try { return cleanW2(JSON.parse(localStorage.getItem(SAVE2))); } catch (e) { return freshW2(); } })();
-const saveW2Local = () => { try { localStorage.setItem(SAVE2, JSON.stringify(w2)); } catch (e) {} };
+const saveW2Local = () => { try { localStorage.setItem(w2map === 2 ? SAVE2B : SAVE2, JSON.stringify(w2)); } catch (e) {} };
 function saveW2() { saveW2Local(); saveBest(); }
+// World 2 has two maps: Frostbound (the main one) and Santa's Sleigh Ride (just for fun, with its own presents and upgrades)
+const SAVE2B = 'cocoaSlide.world2b';
+const W2M = { 1: w2, 2: (() => { try { return cleanW2(JSON.parse(localStorage.getItem(SAVE2B))); } catch (e) { return freshW2(); } })() };
+let w2map = 1;
+function swapW2Map(n) {
+  if (n === w2map) return; W2M[w2map] = w2; w2map = n; w2 = W2M[n]; course2 = W2COURSES[n];
+  try { localStorage.setItem('cocoaSlide.w2map', String(n)); } catch (e) {}
+  applyTheme();
+}
 
 // ---- the icy track: wider snow banks for the mountain passes, gentle overall slope
 const bankProf2 = [[W + 1.18, 0.4], [W + 3, -1.2], [W + 8, -5], [W + 20, -16], [W + 34, -30]];
@@ -2382,22 +2399,22 @@ iceRingTex.wrapS = THREE.RepeatWrapping; iceRingTex.repeat.x = 3;
 const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: hdr(0xfff6dd, 1.5), fog: false, depthWrite: false, transparent: true }));
 sun.position.set(-320, 300, -650); sun.scale.setScalar(260); sun.visible = false; sky.add(sun);
 function applyLook(w) {
-  const day = w === 2;
-  const fogC = day ? 0xdcefff : nightLook.fog;
+  const day = w === 2, dusk = day && w2map === 2;   // the sleigh ride happens at sunset
+  const fogC = dusk ? 0xeec6d4 : day ? 0xdcefff : nightLook.fog;
   scene.fog.color.set(fogC); scene.background.set(fogC);
   scene.fog.near = day ? 90 : nightLook.near; scene.fog.far = day ? 420 : nightLook.far;
-  skyDome.material.uniforms.top.value.set(day ? 0x5ca9d6 : nightLook.top);
-  skyDome.material.uniforms.mid.value.set(day ? 0xa8daf5 : nightLook.mid);
+  skyDome.material.uniforms.top.value.set(dusk ? 0x1c2464 : day ? 0x5ca9d6 : nightLook.top);
+  skyDome.material.uniforms.mid.value.set(dusk ? 0xb47ab8 : day ? 0xa8daf5 : nightLook.mid);
   skyDome.material.uniforms.hor.value.set(fogC);
-  skyStars.visible = !day; skyMoon.visible = !day; sun.visible = day;
-  skyRing.material.map = day ? iceRingTex : nightLook.ringMap; skyRing.material.color = day ? new THREE.Color(1, 1, 1) : hdr(0xffffff, 0.78); skyRing.material.needsUpdate = true;
-  hemi.color.set(day ? 0xdff1ff : nightLook.hemi[0]); hemi.groundColor.set(day ? 0x9fb8c8 : nightLook.hemi[1]); hemi.intensity = day ? 1.5 : nightLook.hemi[2];
-  moonLight.color.set(day ? 0xfff4e0 : nightLook.moon[0]); moonLight.intensity = day ? 2.2 : nightLook.moon[1];
+  skyStars.visible = !day || dusk; skyMoon.visible = !day; sun.visible = day; sun.material.color = dusk ? hdr(0xffa070, 1.8) : hdr(0xfff6dd, 1.5);
+  skyRing.material.map = day ? iceRingTex : nightLook.ringMap; skyRing.material.color = dusk ? new THREE.Color(1, 0.82, 0.92) : day ? new THREE.Color(1, 1, 1) : hdr(0xffffff, 0.78); skyRing.material.needsUpdate = true;
+  hemi.color.set(dusk ? 0xffd8ea : day ? 0xdff1ff : nightLook.hemi[0]); hemi.groundColor.set(dusk ? 0x8a7ab8 : day ? 0x9fb8c8 : nightLook.hemi[1]); hemi.intensity = dusk ? 1.35 : day ? 1.5 : nightLook.hemi[2];
+  moonLight.color.set(dusk ? 0xffbe96 : day ? 0xfff4e0 : nightLook.moon[0]); moonLight.intensity = dusk ? 2.0 : day ? 2.2 : nightLook.moon[1];
   warm.intensity = day ? 0 : 24; warm2.intensity = day ? 0 : 9;
   scene.environment = day ? dayEnv : nightLook.env; scene.environmentIntensity = day ? 0.8 : 0.55;
   renderer.toneMappingExposure = day ? 1.0 : nightLook.exposure;
   const b = day ? [0.35, 0.4, 1.9] : nightLook.bloom; bloom.strength = b[0]; bloom.radius = b[1]; bloom.threshold = b[2];
-  ground.material.color.set(day ? 0xf4f9fd : 0xe6dfdc);
+  ground.material.color.set(dusk ? 0xf6e6f0 : day ? 0xf4f9fd : 0xe6dfdc);
   K = day ? W2CFG.slope : 0.2; ground.scale.y = K;
 }
 function setTrack(w) {
@@ -2492,8 +2509,8 @@ const presentW2 = (() => {
 })();
 
 // ---- the course: presents, ice blocks, ramps and rough frozen snow, the same every time
-function planW2() {
-  const r = rng(91357), T = W2CFG.T, P = { presents: [], blocks: [], ramps: [], rough: [] };
+function planW2(seed = 91357) {
+  const r = rng(seed), T = W2CFG.T, P = { presents: [], blocks: [], ramps: [], rough: [] };
   const weights = [[0.82, 0.16, 0.02, 0], [0.6, 0.3, 0.09, 0.01], [0.42, 0.36, 0.18, 0.04], [0.28, 0.38, 0.27, 0.07], [0.18, 0.34, 0.36, 0.12]];
   const kindsP = ['small', 'medium', 'large', 'golden'];
   const pickKind = reg => { let x = r(), k = 0; const w = weights[reg]; while (k < 3 && x > w[k]) x -= w[k++]; return kindsP[k]; };
@@ -2530,7 +2547,8 @@ function planW2() {
   P.blocks = P.blocks.filter(b => !P.presents.some(p => Math.abs(p.s - b.s) < 2.5 && Math.abs(p.x - b.x) < 1.6) && !P.ramps.some(rp => b.s > rp.s0 - 4 && b.s < rp.s1 + 45));
   return P;
 }
-const course2 = planW2();
+let course2 = planW2();
+const W2COURSES = { 1: course2, 2: planW2(52817) };
 const rampAt = s => course2.ramps.find(rp => s >= rp.s0 && s < rp.s1);
 const inRough = s => course2.rough.some(rp => s >= rp.s0 && s < rp.s1);
 
@@ -2679,6 +2697,94 @@ function buildCar(up) {
     g.userData.ring = ring;
   }
   g.userData = { ...g.userData, bulbs, flames, wheels, wr, stage };
+  return g;
+}
+
+// ---- Santa's sleigh for the second map: grows from a little sled into Santa's sleigh, and the reindeer team grows too
+const sleighMats = { brown: new THREE.MeshStandardMaterial({ color: 0x8a5a36, roughness: 0.7 }), tan: new THREE.MeshStandardMaterial({ color: 0xd8b48a, roughness: 0.7 }),
+  antler: new THREE.MeshStandardMaterial({ color: 0xc8a070, roughness: 0.6 }), nose: new THREE.MeshBasicMaterial({ color: hdr(0xff2a2a, 3) }), black: new THREE.MeshStandardMaterial({ color: 0x1a1414, roughness: 0.5 }),
+  skin: new THREE.MeshStandardMaterial({ color: 0xf1c6a0, roughness: 0.6 }), sack: new THREE.MeshStandardMaterial({ color: 0x9a6a3a, roughness: 0.9 }),
+  dust: new THREE.MeshBasicMaterial({ color: hdr(0xffd27a, 3), transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending }) };
+function makeReindeer(lead) {
+  const d = new THREE.Group(), m = sleighMats, add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = true; d.add(o); return o; };
+  add(new THREE.CapsuleGeometry(0.5, 1.3, 6, 10), m.brown, 0, 1.5, 0, 0, 0, Math.PI / 2);
+  add(new THREE.SphereGeometry(0.42, 10, 8), m.tan, -0.2, 1.3, 0, 0, 0, 0).scale.set(1.6, 0.7, 0.9);
+  add(new THREE.CylinderGeometry(0.22, 0.3, 0.9, 8), m.brown, 0.95, 2.1, 0, 0, 0, -0.6);
+  add(new THREE.SphereGeometry(0.34, 12, 10), m.brown, 1.3, 2.55, 0).scale.set(1.3, 0.9, 0.9);
+  add(new THREE.SphereGeometry(0.11, 8, 6), lead ? m.nose : m.black, 1.73, 2.5, 0);
+  for (const z of [-0.13, 0.13]) add(new THREE.SphereGeometry(0.06, 6, 4), m.black, 1.5, 2.68, z);
+  for (const z of [-0.18, 0.18]) { add(new THREE.CylinderGeometry(0.035, 0.045, 0.8, 5), m.antler, 1.2, 3.05, z * 1.6, z * 2, 0, 0.3); add(new THREE.CylinderGeometry(0.03, 0.035, 0.4, 5), m.antler, 1.35, 3.2, z * 2.4, z * 3, 0, -0.6); }
+  add(new THREE.TorusGeometry(0.33, 0.07, 6, 14), XMAS ? carMats.red : carMats.blue, 0.85, 1.95, 0, 0, Math.PI / 2, -0.6);
+  add(new THREE.SphereGeometry(0.1, 8, 6), carMats.gold, 1.02, 1.72, 0);
+  const legs = [];
+  for (const [x, z] of [[0.6, -0.25], [0.6, 0.25], [-0.6, -0.25], [-0.6, 0.25]]) { const piv = new THREE.Group(); piv.position.set(x, 1.2, z); d.add(piv); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 1.2, 6), m.brown); l.position.y = -0.6; l.castShadow = true; piv.add(l); legs.push(piv); }
+  if (lead) { const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: hdr(0xff3030, 1.6), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); gl.position.set(1.75, 2.5, 0); gl.scale.setScalar(1.2); d.add(gl); }
+  return { g: d, legs };
+}
+function buildSleigh(up) {
+  const g = new THREE.Group(), stage = carStage(up), add = (geo, mat, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; g.add(m); return m; };
+  const bulbs = [], flames = [], deer = [], by = 0.42 + up.susp * 0.015;
+  const paint = stage >= 3 ? (XMAS ? carMats.red : carMats.blue) : carMats.wood, trim = stage >= 5 ? carMats.gold : stage >= 3 ? carMats.gold : carMats.woodDark;
+  // runners that curl up at the front: wood, then silver, then gold
+  const runMat = up.wheels >= 6 ? carMats.gold : up.wheels >= 3 ? carMats.silver : carMats.woodDark;
+  for (const x of [-0.62, 0.62]) {
+    const c = new THREE.CatmullRomCurve3([[x, 0.08, 1.35], [x, 0.05, 0.4], [x, 0.05, -1.0], [x, 0.22, -1.55], [x, 0.62, -1.62], [x, 0.72, -1.3]].map(p => new THREE.Vector3(...p)));
+    add(new THREE.TubeGeometry(c, 40, 0.05 + up.wheels * 0.003, 6), runMat);
+    for (const z of [-0.8, 0.8]) add(new THREE.CylinderGeometry(0.035, 0.035, by - 0.05, 6), runMat, x, by / 2 + 0.03, z);
+  }
+  if (stage === 1) { add(new THREE.BoxGeometry(1.3, 0.08, 2.3), carMats.wood, 0, by, 0); add(new THREE.BoxGeometry(1.1, 0.3, 0.08), carMats.woodDark, 0, by + 0.18, 1.1); }
+  else {
+    add(new THREE.BoxGeometry(1.34, 0.1, 2.3), paint, 0, by, 0);
+    for (const x of [-0.64, 0.64]) { add(new RoundedBoxGeometry(0.1, 0.55, 2.3, 2, 0.04), paint, x, by + 0.3, 0); add(new THREE.BoxGeometry(0.13, 0.06, 2.32), trim, x, by + 0.58, 0); }
+    add(new RoundedBoxGeometry(1.34, 1.0, 0.14, 2, 0.05), paint, 0, by + 0.55, 1.1);
+    add(new THREE.BoxGeometry(1.36, 0.06, 0.16), trim, 0, by + 1.05, 1.1);
+    add(new RoundedBoxGeometry(1.34, 0.55, 0.12, 2, 0.04), paint, 0, by + 0.45, -1.12, -0.35);
+    for (const x of [-0.64, 0.64]) add(new THREE.TorusGeometry(0.26, 0.06, 8, 16, Math.PI * 1.5), trim, x, by + 0.85, -1.2, 0, Math.PI / 2);
+    add(new RoundedBoxGeometry(1.1, 0.16, 0.6, 2, 0.05), XMAS ? carMats.green : carMats.white, 0, by + 0.2, 0.65);
+  }
+  if (stage >= 4) {   // twinkling lights and a sack of presents
+    for (let i = 0; i < 14; i++) { const z = -1.1 + i / 13 * 2.2; for (const x of [-0.7, 0.7]) { const b = add(new THREE.SphereGeometry(0.045, 6, 4), new THREE.MeshBasicMaterial({ color: hdr(XMAS ? [0xff4d5e, 0xf4d477, 0x8edcf5, 0x5fdc8a][(i + (x > 0 ? 1 : 0)) % 4] : 0xfff1d0, 2.6) }), x, by + 0.62, z); bulbs.push(b); } }
+    const sack = add(new THREE.SphereGeometry(0.55, 14, 10), XMAS ? carMats.red : sleighMats.sack, 0, by + 0.75, 0.55); sack.scale.set(1, 1.1, 0.9);
+    add(new THREE.CylinderGeometry(0.12, 0.2, 0.25, 8), carMats.gold, 0, by + 1.35, 0.55);
+    for (const [x, c] of [[-0.3, carMats.green], [0.32, carMats.blue], [0.05, carMats.gold]]) add(new RoundedBoxGeometry(0.3, 0.28, 0.3, 2, 0.03), c, x, by + 1.25 + (x === 0.05 ? 0.2 : 0), 0.5);
+  }
+  if (stage >= 5) {   // a lantern on a golden post
+    add(new THREE.CylinderGeometry(0.03, 0.03, 0.8, 6), carMats.gold, 0.6, by + 1.0, -0.95);
+    add(new THREE.SphereGeometry(0.12, 10, 8), carMats.lamp, 0.6, by + 1.45, -0.95);
+  }
+  if (stage >= 6) {
+    if (XMAS) {       // Santa himself, holding the reins
+      add(new THREE.CapsuleGeometry(0.34, 0.45, 6, 10), carMats.red, 0, by + 0.75, 0.05);
+      add(new THREE.CylinderGeometry(0.36, 0.36, 0.1, 12), sleighMats.black, 0, by + 0.6, 0.05);
+      add(new THREE.SphereGeometry(0.24, 12, 10), sleighMats.skin, 0, by + 1.35, 0.02);
+      const beard = add(new THREE.SphereGeometry(0.24, 12, 10), carMats.white, 0, by + 1.22, -0.1); beard.scale.set(1, 1.2, 0.7);
+      add(new THREE.ConeGeometry(0.24, 0.45, 12), carMats.red, 0, by + 1.68, 0.05, -0.3);
+      add(new THREE.TorusGeometry(0.22, 0.06, 6, 16), carMats.white, 0, by + 1.5, 0.03, Math.PI / 2);
+      add(new THREE.SphereGeometry(0.08, 8, 6), carMats.white, 0, by + 1.88, 0.18);
+      for (const x of [-0.3, 0.3]) add(new THREE.CapsuleGeometry(0.09, 0.4, 4, 8), carMats.red, x, by + 0.85, -0.3, -1.2);
+    } else { add(new THREE.OctahedronGeometry(0.3, 0), new THREE.MeshBasicMaterial({ color: hdr(0xf4d477, 2.6) }), 0, by + 1.5, 0.1); }
+    const aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: hdr(0xffd27a, 0.8), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); aura.position.y = 0.4; aura.scale.set(4, 1.6, 1); g.add(aura);
+  }
+  // presents stacked on the back for the Present Sack upgrade
+  for (let k = 0; k < Math.ceil(up.mult / 2.5); k++) add(new RoundedBoxGeometry(0.24, 0.22, 0.24, 2, 0.03), [carMats.red, carMats.green, carMats.gold, carMats.blue][k % 4], -0.42 + (k % 4) * 0.28, by + 0.18 + Math.floor(k / 4) * 0.23, 1.32);
+  // magic dust streams out the back when boosting
+  for (const x of [-0.35, 0.35]) { const fl = add(new THREE.ConeGeometry(0.16 + up.boost * 0.012, 1, 10), sleighMats.dust, x, by + 0.3, 1.9, -Math.PI / 2); fl.visible = false; flames.push(fl); }
+  // the reindeer team: one more pair every two Reindeer Team levels; Rudolph leads once Magic Dust is strong
+  const n = 1 + Math.floor(up.sling / 2), lead = XMAS && up.boost >= 5, rows = Math.ceil(n / 2) + (lead ? 1 : 0), S2 = 0.4;
+  let placed = 0;
+  for (let row = 0; row < rows; row++) {
+    const isLead = lead && row === rows - 1, inRow = isLead ? 1 : Math.min(2, n - placed);
+    for (let k = 0; k < inRow; k++) {
+      const r = makeReindeer(isLead); r.g.scale.setScalar(S2); r.g.rotation.y = Math.PI / 2;
+      const x = inRow === 1 ? 0 : (k ? 0.42 : -0.42), z = -2.25 - row * 1.25, y0 = 0.02; r.g.position.set(x, y0, z); g.add(r.g); deer.push({ ...r, y0 });
+      if (!isLead) placed++;
+    }
+  }
+  // harness: a pole from the sleigh to the front of the team, and reins to the sleigh
+  const frontZ = -2.25 - (rows - 1) * 1.25;
+  add(new THREE.CylinderGeometry(0.03, 0.03, Math.abs(frontZ) - 1.2, 6), stage >= 5 ? carMats.gold : carMats.woodDark, 0, 0.62, (frontZ - 1.2) / 2 - 0.15, Math.PI / 2);
+  for (const x of [-0.3, 0.3]) add(new THREE.CylinderGeometry(0.012, 0.012, Math.abs(frontZ) - 0.9, 4), sleighMats.black, x, 0.85, (frontZ - 1.0) / 2, Math.PI / 2);
+  g.userData = { bulbs, flames, wheels: [], wr: 0.3, stage, deer };
   return g;
 }
 
@@ -2840,9 +2946,11 @@ canvas.style.cursor = '';
 const boostGlow = document.getElementById('boostGlow');
 const run = { state: 'idle', st: null, pull: 0, pullY: 0, pulling: false, target: 0, boostHeld: false, stopT: 0, regionShown: 0, finT: 0, fwT: 0, newRegions: [], camFov: 62 };
 let car = null;
-function refreshCar() { if (car) scene.remove(car); car = buildCar(w2.up); scene.add(car); car.visible = world === 2; buildSling(w2.up.sling); }
+function refreshCar() { if (car) scene.remove(car); car = w2map === 2 ? buildSleigh(w2.up) : buildCar(w2.up); scene.add(car); car.visible = world === 2; buildSling(w2.up.sling); }
 const w2Visible = v => { if (car) car.visible = v; sling.visible = v; };
 function enterW2() {
+  let want = 1; try { want = +localStorage.getItem('cocoaSlide.w2map') === 2 ? 2 : 1; } catch (e) {}
+  swapW2Map(want);
   playing = false; hideAll(); clearCover(); hudEl.hidden = true; hint.hidden = true;
   setTrack(2); refreshCar(); w2Visible(true);
   ensure(400); buildChunk(0); buildChunk(1); buildChunk(2);
@@ -2873,19 +2981,26 @@ const ICONS = {
   magnet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 3v9a6 6 0 0 0 12 0V3"/><path d="M6 6h3M15 6h3" stroke="#b83d48"/></svg>',
 };
 const fmt = n => Math.round(n).toLocaleString('en-US');
+const UP_SLEIGH = { sling: ['Reindeer Team', 'Reindeer'], frame: ['Sleigh Body', 'Body'], wheels: ['Runners', 'Runners'], boost: ['Magic Dust', 'Magic'], susp: ['Springs', 'Springs'], mult: ['Present Sack', 'Sack ×'] };
+const upName = (u, k) => w2map === 2 ? UP_SLEIGH[u.id][k] : (k ? u.short : u.name);
 function renderHub() {
+  const sl = w2map === 2;
+  document.getElementById('w2title').textContent = sl ? (XMAS ? "Santa's Sleigh Ride" : 'Sleigh Ride') : 'Frostbound';
+  document.getElementById('w2carLbl').textContent = sl ? 'Your sleigh:' : 'Your car:';
+  document.querySelectorAll('#w2tabs .maptab').forEach(b => { const on = +b.dataset.map === w2map; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  document.querySelector('#w2tabs [data-map="2"] span').textContent = XMAS ? "Santa's Sleigh" : 'Sleigh Ride';
   document.getElementById('w2bal').textContent = fmt(w2.presents);
   document.getElementById('w2car').textContent = STAGE_NAMES[carStage(w2.up)];
   renderMap(document.getElementById('w2map'), w2.best);
   document.getElementById('w2ups').innerHTML = UPS.map(u => {
     const L = w2.up[u.id], max = L >= 10, cost = max ? 0 : upCost(u.id, L), can = !max && w2.presents >= cost;
-    return `<div class="up"><div class="uph"><span class="ic">${ICONS[u.icon]}</span><b class="nm">${u.name}</b><b class="sn">${u.short}</b></div>
+    return `<div class="up"><div class="uph"><span class="ic">${ICONS[u.icon]}</span><b class="nm">${upName(u, 0)}</b><b class="sn">${upName(u, 1)}</b></div>
       <p class="ulv">Lv ${L} · ${u.val(L)}</p>
       <div class="pips">${Array.from({ length: 10 }, (_, i) => `<i class="${i < L ? 'on' : ''}"></i>`).join('')}</div>
       <p class="ds">${max ? u.what(L) : u.what(L + 1)}</p>
       <button class="fbtn buy" type="button" data-up="${u.id}" ${can ? '' : 'disabled'}>${max ? 'Max' : `${ICONS.present}<span>${fmt(cost)}</span>`}</button></div>`;
   }).join('');
-  document.getElementById('w2stats').textContent = `${w2.launches} launches · best ${fmt(w2.best)} m${w2.done ? (XMAS ? ' · Christmas Wonderland complete!' : ' · Winter Wonderland complete!') : ''}`;
+  document.getElementById('w2stats').textContent = `${w2.launches} launches · best ${fmt(w2.best)} m${w2.done ? (sl ? ' · sleigh ride complete!' : XMAS ? ' · Christmas Wonderland complete!' : ' · Winter Wonderland complete!') : sl ? ' · just for fun' : ''}`;
 }
 function renderMap(el, bestM) {
   const T = W2CFG.T;
@@ -2899,6 +3014,7 @@ document.getElementById('w2ups').addEventListener('click', e => {
   sparks.burst(car.position.clone().add(new THREE.Vector3(0, 1.2, 0)), 40, ['#8edcf5', '#f8fcff', '#f4d477'], 3);
 });
 document.getElementById('w2launch').addEventListener('click', () => { startAudio(); startAim(); });
+document.getElementById('w2tabs').addEventListener('click', e => { const b = e.target.closest('.maptab'); if (!b || run.state !== 'hub') return; const n = +b.dataset.map; if (n === w2map) return; sfxWhoosh(true); swapW2Map(n); enterW2(); });
 document.getElementById('w2back').addEventListener('click', () => openWorlds(1));
 document.getElementById('w2again').addEventListener('click', () => { startAudio(); startAim(); });
 document.getElementById('w2up').addEventListener('click', () => showHub());
@@ -2972,6 +3088,8 @@ function finishWorld() {
   saveW2();
   run.state = 'finish'; run.finT = 0; run.fwT = 0; w2hud.hidden = true; w2boostBtn.hidden = true; pauseBtn.hidden = true;
   const t = Math.round((w2.doneMs || w2.timeMs) / 1000);
+  document.getElementById('w2endEyebrow').textContent = w2map === 2 ? (XMAS ? "World 2 · Santa's Sleigh Ride" : 'World 2 · Sleigh Ride') : 'World 2 · Frostbound';
+  document.querySelector('#w2end h2').textContent = w2map === 2 ? (XMAS ? "SANTA'S SLEIGH IS READY FOR CHRISTMAS EVE!" : 'YOUR SLEIGH MADE IT TO THE TOP!') : (XMAS ? 'YOU COMPLETED THE CHRISTMAS WONDERLAND!' : 'YOU COMPLETED THE WINTER WONDERLAND!');
   document.getElementById('w2endStats').innerHTML = [
     ['Total distance', `${fmt(w2.distTotal)} m`], ['Presents collected', fmt(w2.collected)], ['Launches', fmt(w2.launches)],
     ['Upgrades bought', fmt(w2.upgrades)], ['Completion time', `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`],
@@ -3048,6 +3166,7 @@ function w2Tick(dt) {
   if (car) {
     const v = st ? st.v : 0;
     for (const wh of car.userData.wheels) wh.rotation.x -= v * dt / car.userData.wr;
+    if (car.userData.deer) { const gal = Math.min(1, v / 6); car.userData.deer.forEach((d, i) => { const ph = time * (6 + v * 0.25) + i * 1.3; d.g.position.y = d.y0 + Math.abs(Math.sin(ph)) * 0.18 * gal; d.legs.forEach((l, k) => { l.rotation.z = Math.sin(ph + (k < 2 ? 0 : Math.PI)) * 0.7 * gal; }); }); }
     for (const f of car.userData.flames) { f.visible = !!(st && st.boosting); f.scale.set(1, 0.8 + Math.random() * 0.6, 1); }
     car.userData.bulbs.forEach((b, i) => { b.visible = ((time * 3 + i) | 0) % 4 !== 0; });
     if (car.userData.ring) car.userData.ring.rotation.z += dt * 2;
@@ -3353,7 +3472,7 @@ function ensurePlanets() {
 const worldsEl = document.getElementById('worlds'), atmoEl = document.getElementById('atmo');
 const glabels = [document.getElementById('glabel1'), document.getElementById('glabel2'), document.getElementById('glabel3')];
 const w2Open = () => true;
-const w3Open = () => !!w2.done;   // World 3 opens once World 2 is finished   // World 2 is open to everyone (it used to need 3 stars on every World 1 level)
+const w3Open = () => !!W2M[1].done;   // World 3 opens once World 2 is finished   // World 2 is open to everyone (it used to need 3 stars on every World 1 level)
 let WORLDS = [];
 const worldList = () => [
   { num: 'WORLD 1', name: 'Cocoa Village', theme: 'A cozy night ride down a glowing hot chocolate slide, past marshmallow friends and twinkling cabins.', accent: '#ffc070', atmo: 'radial-gradient(circle at 50% 55%, #ffe2b8 0%, #c79060 35%, #3a2350 75%, #120a24 100%)' },
@@ -3367,7 +3486,7 @@ function worldInfo(i) {
     return { pct: Math.round(stars / (LEVELS * 3) * 100), rows: [['Stars', `${stars} / ${LEVELS * 3}`], ['Levels open', `${open} / ${LEVELS}`], ['Status', 'Unlocked']], open: true };
   }
   if (i === 2 && !w3Open()) {
-    const pct = w2.done ? 100 : Math.round(clamp(w2.best / W2CFG.T, 0, 1) * 100);
+    const pct = W2M[1].done ? 100 : Math.round(clamp(W2M[1].best / W2CFG.T, 0, 1) * 100);
     return { pct: 0, rows: [['Status', 'Locked'], ['To unlock', 'Finish World 2'], ['World 2', `${pct}% done`]], open: false };
   }
   if (i === 2) {
@@ -3375,8 +3494,8 @@ function worldInfo(i) {
     return { pct: Math.round(stars / (W3L * 3) * 100), rows: [['Stars', `${stars} / ${W3L * 3}`], ['Levels open', `${open} / ${W3L}`], ['Status', 'Unlocked']], open: true };
   }
   if (!w2Open()) { const stars = best.reduce((a, b) => a + b, 0); return { pct: 0, rows: [['Status', 'Locked'], ['To unlock', 'Get 3 stars on every World 1 level'], ['World 1 stars', `${stars} / ${LEVELS * 3}`]], open: false }; }
-  const pct = w2.done ? 100 : Math.round(clamp(w2.best / W2CFG.T, 0, 1) * 100);
-  return { pct, rows: [['Best distance', `${fmt(w2.best)} m`], ['Presents', fmt(w2.presents)], ['Car', STAGE_NAMES[carStage(w2.up)]]], open: true };
+  const m1 = W2M[1], pct = m1.done ? 100 : Math.round(clamp(m1.best / W2CFG.T, 0, 1) * 100);
+  return { pct, rows: [['Best distance', `${fmt(m1.best)} m`], ['Presents', fmt(m1.presents)], ['Sleigh Ride', W2M[2].launches ? `${fmt(W2M[2].best)} m` : 'New!']], open: true };
 }
 function renderWorldCard() {
   const i = travel.idx, W_ = WORLDS[i], info = worldInfo(i);
@@ -3975,7 +4094,9 @@ function sfxHop() { if (!ctx) return; const t = ctx.currentTime, o = ctx.createO
 // Basic swaps the Christmas songs for everyday ones, sends Santa home, hides candy canes, tree lights and ornaments,
 // and renames the Christmas places. The choice is saved on this device.
 const STAGE_XMAS = STAGE_NAMES.slice(), STAGE_BASIC = ['', 'Bare Frame', 'Basic Sled Car', 'Snow Racer', 'Rally Racer', 'Turbo Racer', 'Evergreen Racer'];
+const STAGE_SLEIGH = ['', 'Little Sled', 'Wooden Sleigh', 'Red Sleigh', 'Twinkling Sleigh', 'Golden Sleigh', "Santa's Sleigh"], STAGE_SLEIGH_BASIC = ['', 'Little Sled', 'Wooden Sleigh', 'Blue Sleigh', 'Twinkling Sleigh', 'Golden Sleigh', 'Royal Sleigh'];
 const REGION_XMAS = W2CFG.regions.map(r => r.name), REGION_BASIC = ['Frosty Foothills', 'Crystal Forest', 'Glacier Peaks', 'Frozen Pass', 'Summit Village'];
+const REGION_SLEIGH = ['Candy Cane Lane', 'Reindeer Meadow', 'Starlight Woods', 'Aurora Ridge', 'The North Pole'], REGION_SLEIGH_BASIC = ['Sunset Lane', 'Deer Meadow', 'Starlight Woods', 'Aurora Ridge', 'Snowy Summit'];
 const BASIC_WORDS = [["Santa's Workshop", 'Toy Factory'], ["Santa's door", 'the exit'], ["Santa's Village", 'Summit Village'], ['Christmas Wonderland', 'Winter Wonderland'],
   ['CHRISTMAS WONDERLAND', 'WINTER WONDERLAND'], ['Christmas slingshot', 'giant slingshot'], ['a Christmas tree car', 'the Evergreen Racer'], ['Christmas tree car', 'Evergreen Racer'], ['Christmas', 'winter']];
 const themeText = t => XMAS ? t : BASIC_WORDS.reduce((a, [x, y]) => a.split(x).join(y), t);
@@ -3984,8 +4105,9 @@ function applyTheme() {
   for (const k of ['cane', 'ornament']) if (kinds[k]) kinds[k].meshes.forEach(m => { m.visible = XMAS; });
   kinds.litTree.meshes[1].visible = XMAS;
   for (const p of planets) p.holder.traverse(o => { if (o.userData.kind && FESTIVE(o.userData.kind, o.userData.part)) o.visible = XMAS; });
-  STAGE_NAMES.splice(0, STAGE_NAMES.length, ...(XMAS ? STAGE_XMAS : STAGE_BASIC));
-  W2CFG.regions.forEach((r, i) => { r.name = (XMAS ? REGION_XMAS : REGION_BASIC)[i]; });
+  const sl = w2map === 2;
+  STAGE_NAMES.splice(0, STAGE_NAMES.length, ...(sl ? (XMAS ? STAGE_SLEIGH : STAGE_SLEIGH_BASIC) : XMAS ? STAGE_XMAS : STAGE_BASIC));
+  W2CFG.regions.forEach((r, i) => { r.name = (sl ? (XMAS ? REGION_SLEIGH : REGION_SLEIGH_BASIC) : XMAS ? REGION_XMAS : REGION_BASIC)[i]; });
   WORLDS = worldList();
   document.querySelector('#glabel2 span').textContent = XMAS ? 'FROSTBOUND: CHRISTMAS WONDERLAND' : 'FROSTBOUND: WINTER WONDERLAND';
   document.querySelector('#glabel3 span').textContent = XMAS ? "SANTA'S WORKSHOP" : 'TOY FACTORY';
@@ -3999,13 +4121,13 @@ function setTheme(x) {
   applyTheme();
   if (travel.state === 'select') renderWorldCard();
   if (world === 1 && !menuEl.hidden) showMenu();
-  if (world === 2 && !w2hub.hidden) renderHub();
+  if (world === 2 && !w2hub.hidden) { renderHub(); if (w2map === 2) refreshCar(); }
   if (world === 3 && w3.state !== 'play') { buildW3(w3Cfg(w3.lev ? w3.lev.cfg.L : 1)); w3Reset(); w3.snap = true; if (!w3menu.hidden) showW3Menu(); }
 }
 document.querySelectorAll('.themeBtn').forEach(b => b.addEventListener('click', () => { startAudio(); sfxGrab(); setTheme(!XMAS); }));
 applyTheme();
 
-window.cocoaDebug = { w3, moverX, trainX, cellBlocked, w3Hop, w3StartLevel, showW3Menu, genW3, w3Cfg, setTheme, get best3() { return best3; }, w2step: (st, dt) => w2Step(st, dt, { target: st.x, boost: false }), openWorlds, playWorld, stepWorld, get travel() { return travel; }, w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); saveW2(); }, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
+window.cocoaDebug = { w3, moverX, trainX, cellBlocked, w3Hop, w3StartLevel, showW3Menu, genW3, w3Cfg, setTheme, get best3() { return best3; }, w2step: (st, dt) => w2Step(st, dt, { target: st.x, boost: false }), openWorlds, playWorld, stepWorld, get travel() { return travel; }, w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); W2M[w2map] = w2; saveW2(); }, swapW2Map, get w2map() { return w2map; }, W2M, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
 newRide(null);
 requestAnimationFrame(tick);
 </script>
