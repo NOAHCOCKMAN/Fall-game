@@ -294,6 +294,19 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 .w4buy { display: flex; flex-direction: column; gap: 3px; align-items: center; padding: 10px 6px; border-radius: 16px; border: 2px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .14); color: #fff; font: 600 12px/1.2 var(--font); cursor: pointer; text-align: center; }
 .w4buy b { font-size: 14px; } .w4buy em { font-style: normal; font-weight: 700; color: #ffd23f; } .w4buy:disabled { opacity: .5; cursor: default; } .w4buy:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .howto.w4 .howcard { background: linear-gradient(#e0407a, #7a1840); border-color: rgba(255, 220, 236, .7); } .howto.w4 .eyebrow { color: #ffe17a; }
+.w4mapbar { width: min(100%, 460px); border-color: rgba(255, 255, 255, .6); } .w4mapbar .seg { background: rgba(255, 255, 255, .25); color: rgba(255, 255, 255, .8); } .w4mapbar .seg.on { background: linear-gradient(#ffd0e4, #ff9ec7); color: #6a1030; } .w4mapbar .seg.on:last-of-type { background: linear-gradient(#fff3c0, #ffd23f); }
+.w4lab { margin: 4px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.w4starts, .w4extras { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: min(100%, 460px); }
+.w4start { border: 2px solid #fff; border-radius: 999px; padding: 11px 18px; font: 700 15px/1.1 var(--font); color: #fff; background: rgba(255, 255, 255, .16); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.w4start.go { font-size: 20px; padding: 14px 30px; color: #6a1030; background: radial-gradient(circle at 35% 30%, #fff3c0, #ffd23f 50%, #f0a020); border-color: #fff6d8; box-shadow: 0 5px 0 #a8204e, 0 0 24px rgba(255, 210, 63, .5); }
+.w4start.fun { background: linear-gradient(#b8f04a, #6cc020); box-shadow: 0 4px 0 #3a7a10; } .w4start small { font-size: 11px; font-weight: 600; opacity: .9; }
+.w4start:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.w4bellcount { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 14px; border-radius: 16px; background: rgba(255, 255, 255, .14); border: 2px solid rgba(255, 214, 120, .7); }
+.w4bellcount b { color: #ffd23f; font-size: 18px; } .w4bellcount small { font-size: 11px; }
+#w4hud { flex-direction: column; gap: 4px; border-radius: 18px; padding: 8px 14px; min-width: 230px; }
+.w4bar { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .3); overflow: hidden; } .w4bar i { display: block; height: 100%; width: 0; background: #ffd23f; }
+.w4row { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .w4row > b { font-size: 20px; font-variant-numeric: tabular-nums; color: #fff; }
+.w4rows { display: grid; gap: 6px; width: min(100%, 340px); } .w4rows div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 14px; border-radius: 12px; background: rgba(255, 255, 255, .12); font-size: 16px; } .w4rows span:empty { display: none; } .w4rows div:has(span:empty) { justify-content: center; }
 #glabel4 b { color: #ff9ec7; } #worlds[data-world="4"] .wplay { color: #5a0a2a; }
 @keyframes popin { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { #play, #hint, .btn.go { animation: none; } }
@@ -442,35 +455,27 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
     <button class="pill themeBtn" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 11h-4l4 7H5l4-7H5z"/><path d="M12 20v2"/></svg><span>Christmas look</span></button>
   </div>
   <h2 id="w4title">Candy Cane Dash</h2>
-  <p class="sub">World 4 · 12 levels</p>
-  <div class="grid w3grid" id="w4grid"></div>
-  <p class="sub" id="w4note" style="font-size:14px;opacity:.85"></p>
+  <p class="sub" id="w4goal"></p>
+  <div class="map w4mapbar" id="w4map"></div>
+  <p class="w4lab">Start from</p>
+  <div class="w4starts" id="w4starts"></div>
+  <p class="w4lab">Extras, just for fun</p>
+  <div class="w4extras" id="w4extras"></div>
   <p class="w4bank">Coins: <b id="w4bal">0</b></p>
   <div class="w4shop" id="w4shop"></div>
 </div>
-<div id="w4intro" class="panel w4p" hidden>
-  <h2 id="w4introTitle">Level 1</h2>
-  <p class="sub">Swipe to change lanes, jump and slide. Each goal is a star.</p>
-  <div class="goals w3goals" id="w4goals"></div>
-  <div class="row">
-    <button class="btn" id="w4introMenu" type="button" aria-label="All levels"><svg viewBox="0 0 48 48" fill="#4a2412" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="27" y="6" width="15" height="15" rx="4"/><rect x="6" y="27" width="15" height="15" rx="4"/><rect x="27" y="27" width="15" height="15" rx="4"/></svg></button>
-    <button class="btn go" id="w4go" type="button" aria-label="Start level"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4l26 16-26 16z" fill="#4a2412" stroke="#4a2412" stroke-width="4" stroke-linejoin="round"/></svg></button>
-  </div>
-</div>
 <div id="w4hud" hidden aria-live="polite">
-  <span class="lvl">Level <span id="w4lvl">1</span></span>
-  <span class="hearts" id="w4hearts"></span>
-  <span class="bells"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8c-7 0-11 6-11 14v8l-4 5h30l-4-5v-8c0-8-4-14-11-14z" fill="#f2c14e" stroke="#8a5a0e" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="39" r="3.5" fill="#8a5a0e"/></svg><b id="w4stars">0/3</b></span>
-  <span class="bells"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffd23f" stroke="#b8860b" stroke-width="2"/><path d="M12 7l1.5 3.2 3.4.4-2.5 2.3.7 3.4L12 14.6 8.9 16.3l.7-3.4-2.5-2.3 3.4-.4z" fill="#fff6c8"/></svg><b id="w4coins">0</b></span>
+  <div class="w4bar"><i id="w4fill"></i></div>
+  <div class="w4row"><b id="w4dist">0 m</b><span class="hearts" id="w4hearts"></span><span class="bells"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffd23f" stroke="#b8860b" stroke-width="2"/><path d="M12 7l1.5 3.2 3.4.4-2.5 2.3.7 3.4L12 14.6 8.9 16.3l.7-3.4-2.5-2.3 3.4-.4z" fill="#fff6c8"/></svg><b id="w4coins">0</b></span></div>
 </div>
 <div id="w4res" class="panel w4p" hidden>
-  <h2 id="w4resTitle">You made it!</h2>
-  <div class="bigstars" id="w4resStars"></div>
-  <div class="goals w3goals" id="w4resGoals"></div>
+  <h2 id="w4resTitle">Nice run!</h2>
+  <p class="bigscore" id="w4resDist">0 m</p>
+  <div class="map w4mapbar" id="w4resMap"></div>
+  <div class="w4rows" id="w4resRows"></div>
   <div class="row">
-    <button class="btn" id="w4toMenu" type="button" aria-label="All levels"><svg viewBox="0 0 48 48" fill="#4a2412" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="27" y="6" width="15" height="15" rx="4"/><rect x="6" y="27" width="15" height="15" rx="4"/><rect x="27" y="27" width="15" height="15" rx="4"/></svg></button>
-    <button class="btn" id="w4again" type="button" aria-label="Try again"><svg viewBox="0 0 48 48" fill="none" stroke="#4a2412" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M36 6v10H26"/></svg></button>
-    <button class="btn go" id="w4next" type="button" aria-label="Next level"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4l26 16-26 16z" fill="#4a2412" stroke="#4a2412" stroke-width="4" stroke-linejoin="round"/></svg></button>
+    <button class="btn" id="w4toMenu" type="button" aria-label="World 4 menu"><svg viewBox="0 0 48 48" fill="#4a2412" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="27" y="6" width="15" height="15" rx="4"/><rect x="6" y="27" width="15" height="15" rx="4"/><rect x="27" y="27" width="15" height="15" rx="4"/></svg></button>
+    <button class="btn go" id="w4again" type="button" aria-label="Run again"><svg viewBox="0 0 48 48" fill="none" stroke="#4a2412" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M36 6v10H26"/></svg></button>
   </div>
 </div>
 
@@ -2026,13 +2031,10 @@ let best = (() => { try { const a = JSON.parse(localStorage.getItem(SAVE)); if (
 // (that copy survives updates, cleared browsers and other devices). On load the two are merged, best stars win.
 const W3L = 12, SAVE3 = 'cocoaSlide.world3';
 let best3 = (() => { try { const a = JSON.parse(localStorage.getItem(SAVE3)); if (Array.isArray(a) && a.length === W3L) return a.map(v => Math.max(0, Math.min(3, v | 0))); } catch (e) {} return Array(W3L).fill(0); })();
-const W4L = 12, SAVE4 = 'cocoaSlide.world4run';
-let best4 = (() => { try { const a = JSON.parse(localStorage.getItem(SAVE4)); if (Array.isArray(a) && a.length === W4L) return a.map(v => Math.max(0, Math.min(3, v | 0))); } catch (e) {} return Array(W4L).fill(0); })();
 const cloud = { ref: null, state: 'checking' };
-const cloudDoc = () => ({ world1: best.slice(), world2: W2M[1], world2b: W2M[2], world3: best3.slice(), world4run: best4.slice(), world4bank: w4bank, updated: Date.now() });
+const cloudDoc = () => ({ world1: best.slice(), world2: W2M[1], world2b: W2M[2], world3: best3.slice(), world4bank: w4bank, updated: Date.now() });
 const saveLocal = () => { try { localStorage.setItem(SAVE, JSON.stringify(best)); } catch (e) {} };
 const saveBest = () => { saveLocal(); if (cloud.ref) cloud.ref.set(cloudDoc()).catch(() => { cloud.state = 'device'; renderSaveNote(); }); };
-const saveW4 = () => { try { localStorage.setItem(SAVE4, JSON.stringify(best4)); } catch (e) {} saveBest(); };
 function renderSaveNote() {
   const el = document.getElementById('saveNote'); if (!el) return;
   el.textContent = cloud.state === 'cloud' ? 'Progress saves to your account automatically.' : cloud.state === 'checking' ? 'Loading your saved progress…' : 'Progress saves on this device. Sign in to claude.ai to keep it in your account too.';
@@ -2059,13 +2061,9 @@ function renderSaveNote() {
     const saved3 = snap.exists ? snap.data().world3 : null;
     if (Array.isArray(saved3)) { let ch3 = false; for (let i = 0; i < W3L; i++) { const v = Math.max(0, Math.min(3, saved3[i] | 0)); if (v > best3[i]) { best3[i] = v; ch3 = true; } else if (best3[i] > v) cloudBehind = true; } if (ch3) try { localStorage.setItem(SAVE3, JSON.stringify(best3)); } catch (e) {} }
     else if (best3.some(v => v > 0)) cloudBehind = true;
-    const bank = snap.exists ? snap.data().world4bank : null, bScore = b => (b.up.jet + b.up.magnet + b.up.hearts) * 1e6 + b.earned;
-    if (bank && bank.up) { const cb = { coins: Math.max(0, bank.coins | 0), earned: Math.max(0, bank.earned | 0), up: { jet: clamp(bank.up.jet | 0, 0, 5), magnet: clamp(bank.up.magnet | 0, 0, 5), hearts: clamp(bank.up.hearts | 0, 0, 1) } };
-      if (bScore(cb) > bScore(w4bank)) { w4bank = cb; try { localStorage.setItem(SAVE4B, JSON.stringify(w4bank)); } catch (e) {} } else if (bScore(w4bank) > bScore(cb)) cloudBehind = true; }
-    else if (w4bank.earned > 0) cloudBehind = true;
-    const saved4 = snap.exists ? snap.data().world4run : null;
-    if (Array.isArray(saved4)) { let ch4 = false; for (let i = 0; i < W4L; i++) { const v = Math.max(0, Math.min(3, saved4[i] | 0)); if (v > best4[i]) { best4[i] = v; ch4 = true; } else if (best4[i] > v) cloudBehind = true; } if (ch4) try { localStorage.setItem(SAVE4, JSON.stringify(best4)); } catch (e) {} }
-    else if (best4.some(v => v > 0)) cloudBehind = true;
+    const bank = snap.exists ? snap.data().world4bank : null;
+    if (bank) { const cb = cleanW4Bank(bank); if (w4Score(cb) > w4Score(w4bank)) { w4bank = cb; try { localStorage.setItem(SAVE4B, JSON.stringify(w4bank)); } catch (e) {} } else if (w4Score(w4bank) > w4Score(cb)) cloudBehind = true; }
+    else if (w4bank.runs > 0) cloudBehind = true;
     cloud.ref = ref; cloud.state = 'cloud';
     if (changed) { saveLocal(); if (!menuEl.hidden) showMenu(); }
     if (cloudBehind) await ref.set(cloudDoc());
@@ -2085,14 +2083,14 @@ function pauseGame() {
   const w2run = world === 2 && run.state === 'run', w3run = world === 3 && w3.state === 'play', w4run = world === 4 && w4.state === 'play';
   if (paused || (!w2run && !w3run && !w4run && (!playing || phase !== 'ride'))) return;
   paused = true; pauseBtn.hidden = true; hint.hidden = true; run.boostHeld = false; boostGlow.classList.remove('on');
-  document.getElementById('pauseInfo').textContent = w4run ? `Level ${w4.L} · ${w4.bells} of 3 bells · ${w4.coins} coins` : w3run ? `Level ${w3.L} · ${w3.bells} of 3 bells` : w2run ? `${fmt(run.st.s - W2_START)} m · ${fmt(run.st.value)} presents so far` : `Level ${current} · ${rideScore} treats so far`;
+  document.getElementById('pauseInfo').textContent = w4run ? `${w4.mode === 'endless' ? 'Endless Dash' : W4NAME()} · ${Math.floor(w4.st.s)} m · ${w4.coins} coins` : w3run ? `Level ${w3.L} · ${w3.bells} of 3 bells` : w2run ? `${fmt(run.st.s - W2_START)} m · ${fmt(run.st.value)} presents so far` : `Level ${current} · ${rideScore} treats so far`;
   document.getElementById('pauseMenuLabel').textContent = w2run ? 'Garage' : 'Levels';
   pauseEl.hidden = false; document.getElementById('pauseResume').focus();
 }
 function resumeGame() { if (!paused) return; paused = false; pauseEl.hidden = true; pauseBtn.hidden = false; last = performance.now(); }
 pauseBtn.addEventListener('click', pauseGame);
 document.getElementById('pauseResume').addEventListener('click', resumeGame);
-document.getElementById('pauseRestart').addEventListener('click', () => { startAudio(); if (world === 4) w4StartLevel(w4.L); else if (world === 3) w3StartLevel(w3.L); else if (world === 2) { paused = false; pauseEl.hidden = true; startAim(); } else startLevel(current); });
+document.getElementById('pauseRestart').addEventListener('click', () => { startAudio(); if (world === 4) w4StartRun(w4.mode, w4.startReg); else if (world === 3) w3StartLevel(w3.L); else if (world === 2) { paused = false; pauseEl.hidden = true; startAim(); } else startLevel(current); });
 document.getElementById('pauseMenu').addEventListener('click', () => { if (world === 4) { paused = false; pauseEl.hidden = true; showW4Menu(); } else if (world === 3) { paused = false; pauseEl.hidden = true; showW3Menu(); } else if (world === 2) { paused = false; pauseEl.hidden = true; showHub(); } else showMenu(); });
 addEventListener('keydown', e => { if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { if (paused) resumeGame(); else pauseGame(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
@@ -3549,7 +3547,7 @@ const worldList = () => [
   { num: 'WORLD 1', name: 'Cocoa Village', theme: 'A cozy night ride down a glowing hot chocolate slide, past marshmallow friends and twinkling cabins.', accent: '#ffc070', atmo: 'radial-gradient(circle at 50% 55%, #ffe2b8 0%, #c79060 35%, #3a2350 75%, #120a24 100%)' },
   { num: 'WORLD 2', name: XMAS ? 'Frostbound: Christmas Wonderland' : 'Frostbound: Winter Wonderland', theme: XMAS ? 'Launch your car from a Christmas slingshot across a frozen wonderland and build it into a Christmas tree car.' : 'Launch your car from a giant slingshot across a frozen wonderland and build it into the ultimate snow racer.', accent: '#bdebff', atmo: 'radial-gradient(circle at 50% 55%, #ffffff 0%, #dff6ff 40%, #8edcf5 75%, #3a6f99 100%)' },
   { num: 'WORLD 3', name: XMAS ? "Santa's Workshop" : 'Toy Factory', theme: XMAS ? 'Hop across the busy workshop floor, past toy conveyor belts, elf carts and the toy train, to reach Santa\'s door.' : 'Hop across the busy factory floor, past conveyor belts, carts and the toy train, to reach the exit.', accent: '#ff8a7a', atmo: 'radial-gradient(circle at 50% 55%, #ffe6b8 0%, #e0604a 35%, #5a1420 75%, #1a0608 100%)' },
-  { num: 'WORLD 4', name: XMAS ? 'Candy Cane Dash' : 'Snow Town Dash', theme: XMAS ? 'Run through a candy-coloured Christmas town! Swipe to change lanes, jump and slide past barriers, signs, present piles and toy trains.' : 'Run through a colourful snowy town! Swipe to change lanes, jump and slide past barriers, signs, crate piles and toy trains.', accent: '#ff9ec7', atmo: 'radial-gradient(circle at 50% 55%, #ffffff 0%, #ffd0e4 35%, #d8507a 75%, #3a0a20 100%)' },
+  { num: 'WORLD 4', name: XMAS ? 'Candy Cane Dash' : 'Snow Town Dash', theme: XMAS ? 'Run through a candy-coloured Christmas town all the way to the North Pole! Swipe to dodge, jump and slide. Extras: Endless Dash and a golden bell hunt.' : 'Run through a colourful snowy town all the way to the Town Plaza! Swipe to dodge, jump and slide. Extras: Endless Dash and a golden bell hunt.', accent: '#ff9ec7', atmo: 'radial-gradient(circle at 50% 55%, #ffffff 0%, #ffd0e4 35%, #d8507a 75%, #3a0a20 100%)' },
 ];
 WORLDS = worldList();
 function worldInfo(i) {
@@ -3558,8 +3556,7 @@ function worldInfo(i) {
     return { pct: Math.round(stars / (LEVELS * 3) * 100), rows: [['Stars', `${stars} / ${LEVELS * 3}`], ['Levels open', `${open} / ${LEVELS}`], ['Status', 'Unlocked']], open: true };
   }
   if (i === 3 && !w4Open()) { const done = best3.filter(v => v >= 1).length; return { pct: 0, rows: [['Status', 'Locked'], ['To unlock', 'Finish every World 3 level'], ['World 3', `${done} / ${W3L} levels`]], open: false }; }
-  if (i === 3) { const stars = best4.reduce((a, b) => a + b, 0), open = best4.filter((_, k) => w4open(k + 1)).length;
-    return { pct: Math.round(stars / (W4L * 3) * 100), rows: [['Stars', `${stars} / ${W4L * 3}`], ['Levels open', `${open} / ${W4L}`], ['Status', 'Unlocked']], open: true }; }
+  if (i === 3) { const b = w4bank; return { pct: b.done ? 100 : Math.round(clamp(b.best / W4C.LEN, 0, 1) * 100), rows: [['Best run', `${b.best} m`], ['Golden bells', `${w4BellCount()} / 15`], ['Endless', b.endless ? `${b.endless} m` : 'New!']], open: true }; }
   if (i === 2 && !w3Open()) {
     const pct = W2M[1].done ? 100 : Math.round(clamp(W2M[1].best / W2CFG.T, 0, 1) * 100);
     return { pct: 0, rows: [['Status', 'Locked'], ['To unlock', 'Finish World 2'], ['World 2', `${pct}% done`]], open: false };
@@ -3609,10 +3606,10 @@ HOWTO[3] = { world: "World 3 · Santa's Workshop", steps: [
   ['<svg viewBox="0 0 48 48"><path d="M24 8c-7 0-11 6-11 14v8l-4 5h30l-4-5v-8c0-8-4-14-11-14z" fill="#f2c14e" stroke="#8a5a0e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="39" r="3.5" fill="#8a5a0e"/></svg>', 'Stars: reach the door, ring all 3 golden bells, and do not get bumped. You have 3 hearts. Finish a level to open the next one.'],
 ] };
 HOWTO[4] = { world: 'World 4 · Candy Cane Dash', steps: [
-  ['<svg viewBox="0 0 48 48" fill="none" stroke="#ff9ec7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h36M13 17l-7 7 7 7M35 17l7 7-7 7"/></svg>', 'Swipe left or right to change lanes. Arrow keys work too.'],
-  ['<svg viewBox="0 0 48 48" fill="none" stroke="#7de8c0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 40V10M8 18l8-8 8 8M34 8v30M26 30l8 8 8-8"/></svg>', 'Swipe up (or tap) to jump over barriers. Swipe down to slide under signs. Go around present piles and toy trains!'],
-  ['<svg viewBox="0 0 48 48"><circle cx="16" cy="24" r="10" fill="#ffd23f" stroke="#b8860b" stroke-width="2.5"/><path d="M30 14h8v14a6 6 0 0 1-12 0V14z" fill="#d0243a"/></svg>', 'Grab coins, jetpacks and magnets. Spend coins in the shop to make power-ups last longer.'],
-  ['<svg viewBox="0 0 48 48"><path d="M24 8c-7 0-11 6-11 14v8l-4 5h30l-4-5v-8c0-8-4-14-11-14z" fill="#f2c14e" stroke="#8a5a0e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="39" r="3.5" fill="#8a5a0e"/></svg>', 'You have 3 hearts. Stars: reach the finish, grab all 3 golden bells, and do not crash.'],
+  ['<svg viewBox="0 0 48 48" fill="none" stroke="#ff9ec7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h36M13 17l-7 7 7 7M35 17l7 7-7 7"/></svg>', 'Swipe left or right to change lanes. Swipe up (or tap) to jump, swipe down to slide. Arrow keys work too.'],
+  ['<svg viewBox="0 0 48 48"><rect x="6" y="28" width="16" height="6" fill="#e8344a"/><rect x="26" y="12" width="16" height="8" fill="#1e8a4f"/><rect x="28" y="30" width="12" height="12" fill="#ff9ec7"/></svg>', 'Jump barriers, slide under signs, and go around present piles and toy trains. You have 3 hearts per run.'],
+  ['<svg viewBox="0 0 48 48"><path d="M4 30h40" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="30" r="5" fill="#fff"/><circle cx="24" cy="30" r="5" fill="#fff"/><circle cx="36" cy="30" r="5" fill="#ffd23f"/></svg>', 'Run all the way to the North Pole to finish World 4. Every section you reach becomes a checkpoint you can start from.'],
+  ['<svg viewBox="0 0 48 48"><circle cx="16" cy="24" r="10" fill="#ffd23f" stroke="#b8860b" stroke-width="2.5"/><path d="M34 10c-5 0-8 4-8 9v6l-3 4h22l-3-4v-6c0-5-3-9-8-9z" fill="#f2c14e"/></svg>', 'Coins buy extra hearts and longer jetpacks and magnets. For fun: find all 15 golden bells, and see how far you can go in Endless Dash.'],
 ] };
 const howEl = document.getElementById('howto');
 let howSeen = (() => { try { return JSON.parse(localStorage.getItem('cocoaSlide.howto')) || {}; } catch (e) { return {}; } })();
@@ -3638,7 +3635,7 @@ function openWorlds(focus) {
   playing = false; run.boostHeld = false; run.pulling = false; boostGlow.classList.remove('on');
   travel.state = 'out'; travel.mode = 'world'; travel.t = 0; travel.freeze = true; travel.H = 0;
   for (const el of [w3menu, w3intro, w3hudEl, w3res]) el.hidden = true; if (world === 3) w3.state = 'idle';
-  for (const el of [w4menu, w4intro, w4hudEl, w4res]) el.hidden = true; if (world === 4) { w4.state = 'idle'; w4.hold = false; }
+  for (const el of [w4menu, w4hudEl, w4res]) el.hidden = true; if (world === 4) w4.state = 'idle';
   travel.fogBase = { near: activeScene().fog.near, far: activeScene().fog.far };
   sfxWhoosh(true);
 }
@@ -4175,48 +4172,50 @@ addEventListener('keydown', e => {
 function sfxHop() { if (!ctx) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(880, t + 0.07); const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2200; env(g, t, 0.06, 0.004, 0.08); o.connect(f).connect(g).connect(sfxBus); o.start(t); o.stop(t + 0.12); }
 
 // ================================================================ WORLD 4 · CANDY CANE DASH: a 3-lane runner through a candy-coloured Christmas town
-// W4PHYS-BEGIN  (pure: level maker, running and collisions; the test bot runs this too)
+// W4PHYS-BEGIN  (pure: course maker, running and collisions; the test bot runs this too)
 const W4R = { LANES: [-2.2, 0, 2.2], JUMP: 9.6, G: 30, SLIDE: 0.75, LANE_RATE: 14 };
-function w4Cfg(L) { const d = (L - 1) / 11; return { L, d, len: 380 + L * 60, speed: 11 + d * 5, spacing: Math.max(13, 20 - d * 6), seed: 5200 + L * 811 }; }
-// obstacle kinds: low (jump over), high (slide under), wall (change lane), train (change lane; from level 5 some roll toward you)
+const W4C = { LEN: 3000, REG: [0, 600, 1200, 1900, 2600] };            // the course to the North Pole and where each section starts
+const w4D = s => Math.min(1.35, s / W4C.LEN);                          // how hard the street is at distance s
+const w4SpeedAt = s => Math.min(18, 11 + 6 * w4D(s));
 const W4OB = { low: { y0: 0, y1: 0.9, d: 0.6 }, high: { y0: 1.15, y1: 3.2, d: 0.5 }, wall: { y0: 0, y1: 2.6, d: 1.4 }, train: { y0: 0, y1: 2.8, d: 9 } };
-function genW4(cfg) {
-  const r = rng(cfg.seed), obs = [], coins = [], power = [];
-  const pool = ['low', 'wall', 'wall']; if (cfg.L >= 2) pool.push('high', 'low'); if (cfg.L >= 3) pool.push('train'); if (cfg.L >= 6) pool.push('high', 'train');
-  let s = 40, path = 1;                                         // `path` is a lane that always stays passable
-  while (s < cfg.len - 30) {
-    const nextPath = clamp(path + (r() < 0.45 ? (r() < 0.5 ? -1 : 1) : 0), 0, 2);
-    const rowBusy = 1 + (r() < 0.35 + cfg.d * 0.35 ? 1 : 0);    // how many other lanes get something
-    const others = [0, 1, 2].filter(l => l !== nextPath).sort(() => r() - 0.5).slice(0, rowBusy);
-    // the path lane may still hold something you can jump or slide past
-    if (r() < 0.25 + cfg.d * 0.3) { const k = cfg.L >= 2 && r() < 0.5 ? 'high' : 'low'; obs.push({ s, lane: nextPath, k, ...W4OB[k] }); }
+// adds rows of obstacles and coins up to distance `until`; `g` keeps its place so endless runs can keep going
+function w4Gen(g, until) {
+  const r = g.r;
+  while (g.s < until) {
+    const d = w4D(g.s), s = g.s;
+    const pool = ['low', 'wall', 'wall']; if (d >= 0.18) pool.push('high', 'low'); if (d >= 0.38) pool.push('train'); if (d >= 0.6) pool.push('high', 'train');
+    const nextPath = clamp(g.path + (r() < 0.45 ? (r() < 0.5 ? -1 : 1) : 0), 0, 2);
+    const others = [0, 1, 2].filter(l => l !== nextPath).sort(() => r() - 0.5).slice(0, 1 + (r() < 0.3 + d * 0.35 ? 1 : 0));
+    if (r() < 0.22 + d * 0.3) { const k = d >= 0.18 && r() < 0.5 ? 'high' : 'low'; g.obs.push({ s, lane: nextPath, k, ...W4OB[k] }); }
     for (const l of others) {
-      let k = pool[Math.floor(r() * pool.length)];
-      const ob = { s, lane: l, k, ...W4OB[k] };
-      if (k === 'train') { ob.s += 4; if (cfg.L >= 5 && r() < 0.4 + cfg.d * 0.3) ob.v = 4 + cfg.d * 4; }
-      obs.push(ob);
+      const k = pool[Math.floor(r() * pool.length)], o = { s, lane: l, k, ...W4OB[k] };
+      // a rolling train slides back past the last few rows, so it never rolls down a lane that was the clear path there
+      if (k === 'train') { o.s += 4; if (d >= 0.55 && r() < 0.35 + d * 0.25 && !g.hist.some(h => h.s > s - 34 && h.path === l)) o.v = 4 + d * 4; }
+      g.obs.push(o);
     }
-    // a line of coins along the safe lane (an arc over a low barrier)
-    const lowOnPath = obs.some(o => o.s === s && o.lane === nextPath && o.k === 'low');
-    for (let k = 0; k < 6; k++) { const cs = s - 7 + k * 2; coins.push({ s: cs, lane: nextPath, y: lowOnPath ? 0.6 + 1.3 * Math.max(0, 1 - Math.abs(cs - s) / 4.5) : 0.6, got: false }); }
-    path = nextPath; s += cfg.spacing * (0.9 + r() * 0.35);
+    const lowOnPath = g.obs.some(o => o.s === s && o.lane === nextPath && o.k === 'low');
+    for (let k = 0; k < 6; k++) { const cs = s - 7 + k * 2; g.coins.push({ s: cs, lane: nextPath, y: lowOnPath ? 0.6 + 1.3 * Math.max(0, 1 - Math.abs(cs - s) / 4.5) : 0.6 }); }
+    g.hist.push({ s, path: nextPath }); if (g.hist.length > 8) g.hist.shift();
+    g.path = nextPath; g.s += Math.max(13, 20 - d * 7) * (0.9 + r() * 0.35);
+    if (g.s > g.nextPow) { g.power.push({ s: g.nextPow, lane: 1, k: g.powK = g.powK === 'jet' ? 'magnet' : 'jet' }); for (const o of g.obs) if (o.lane === 1 && Math.abs(o.s - g.nextPow) < 3) o.s = g.nextPow + 4; g.nextPow += 420; }
   }
-  // keep a free lane next to every moving train's lane: trains never block the path, so this is a check, not a fix
-  const bells = [0.3, 0.6, 0.86].map(f => { const target = f * cfg.len, c = coins.reduce((a, b) => Math.abs(b.s - target) < Math.abs(a.s - target) ? b : a); c.bell = true; return { s: c.s, lane: c.lane, y: Math.max(0.9, c.y + 0.3), got: false }; });
-  for (const b of bells) { const i = coins.findIndex(c => c.bell); coins.splice(i, 1); }
-  if (cfg.L >= 2) power.push({ s: cfg.len * 0.38, lane: 1, k: 'jet', got: false });
-  power.push({ s: cfg.len * 0.66, lane: 1, k: 'magnet', got: false });
-  for (const p of power) { // a power-up sits in a clear stretch: move any obstacle out of its way
-    for (const o of obs) if (Math.abs(o.s - p.s) < 3 && o.lane === p.lane) o.s = p.s + 4;
-  }
-  obs.sort((a, b) => a.s - b.s);
-  return { obs, coins, bells, power, end: cfg.len, cfg };
 }
-const w4ObS = (o, t) => o.v ? o.s - o.v * t : o.s;               // moving trains roll toward the runner
-function w4Crash(lev, st, t) {    // st: s (distance), x, y, slide
+function w4NewGen(seed, s0 = 40) { return { r: rng(seed), s: s0, path: 1, hist: [], obs: [], coins: [], power: [], nextPow: 220, powK: 'magnet' }; }
+function w4Course() {     // the whole course, plus 15 golden bells: 3 in each section
+  const g = w4NewGen(77031); w4Gen(g, W4C.LEN - 25);
+  // each checkpoint gets a clear run-up, so starting there is never a surprise
+  g.obs = g.obs.filter(o => !W4C.REG.some(a => a > 0 && o.s > a - 6 && o.s < a + 28));
+  g.obs.sort((a, b) => a.s - b.s); g.coins.sort((a, b) => a.s - b.s);
+  g.bells = [];
+  W4C.REG.forEach((a, k) => { const b = k < 4 ? W4C.REG[k + 1] : W4C.LEN; for (const f of [0.3, 0.6, 0.86]) { const target = a + (b - a) * f; let ci = 0; g.coins.forEach((c, i) => { if (Math.abs(c.s - target) < Math.abs(g.coins[ci].s - target)) ci = i; }); const c = g.coins.splice(ci, 1)[0]; g.bells.push({ id: g.bells.length, s: c.s, lane: c.lane, y: Math.max(0.9, c.y + 0.3) }); } });
+  return g;
+}
+// moving trains start rolling when the runner gets close, so every start point plays the same
+const w4ObS = (o, st) => { if (!o.v) return o.s; if (o.t0 === undefined) { if (o.s - st.s < 55) o.t0 = st.t; else return o.s; } return o.s - o.v * (st.t - o.t0); };
+function w4Crash(obs, st, from = 0) {
   const top = st.y + (st.slide > 0 ? 0.7 : 1.6);
-  for (const o of lev.obs) {
-    const os = w4ObS(o, t); if (os + o.d < st.s - 1) continue; if (os - o.d > st.s + 12) { if (!o.v) break; continue; }
+  for (let i = from; i < obs.length; i++) {
+    const o = obs[i], os = w4ObS(o, st); if (os + o.d < st.s - 1) continue; if (os - o.d > st.s + 12) { if (o.s > st.s + 70) break; continue; }
     if (Math.abs(st.x - W4R.LANES[o.lane]) > 1.2) continue;
     if (st.s + 0.35 < os - o.d / 2 || st.s - 0.35 > os + o.d / 2) continue;
     if (top <= o.y0 || st.y >= o.y1) continue;
@@ -4224,10 +4223,10 @@ function w4Crash(lev, st, t) {    // st: s (distance), x, y, slide
   }
   return null;
 }
-function w4Run(st, dt, speed) {
-  st.s += speed * dt;
+function w4Run(st, dt) {
+  const speed = w4SpeedAt(st.s); st.s += speed * dt; st.t += dt;
   st.x += (W4R.LANES[st.lane] - st.x) * Math.min(1, dt * W4R.LANE_RATE);
-  if (st.jet > 0) { st.jet -= dt; st.y += (5.5 - st.y) * Math.min(1, dt * 4); st.vy = 0; if (st.jet <= 0) st.vy = 0; return; }
+  if (st.jet > 0) { st.jet -= dt; st.y += (5.5 - st.y) * Math.min(1, dt * 4); st.vy = 0; return; }
   if (st.y > 0 || st.vy > 0) { st.vy -= W4R.G * dt; st.y += st.vy * dt; if (st.y <= 0) { st.y = 0; st.vy = 0; if (st.slideQ) { st.slide = W4R.SLIDE; st.slideQ = false; } } }
   if (st.slide > 0) st.slide -= dt;
 }
@@ -4236,7 +4235,7 @@ function w4Act(st, a) {
   else if (a === 'up' && st.y === 0 && st.jet <= 0) { st.vy = W4R.JUMP; st.slide = 0; }
   else if (a === 'down' && st.jet <= 0) { if (st.y > 0) { st.vy = -16; st.slideQ = true; } else st.slide = W4R.SLIDE; }
 }
-const w4NewRun = () => ({ s: 0, x: 0, y: 0, vy: 0, lane: 1, slide: 0, slideQ: false, jet: 0 });
+const w4NewRun = (s0 = 0) => ({ s: s0, t: 0, x: 0, y: 0, vy: 0, lane: 1, slide: 0, slideQ: false, jet: 0 });
 // W4PHYS-END
 
 // ---- a bright, candy-coloured town on a sunny winter afternoon
@@ -4325,7 +4324,7 @@ function makeRunner() {
   const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 20), new THREE.MeshBasicMaterial({ color: 0x24304a, transparent: true, opacity: 0.25, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02; g.add(sh);
   return { g, card, mat, frames, sh };
 }
-function w4Coin() { const g = new THREE.Group(), c = new THREE.Mesh(w4Coin.geo || (w4Coin.geo = new THREE.CylinderGeometry(0.34, 0.34, 0.08, 18)), w4Coin.mat || (w4Coin.mat = new THREE.MeshStandardMaterial({ color: 0xffd23f, metalness: 0.8, roughness: 0.25, emissive: 0x5a3a00 }))); c.rotation.x = Math.PI / 2; g.add(c); return g; }
+function w4Coin() { const g = new THREE.Group(), c = new THREE.Mesh(w4Coin.geo || (w4Coin.geo = new THREE.CylinderGeometry(0.34, 0.34, 0.08, 18)), w4Coin.mat || (w4Coin.mat = new THREE.MeshStandardMaterial({ color: 0xffd23f, metalness: 0.35, roughness: 0.3, emissive: 0x9a6a00 }))); c.rotation.x = Math.PI / 2; g.add(c); return g; }
 function w4Power(k) {
   const g = new THREE.Group();
   if (k === 'jet') { g.add(w4box(0.5, 0.8, 0.4, w4m(0xd0243a), -0.28, 0, 0)); g.add(w4box(0.5, 0.8, 0.4, w4m(0xd0243a), 0.28, 0, 0)); for (const x of [-0.28, 0.28]) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.5, 10), new THREE.MeshBasicMaterial({ color: hdr(0xffb030, 2.6) })); f.position.set(x, -0.62, 0); f.rotation.x = Math.PI; g.add(f); } }
@@ -4333,96 +4332,122 @@ function w4Power(k) {
   const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: hdr(k === 'jet' ? 0xffb030 : 0x7dd8ff, 1.2), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); gl.scale.setScalar(2.6); g.add(gl);
   return g;
 }
-// ---- building a level
-const w4 = { state: 'idle', L: 1, lev: null, t: 0, st: null, hearts: 3, bells: 0, coins: 0, hit: false, inv: 0, endT: 0, preview: true, runner: null, obM: [], coinM: [], bellM: [], powM: [], magnet: 0, jetCoins: [] };
-function clearW4() { while (w4root.children.length) w4root.remove(w4root.children[0]); w4.obM = []; w4.coinM = []; w4.bellM = []; w4.powM = []; w4.jetCoins = []; }
-function buildW4(cfg) {
-  clearW4(); makeW4Tex();
-  const lev = genW4(cfg); lev.xmas = XMAS; w4.lev = lev; const r = rng(cfg.seed + 9), len = lev.end + 80;
-  w4scene.background.set(XMAS ? 0xbfe4ff : 0xc8e0f4); w4scene.fog.color.set(w4scene.background);
-  // the snowy street and its three lanes
-  const track = new THREE.Mesh(new THREE.PlaneGeometry(7.2, len + 60), new THREE.MeshStandardMaterial({ map: w4tex.track, roughness: 0.8 })); track.material.map.repeat.set(1, (len + 60) / 8);
-  track.rotation.x = -Math.PI / 2; track.position.set(0, 0, -(len / 2) + 20); w4root.add(track);
-  const snow = new THREE.Mesh(new THREE.PlaneGeometry(120, len + 60), new THREE.MeshStandardMaterial({ color: 0xeef4ff, roughness: 0.9 })); snow.rotation.x = -Math.PI / 2; snow.position.set(0, -0.02, -(len / 2) + 20); w4root.add(snow);
-  for (const sx of [-1, 1]) { const curb = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.25, len + 60), new THREE.MeshStandardMaterial({ map: w4tex.stripe, roughness: 0.5 })); curb.material.map.repeat.set(1, (len + 60) / 2); curb.position.set(sx * 3.8, 0.12, -(len / 2) + 20); w4root.add(curb); }
-  // houses in candy colours along both sides, with lampposts and trees
-  const n = Math.ceil(len / 7), body = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.7 }), n * 2), roof = new THREE.InstancedMesh(new THREE.ConeGeometry(0.75, 0.6, 4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), n * 2), win = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.7, 0.8), new THREE.MeshBasicMaterial({ color: 0xfff2c8 }), n * 4);
-  const mx = new THREE.Matrix4(), q = new THREE.Quaternion(), qr = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 4), c = new THREE.Color(); let hi = 0, wi = 0;
+// ---- the run: the street streams past, obstacles and coins appear just ahead and vanish behind
+const W4REGIONS = () => XMAS ? ['Candy Cane Lane', 'Gumdrop Gardens', 'Gingerbread Square', 'Toy Train Junction', 'North Pole Plaza'] : ['Maple Lane', 'Garden Path', 'Market Square', 'Train Junction', 'Town Plaza'];
+const w4 = { state: 'idle', mode: 'course', g: null, st: null, hearts: 3, coins: 0, bellsRun: 0, inv: 0, endT: 0, preview: true, runner: null, live: new Map(), tiles: [], track: null, fin: null, magnet: 0, jetCoins: [], startReg: 0, regShown: 0, newReg: false };
+const W4TILE = 140;
+function w4MakeTile(r) {       // one stretch of houses, lampposts and trees, reused over and over
+  const t = new THREE.Group(), n = W4TILE / 7, mx = new THREE.Matrix4(), q = new THREE.Quaternion(), qr = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 4), c = new THREE.Color();
+  const body = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.7 }), n * 2), roof = new THREE.InstancedMesh(new THREE.ConeGeometry(0.75, 0.6, 4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), n * 2), win = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.7, 0.8), new THREE.MeshBasicMaterial({ color: 0xfff2c8 }), n * 4);
+  const poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.1, 3.4, 8), new THREE.MeshStandardMaterial({ map: w4tex.stripe, roughness: 0.4 }), n * 2), bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.24, 10, 8), new THREE.MeshBasicMaterial({ color: hdr(0xfff1c8, 1.6) }), n * 2), trees = new THREE.InstancedMesh(kinds.tree.meshes[0].geometry, kinds.tree.meshes[0].material, n * 2);
+  let hi = 0, wi = 0, pi = 0, ti = 0;
   for (const sx of [-1, 1]) for (let i = 0; i < n; i++) {
-    const z = 20 - i * 7 - r() * 2, w = 4 + r() * 1.5, h = 3.5 + r() * 2.5, d = 5, x = sx * (6.8 + w / 2 + r());
-    body.setMatrixAt(hi, mx.compose(new THREE.Vector3(x, h / 2, z), q, new THREE.Vector3(w, h, d))); body.setColorAt(hi, c.set(PASTEL()[Math.floor(r() * 6)]));
-    roof.setMatrixAt(hi, mx.compose(new THREE.Vector3(x, h + w * 0.25, z), qr, new THREE.Vector3(w * 0.98, w * 0.9, d * 0.98))); hi++;
-    for (const wz of [-1.2, 1.2]) if (wi < n * 4) win.setMatrixAt(wi++, mx.compose(new THREE.Vector3(x - sx * (w / 2 + 0.01), h * 0.55, z + wz), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -sx * Math.PI / 2), new THREE.Vector3(1, 1, 1)));
+    const z = -i * 7 - r() * 2, w = 4 + r() * 1.5, h = 3.5 + r() * 2.5, x = sx * (6.8 + w / 2 + r());
+    body.setMatrixAt(hi, mx.compose(new THREE.Vector3(x, h / 2, z), q, new THREE.Vector3(w, h, 5))); body.setColorAt(hi, c.set(PASTEL()[Math.floor(r() * 6)]));
+    roof.setMatrixAt(hi++, mx.compose(new THREE.Vector3(x, h + w * 0.25, z), qr, new THREE.Vector3(w * 0.98, w * 0.9, 4.9)));
+    for (const wz of [-1.2, 1.2]) win.setMatrixAt(wi++, mx.compose(new THREE.Vector3(x - sx * (w / 2 + 0.01), h * 0.55, z + wz), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -sx * Math.PI / 2), new THREE.Vector3(1, 1, 1)));
+    poles.setMatrixAt(pi, mx.compose(new THREE.Vector3(sx * 4.6, 1.7, -i * 7 - 3), q, new THREE.Vector3(1, 1, 1))); bulbs.setMatrixAt(pi++, mx.compose(new THREE.Vector3(sx * 4.6, 3.5, -i * 7 - 3), q, new THREE.Vector3(1, 1, 1)));
+    if (r() < 0.5) trees.setMatrixAt(ti++, mx.compose(new THREE.Vector3(sx * (5.6 + r() * 0.6), 0, -i * 7 - 0.5), q, new THREE.Vector3(0.45, 0.45, 0.45)));
   }
-  body.count = roof.count = hi; win.count = wi; for (const m of [body, roof, win]) { m.frustumCulled = false; w4root.add(m); }
-  const poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.1, 3.4, 8), new THREE.MeshStandardMaterial({ map: w4tex.stripe, roughness: 0.4 }), n * 2), bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.24, 10, 8), new THREE.MeshBasicMaterial({ color: hdr(0xfff1c8, 1.6) }), n * 2);
-  const trees = new THREE.InstancedMesh(kinds.tree.meshes[0].geometry, kinds.tree.meshes[0].material, n * 2); let pi = 0, ti = 0;
-  for (const sx of [-1, 1]) for (let i = 0; i < n; i++) { const z = 16 - i * 7; poles.setMatrixAt(pi, mx.compose(new THREE.Vector3(sx * 4.6, 1.7, z), q, new THREE.Vector3(1, 1, 1))); bulbs.setMatrixAt(pi++, mx.compose(new THREE.Vector3(sx * 4.6, 3.5, z), q, new THREE.Vector3(1, 1, 1))); if (r() < 0.5) trees.setMatrixAt(ti++, mx.compose(new THREE.Vector3(sx * (5.6 + r() * 0.6), 0, z - 3.5), q, new THREE.Vector3(0.45, 0.45, 0.45))); }
-  poles.count = bulbs.count = pi; trees.count = ti; for (const m of [poles, bulbs, trees]) { m.frustumCulled = false; w4root.add(m); }
-  // obstacles, coins, bells and power-ups
-  for (const o of lev.obs) { const m = w4Obstacle(o); m.position.set(W4R.LANES[o.lane], 0, -o.s); w4root.add(m); w4.obM.push({ o, m }); }
-  for (const cn of lev.coins) { const m = w4Coin(); m.position.set(W4R.LANES[cn.lane], cn.y, -cn.s); w4root.add(m); w4.coinM.push(m); }
-  for (const b of lev.bells) { const m = makeBell(); m.scale.setScalar(0.8); m.position.set(W4R.LANES[b.lane], b.y - 0.6, -b.s); w4root.add(m); w4.bellM.push(m); }
-  for (const p of lev.power) { const m = w4Power(p.k); m.position.set(W4R.LANES[p.lane], 1.1, -p.s); w4root.add(m); w4.powM.push(m); }
-  // the finish arch
-  const fin = new THREE.Group(); fin.position.z = -lev.end;
-  for (const x of [-3.9, 3.9]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 4.6, 10), new THREE.MeshStandardMaterial({ map: w4tex.stripe })); p.position.set(x, 2.3, 0); fin.add(p); }
-  const ban = new THREE.Mesh(new THREE.PlaneGeometry(8, 2), new THREE.MeshBasicMaterial({ map: w4tex.finish, side: THREE.DoubleSide })); ban.position.y = 4.4; fin.add(ban); w4root.add(fin);
+  body.count = roof.count = hi; win.count = wi; poles.count = bulbs.count = pi; trees.count = ti;
+  for (const m of [body, roof, win, poles, bulbs, trees]) { m.frustumCulled = false; t.add(m); }
+  return t;
+}
+function buildW4Scene() {
+  while (w4root.children.length) w4root.remove(w4root.children[0]); w4.live.clear(); w4.jetCoins = [];
+  makeW4Tex(); w4scene.background.set(XMAS ? 0xbfe4ff : 0xc8e0f4); w4scene.fog.color.set(w4scene.background);
+  const L = 420, street = new THREE.Group();
+  const track = new THREE.Mesh(new THREE.PlaneGeometry(7.2, L), new THREE.MeshStandardMaterial({ map: w4tex.track, roughness: 0.8 })); track.material.map.repeat.set(1, L / 8); track.rotation.x = -Math.PI / 2; street.add(track);
+  const snow = new THREE.Mesh(new THREE.PlaneGeometry(120, L), new THREE.MeshStandardMaterial({ color: 0xeef4ff, roughness: 0.9 })); snow.rotation.x = -Math.PI / 2; snow.position.y = -0.02; street.add(snow);
+  for (const sx of [-1, 1]) { const curb = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.25, L), new THREE.MeshStandardMaterial({ map: w4tex.stripe, roughness: 0.5 })); curb.material.map.repeat.set(1, L / 2); curb.position.set(sx * 3.8, 0.12, 0); street.add(curb); }
+  w4root.add(street); w4.track = street;
+  const r = rng(321); w4.tiles = [0, 1, 2, 3].map(() => { const t = w4MakeTile(r); w4root.add(t); return t; });
+  const fin = new THREE.Group(); for (const x of [-3.9, 3.9]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 4.6, 10), new THREE.MeshStandardMaterial({ map: w4tex.stripe })); p.position.set(x, 2.3, 0); fin.add(p); }
+  const ban = new THREE.Mesh(new THREE.PlaneGeometry(8, 2), new THREE.MeshBasicMaterial({ map: w4tex.finish, side: THREE.DoubleSide })); ban.position.y = 4.4; fin.add(ban); fin.position.z = -W4C.LEN; w4root.add(fin); w4.fin = fin;
   if (w4.runner) w4scene.remove(w4.runner.g); w4.runner = makeRunner(); w4scene.add(w4.runner.g);
-  return lev;
+  w4.built = XMAS;
 }
-function w4Reset() {
-  Object.assign(w4, { t: 0, hearts: 3, bells: 0, coins: 0, hit: false, inv: 0, endT: 0, magnet: 0 });
-  w4.st = w4NewRun(); w4.st.jet = 0;
-  w4.lev.coins.forEach((c, i) => { c.got = false; w4.coinM[i].visible = true; w4.coinM[i].position.set(W4R.LANES[c.lane], c.y, -c.s); });
-  w4.lev.bells.forEach((b, i) => { b.got = false; w4.bellM[i].visible = true; }); w4.lev.power.forEach((p, i) => { p.got = false; w4.powM[i].visible = true; });
-  for (const j of w4.jetCoins) w4root.remove(j.m); w4.jetCoins = [];
+let W4COURSE = null;
+function w4Begin(mode, reg = 0) {
+  if (w4.built !== XMAS || !w4.runner) buildW4Scene();
+  for (const [, m] of w4.live) w4root.remove(m); w4.live.clear(); for (const j of w4.jetCoins) w4root.remove(j.m); w4.jetCoins = [];
+  w4.mode = mode;
+  if (mode === 'course') {
+    W4COURSE = W4COURSE || w4Course();
+    for (const o of W4COURSE.obs) delete o.t0;
+    w4.g = { obs: W4COURSE.obs, coins: W4COURSE.coins.map(c => ({ ...c })), power: W4COURSE.power.map(p => ({ ...p })), bells: W4COURSE.bells.filter(b => !(w4bank.bells >> b.id & 1)).map(b => ({ ...b })) };
+  } else { const g = w4NewGen(Date.now() & 0xffffff); g.bells = []; w4Gen(g, 400); g.obs.sort((a, b) => a.s - b.s); g.coins.sort((a, b) => a.s - b.s); w4.g = g; }
+  w4.startReg = reg; w4.st = w4NewRun(mode === 'course' ? W4C.REG[reg] : 0);
+  Object.assign(w4, { hearts: 3 + w4bank.up.hearts, coins: 0, bellsRun: 0, inv: 1.2, endT: 0, magnet: 0, regShown: reg, newReg: false });
+  w4.fin.visible = mode === 'course';
 }
-const w4Speed = () => w4.lev.cfg.speed * (1 + 0.15 * Math.min(1, w4.st.s / w4.lev.end)) * (w4.state === 'won' ? 0.6 : 1);
+function w4Stream() {           // make meshes for things just ahead, drop the ones behind
+  const st = w4.st, g = w4.g, ahead = st.s + 130, behind = st.s - 15;
+  const keep = (key, s, make) => { if (s > behind && s < ahead) { if (!w4.live.has(key)) { const m = make(); w4root.add(m); w4.live.set(key, m); } return w4.live.get(key); } if (w4.live.has(key)) { w4root.remove(w4.live.get(key)); w4.live.delete(key); } return null; };
+  for (const o of g.obs) { if (o.s > ahead + 80) break; const m = keep(o, w4ObS(o, st), () => w4Obstacle(o)); if (m) m.position.set(W4R.LANES[o.lane], 0, -w4ObS(o, st)); }
+  for (const c of g.coins) { if (c.s > ahead) break; const m = keep(c, c.got ? -1e9 : c.s, w4Coin); if (m && !c.pull) m.position.set(W4R.LANES[c.lane], c.y, -c.s); }
+  for (const b of g.bells) { const m = keep(b, b.got ? -1e9 : b.s, () => { const x = makeBell(); x.scale.setScalar(0.8); return x; }); if (m) m.position.set(W4R.LANES[b.lane], b.y - 0.6 + Math.sin(st.t * 3 + b.s) * 0.1, -b.s); }
+  for (const p of g.power) { const m = keep(p, p.got ? -1e9 : p.s, () => w4Power(p.k)); if (m) m.position.set(W4R.LANES[p.lane], 1.1 + Math.sin(st.t * 3) * 0.15, -p.s); }
+  if (w4.mode === 'endless') {     // keep laying street ahead, forget what is far behind
+    if (g.s < st.s + 400) { w4Gen(g, g.s + 300); g.obs.sort((a, b) => a.s - b.s); g.coins.sort((a, b) => a.s - b.s); }
+    const cut = st.s - 40; if (g.obs.length && g.obs[0].s < cut - 60) { g.obs = g.obs.filter(o => o.s > cut || w4.live.has(o)); g.coins = g.coins.filter(c => c.s > cut || w4.live.has(c)); }
+  }
+}
 function w4Hurt() {
   if (w4.inv > 0 || w4.st.jet > 0) return;
-  w4.hearts--; w4.hit = true; w4.inv = 1.6; shake = 0.4; sfxBonk();
+  w4.hearts--; w4.inv = 1.6; shake = 0.4; sfxBonk();
   sparks.burst(new THREE.Vector3(w4.st.x, 1, -w4.st.s - 0.6), 50, ['#ffffff', '#ffd27a', '#ff8a8a'], 5);
-  renderW4Hud(); if (w4.hearts <= 0) { w4.state = 'dead'; w4.endT = 0; }
+  renderW4Hud(); if (w4.hearts <= 0) { w4.state = 'over'; w4.endT = 0; }
 }
 function w4Collect(dt) {
-  const st = w4.st, lev = w4.lev, py = st.y + 0.8, mag = w4.magnet > 0;
-  lev.coins.forEach((c, i) => {
-    if (c.got) return; const m = w4.coinM[i];
-    if (mag && Math.abs(c.s - st.s) < 7) { m.position.lerp(new THREE.Vector3(st.x, py, -st.s), Math.min(1, dt * 10)); if (m.position.distanceTo(new THREE.Vector3(st.x, py, -st.s)) < 0.8) take(); return; }
-    if (Math.abs(c.s - st.s) < 0.8 && Math.abs(W4R.LANES[c.lane] - st.x) < 1 && Math.abs(c.y - py) < 1.2) take();
-    function take() { c.got = true; m.visible = false; w4.coins++; if (ctx) chime(freq(['E6', 'G6'][w4.coins % 2]), ctx.currentTime, 0.04, 0.25, sfxBus); }
-  });
-  lev.bells.forEach((b, i) => { if (!b.got && Math.abs(b.s - st.s) < 1.2 && Math.abs(W4R.LANES[b.lane] - st.x) < 1 && Math.abs(b.y - py) < 1.4) { b.got = true; w4.bells++; w4.bellM[i].visible = false; sparks.burst(new THREE.Vector3(st.x, py, -st.s - 1), 60, ['#ffd27a', '#ffffff', '#ff6070'], 4); sfxFanfare(); renderW4Hud(); } });
-  lev.power.forEach((p, i) => { if (!p.got && Math.abs(p.s - st.s) < 1.2 && Math.abs(W4R.LANES[p.lane] - st.x) < 1.1 && st.y < 2.5) { p.got = true; w4.powM[i].visible = false; sfxWhee();
-    if (p.k === 'jet') { st.jet = 4 + 0.8 * w4bank.up.jet; for (let k = 0; k < st.jet * w4Speed() / 2.2; k++) { const m = w4Coin(); const s2 = st.s + 6 + k * 2.2, ln = Math.floor(k / 8) % 3; m.position.set(W4R.LANES[ln], 6.2, -s2); w4root.add(m); w4.jetCoins.push({ s: s2, lane: ln, m, got: false }); } }
-    else w4.magnet = 6 + 1.2 * w4bank.up.magnet; } });
+  const st = w4.st, g = w4.g, py = st.y + 0.8, me = new THREE.Vector3(st.x, py, -st.s);
+  for (const c of g.coins) {
+    if (c.s > st.s + 9) break; if (c.got || c.s < st.s - 2) continue;
+    const m = w4.live.get(c);
+    if (w4.magnet > 0 && m && c.s - st.s < 8) { c.pull = true; m.position.lerp(me, Math.min(1, dt * 12)); if (m.position.distanceTo(me) < 0.9) take(c); continue; }
+    if (Math.abs(c.s - st.s) < 0.8 && Math.abs(W4R.LANES[c.lane] - st.x) < 1 && Math.abs(c.y - py) < 1.2) take(c);
+  }
+  function take(c) { c.got = true; w4.coins++; if (ctx) chime(freq(['E6', 'G6'][w4.coins % 2]), ctx.currentTime, 0.04, 0.25, sfxBus); }
+  for (const b of g.bells) if (!b.got && Math.abs(b.s - st.s) < 1.2 && Math.abs(W4R.LANES[b.lane] - st.x) < 1 && Math.abs(b.y - py) < 1.4) { b.got = true; w4.bellsRun++; w4bank.bells |= 1 << b.id; sparks.burst(new THREE.Vector3(st.x, py, -st.s - 1), 70, ['#ffd27a', '#ffffff', '#ff6070'], 4); sfxFanfare(); w4Banner(`Golden bell! ${w4BellCount()} / 15`); }
+  for (const p of g.power) if (!p.got && Math.abs(p.s - st.s) < 1.2 && Math.abs(W4R.LANES[p.lane] - st.x) < 1.1 && st.y < 2.5) {
+    p.got = true; sfxWhee();
+    if (p.k === 'jet') { st.jet = 4 + 0.8 * w4bank.up.jet; const n = Math.floor(st.jet * w4SpeedAt(st.s) / 2.2); for (let k = 0; k < n; k++) { const m = w4Coin(), s2 = st.s + 6 + k * 2.2, ln = Math.floor(k / 8) % 3; m.position.set(W4R.LANES[ln], 6.2, -s2); w4root.add(m); w4.jetCoins.push({ s: s2, lane: ln, m, got: false }); } w4Banner('Jetpack!'); }
+    else { w4.magnet = 6 + 1.2 * w4bank.up.magnet; w4Banner('Coin magnet!'); }
+  }
   for (const j of w4.jetCoins) if (!j.got && Math.abs(j.s - st.s) < 0.9 && Math.abs(W4R.LANES[j.lane] - st.x) < 1 && st.y > 4) { j.got = true; j.m.visible = false; w4.coins++; if (ctx) chime(freq('G6'), ctx.currentTime, 0.04, 0.25, sfxBus); }
+  w4.jetCoins = w4.jetCoins.filter(j => { if (j.s < st.s - 10) { w4root.remove(j.m); return false; } return true; });
 }
+const w4BellCount = () => { let n = 0; for (let i = 0; i < 15; i++) n += w4bank.bells >> i & 1; return n; };
+const w4banner = document.getElementById('w2banner');
+function w4Banner(html) { w4banner.innerHTML = html; w4banner.classList.remove('go'); void w4banner.offsetWidth; w4banner.classList.add('go'); }
 function w4Tick(dt) {
-  const lev = w4.lev; if (!lev) { renderer.clear(); return; }
+  if (!w4.st) { renderer.clear(); return; }
   const st = w4.st;
-  if (w4.state === 'play' && !w4.preview) {
-    w4.t += dt; w4.inv = Math.max(0, w4.inv - dt); w4.magnet = Math.max(0, w4.magnet - dt);
-    const wasJet = st.jet > 0; w4Run(st, dt, w4Speed()); if (wasJet && st.jet <= 0) w4.inv = Math.max(w4.inv, 1.2);
-    if (st.jet <= 0 && w4Crash(lev, st, w4.t)) w4Hurt();
+  if (w4.state === 'play') {
+    w4.inv = Math.max(0, w4.inv - dt); w4.magnet = Math.max(0, w4.magnet - dt);
+    const wasJet = st.jet > 0; w4Run(st, dt); if (wasJet && st.jet <= 0) w4.inv = Math.max(w4.inv, 1.2);
+    if (st.jet <= 0 && w4Crash(w4.g.obs, st)) w4Hurt();
     w4Collect(dt);
-    if (st.s >= lev.end) { w4.state = 'won'; w4.endT = 0; sfxFanfare(); sparks.burst(new THREE.Vector3(st.x, 2, -st.s - 3), 160, ['#ff4d5e', '#ffd27a', '#7de8c0', '#ffffff', '#9fd8ff'], 7); }
+    if (w4.mode === 'course') {
+      let reg = 0; W4C.REG.forEach((a, k) => { if (st.s >= a) reg = k; });
+      if (reg > w4.regShown) { w4.regShown = reg; if (reg + 1 > w4bank.reached) { w4bank.reached = reg + 1; w4.newReg = true; } w4Banner(`<small>Checkpoint</small>${W4REGIONS()[reg]}`); sfxGrab(); }
+      if (st.s >= W4C.LEN) { w4.state = 'won'; w4.endT = 0; sfxFanfare(); sparks.burst(new THREE.Vector3(st.x, 2, -st.s - 3), 160, ['#ff4d5e', '#ffd27a', '#7de8c0', '#ffffff', '#9fd8ff'], 7); }
+    }
     renderW4Hud(true);
-  } else if (w4.preview) { w4.t += dt; st.s += 7 * dt; if (st.s > lev.end - 20) st.s = 0; st.x += (Math.sin(w4.t * 0.7) * 2 - st.x) * dt; }
-  else { w4.t += dt; if (w4.state === 'won') { st.s += w4Speed() * dt; st.y = Math.max(0, st.y - dt * 4); } }
-  if ((w4.state === 'won' || w4.state === 'dead') && (w4.endT += dt) > 1.5 && w4res.hidden) showW4Result();
-  // moving trains, spinning coins and bells
-  for (const q of w4.obM) if (q.o.v) q.m.position.z = -w4ObS(q.o, w4.preview ? 0 : w4.t);
-  const spin = w4.t * 4; for (const m of w4.coinM) m.rotation.y = spin; for (const j of w4.jetCoins) j.m.rotation.y = spin;
-  w4.bellM.forEach((m, i) => { m.rotation.y = w4.t * 2; m.position.y = w4.lev.bells[i].y - 0.6 + Math.sin(w4.t * 3 + i) * 0.1; });
-  w4.powM.forEach((m, i) => { m.rotation.y = w4.t * 2; m.position.y = 1.1 + Math.sin(w4.t * 3 + i) * 0.15; });
+  } else if (w4.state === 'idle') { st.t += dt; st.s += 7 * dt; st.x += (Math.sin(st.t * 0.7) * 2 - st.x) * dt; }
+  else { st.t += dt; if (w4.state === 'won') { st.s += 10 * dt; st.y = Math.max(0, st.y - dt * 4); } }
+  if ((w4.state === 'won' || w4.state === 'over') && (w4.endT += dt) > 1.5 && w4res.hidden) showW4Result();
+  w4Stream();
+  // the street follows along (its patterns repeat, so the jumps are invisible)
+  w4.track.position.z = -Math.floor(st.s / 8) * 8 - 150;
+  const base = Math.floor(st.s / W4TILE) - 1; w4.tiles.forEach((t, i) => { t.position.z = -(base + i) * W4TILE; });
+  const spin = st.t * 4; for (const [k, m] of w4.live) if (k.lane !== undefined && k.y !== undefined && !k.id && !k.k) m.rotation.y = spin; for (const j of w4.jetCoins) j.m.rotation.y = spin;
+  for (const [k, m] of w4.live) if (k.k === 'jet' || k.k === 'magnet' || k.id !== undefined) m.rotation.y = st.t * 2;
   // the runner sticker
-  const R = w4.runner, pose = st.slide > 0 ? 'slide' : st.y > 0.05 || st.jet > 0 ? 'jump' : ((w4.t * w4Speed() * 0.45) | 0) % 2 ? 'run0' : 'run1';
+  const R = w4.runner, pose = st.slide > 0 ? 'slide' : st.y > 0.05 || st.jet > 0 ? 'jump' : ((st.t * w4SpeedAt(st.s) * 0.45) | 0) % 2 ? 'run0' : 'run1';
   if (R.mat.map !== R.frames[pose]) { R.mat.map = R.frames[pose]; R.mat.needsUpdate = true; }
   R.g.position.set(st.x, st.y, -st.s); R.card.rotation.z = (W4R.LANES[st.lane] - st.x) * -0.12; R.sh.position.y = -st.y + 0.02; R.sh.scale.setScalar(Math.max(0.3, 1 - st.y * 0.12));
-  R.g.visible = !(w4.inv > 0 && ((w4.t * 12) | 0) % 2);
-  // camera behind and above the runner
+  R.g.visible = w4.state === 'idle' || !(w4.inv > 0 && ((st.t * 12) | 0) % 2);
   const aspect = innerWidth / innerHeight, back = aspect < 1 ? 7.5 : 6.2, up = aspect < 1 ? 4.4 : 3.6;
   w4cam.position.set(st.x * 0.55, up + st.y * 0.5, -st.s + back); w4look.set(st.x * 0.35, 1 + st.y * 0.35, -st.s - 9);
   w4cam.aspect = aspect; w4cam.fov = aspect < 1 ? 70 : 60; w4cam.updateProjectionMatrix(); w4cam.up.set(0, 1, 0); w4cam.lookAt(w4look);
@@ -4440,14 +4465,23 @@ for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () 
 addEventListener('keydown', e => { if (world !== 4 || w4.state !== 'play' || e.repeat) return; const k = { arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', ' ': 'up', arrowdown: 'down', s: 'down' }[e.key.toLowerCase()]; if (k) { e.preventDefault(); w4Do(k); } });
 function w4Do(a) { if (w4.state !== 'play' || paused || travel.state !== 'none') return; w4Act(w4.st, a); if (a === 'up' && w4.st.vy > 0) sfxHop(); }
 
-// ---- coins buy longer power-ups
+// ---- saved progress: coins, upgrades, the furthest checkpoint, golden bells and the endless record
 const SAVE4B = 'cocoaSlide.world4bank';
-let w4bank = (() => { try { const b = JSON.parse(localStorage.getItem(SAVE4B)); if (b && typeof b.coins === 'number') return { coins: Math.max(0, b.coins | 0), earned: Math.max(0, b.earned | 0), up: { jet: clamp(b.up?.jet | 0, 0, 5), magnet: clamp(b.up?.magnet | 0, 0, 5), hearts: clamp(b.up?.hearts | 0, 0, 1) } }; } catch (e) {} return { coins: 0, earned: 0, up: { jet: 0, magnet: 0, hearts: 0 } }; })();
+const freshW4Bank = () => ({ coins: 0, earned: 0, up: { jet: 0, magnet: 0, hearts: 0 }, best: 0, reached: 1, done: false, bells: 0, endless: 0, runs: 0 });
+function cleanW4Bank(b) {
+  const f = freshW4Bank(); if (!b || typeof b !== 'object') return f;
+  for (const k of ['coins', 'earned', 'best', 'bells', 'endless', 'runs']) f[k] = Math.max(0, Math.floor(+b[k] || 0));
+  f.reached = clamp(b.reached | 0, 1, 5); f.done = !!b.done;
+  f.up = { jet: clamp(b.up?.jet | 0, 0, 5), magnet: clamp(b.up?.magnet | 0, 0, 5), hearts: clamp(b.up?.hearts | 0, 0, 3) };
+  return f;
+}
+let w4bank = (() => { try { return cleanW4Bank(JSON.parse(localStorage.getItem(SAVE4B))); } catch (e) { return freshW4Bank(); } })();
 const saveW4Bank = () => { try { localStorage.setItem(SAVE4B, JSON.stringify(w4bank)); } catch (e) {} saveBest(); };
+const w4Score = b => b.earned + b.runs * 10 + (b.done ? 1e7 : 0);
 const W4SHOP = [
+  { id: 'hearts', name: 'Extra Heart', max: 3, cost: L => [250, 600, 1200][L], what: L => `Start with ${3 + L} hearts` },
   { id: 'jet', name: 'Jetpack', max: 5, cost: L => 150 + L * 150, what: L => `${(4 + 0.8 * L).toFixed(1)} s of flying` },
   { id: 'magnet', name: 'Coin Magnet', max: 5, cost: L => 120 + L * 120, what: L => `${(6 + 1.2 * L).toFixed(1)} s of pulling coins` },
-  { id: 'hearts', name: 'Extra Heart', max: 1, cost: () => 900, what: L => L ? '4 hearts every run' : 'Start with 4 hearts' },
 ];
 function renderW4Shop() {
   document.getElementById('w4bal').textContent = w4bank.coins;
@@ -4457,74 +4491,71 @@ function renderW4Shop() {
 document.getElementById('w4shop').addEventListener('click', e => { const b = e.target.closest('.w4buy'); if (!b || b.disabled) return; const u = W4SHOP.find(q => q.id === b.dataset.id), L = w4bank.up[u.id]; if (L >= u.max || w4bank.coins < u.cost(L)) return; w4bank.coins -= u.cost(L); w4bank.up[u.id]++; saveW4Bank(); renderW4Shop(); sfxGrab(); });
 
 // ---- World 4 screens
-const w4menu = document.getElementById('w4menu'), w4intro = document.getElementById('w4intro'), w4hudEl = document.getElementById('w4hud'), w4res = document.getElementById('w4res');
+const w4menu = document.getElementById('w4menu'), w4hudEl = document.getElementById('w4hud'), w4res = document.getElementById('w4res');
 const W4NAME = () => XMAS ? 'Candy Cane Dash' : 'Snow Town Dash';
-const GOALS4 = () => ['Reach the finish line', 'Grab all 3 golden bells', "Don't crash into anything"];
-const w4open = L => L === 1 || best4[L - 2] >= 1;
 function enterW4() {
   if (world === 2) leaveW2(); else if (world === 3) leaveW3();
   world = 4; playing = false; hideAll(); clearCover(); hudEl.hidden = true; hint.hidden = true;
   composer.passes[0].scene = w4scene; composer.passes[0].camera = w4cam;
   bloom.strength = 0.35; bloom.radius = 0.4; bloom.threshold = 1.2; renderer.toneMappingExposure = 1.0;
-  sparksTo(w4scene);
-  buildW4(w4Cfg(Math.min(W4L, best4.filter(v => v > 0).length + 1))); w4Reset(); w4.preview = true; w4.state = 'idle';
+  sparksTo(w4scene); buildW4Scene(); w4Begin('course', 0); w4.state = 'idle';
 }
 function leaveW4() {
-  for (const el of [w4menu, w4intro, w4hudEl, w4res]) el.hidden = true;
-  w4.state = 'idle'; clearW4(); if (w4.runner) { w4scene.remove(w4.runner.g); w4.runner = null; } w4.lev = null; sparksTo(scene);
+  for (const el of [w4menu, w4hudEl, w4res]) el.hidden = true;
+  w4.state = 'idle'; while (w4root.children.length) w4root.remove(w4root.children[0]); w4.live.clear(); if (w4.runner) { w4scene.remove(w4.runner.g); w4.runner = null; } w4.st = null; w4.built = null; sparksTo(scene);
   composer.passes[0].scene = scene; composer.passes[0].camera = camera;
   world = 1; applyLook(1); newRide(null);
 }
+function w4MapHtml(best) {
+  return W4C.REG.map((a, k) => { const b = k < 4 ? W4C.REG[k + 1] : W4C.LEN, on = w4bank.reached > k; return `<div class="seg ${on ? 'on' : ''}" style="flex:${b - a}"><span>${on ? W4REGIONS()[k] : '?'}</span></div>`; }).join('') + `<i class="mk" style="left:${clamp(best / W4C.LEN, 0, 1) * 100}%"></i>`;
+}
 function showW4Menu() {
-  w4.state = 'idle'; w4.preview = true; pauseBtn.hidden = true;
-  for (const el of [w4intro, w4hudEl, w4res]) el.hidden = true;
+  w4.state = 'idle'; pauseBtn.hidden = true;
+  for (const el of [w4hudEl, w4res]) el.hidden = true;
+  if (w4.built !== XMAS) { buildW4Scene(); w4Begin('course', 0); w4.state = 'idle'; }
   document.getElementById('w4title').textContent = W4NAME();
-  let html = '';
-  for (let L = 1; L <= W4L; L++) html += w4open(L)
-    ? `<button class="lv" type="button" data-l="${L}" aria-label="Level ${L}, ${best4[L - 1]} of 3 stars">${L}<span class="s">${stars(best4[L - 1])}</span></button>`
-    : `<button class="lv" type="button" disabled aria-label="Level ${L}, locked"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>`;
-  document.getElementById('w4grid').innerHTML = html;
-  const tot = best4.reduce((a, b) => a + b, 0); document.getElementById('w4note').textContent = `${tot} / ${W4L * 3} stars · finish a level to open the next one`;
+  document.getElementById('w4goal').textContent = w4bank.done ? (XMAS ? 'You reached the North Pole! World 4 complete.' : 'You reached the Town Plaza! World 4 complete.') : (XMAS ? 'Run all the way to the North Pole to finish World 4.' : 'Run all the way to the Town Plaza to finish World 4.');
+  document.getElementById('w4map').innerHTML = w4MapHtml(w4bank.best);
+  document.getElementById('w4starts').innerHTML = W4C.REG.slice(0, w4bank.reached).map((a, k) => `<button class="w4start ${k === w4bank.reached - 1 ? 'go' : ''}" type="button" data-reg="${k}">${k === 0 ? 'Start' : W4REGIONS()[k]}</button>`).join('');
+  document.getElementById('w4extras').innerHTML = `<button class="w4start fun" type="button" id="w4endless">Endless Dash<small>${w4bank.endless ? `best ${w4bank.endless} m` : 'how far can you go?'}</small></button><div class="w4bellcount"><b>${w4BellCount()} / 15</b><small>golden bells found</small></div>`;
   renderW4Shop(); w4menu.hidden = false;
   setTimeout(() => firstHowTo(4), 400);
 }
-document.getElementById('w4grid').addEventListener('click', e => { const b = e.target.closest('.lv'); if (b && !b.disabled) showW4Intro(+b.dataset.l); });
+document.getElementById('w4starts').addEventListener('click', e => { const b = e.target.closest('.w4start'); if (b) { startAudio(); w4StartRun('course', +b.dataset.reg); } });
+document.getElementById('w4extras').addEventListener('click', e => { if (e.target.closest('#w4endless')) { startAudio(); w4StartRun('endless', 0); } });
 document.getElementById('w4worlds').addEventListener('click', () => openWorlds(3));
-function showW4Intro(L) {
-  w4.L = L; w4menu.hidden = true; w4res.hidden = true;
-  if (!w4.lev || w4.lev.cfg.L !== L || w4.lev.xmas !== XMAS) buildW4(w4Cfg(L));
-  w4Reset(); w4.preview = true;
-  document.getElementById('w4introTitle').textContent = `Level ${L}`;
-  document.getElementById('w4goals').innerHTML = GOALS4().map((g, k) => `<div class="goal ${k === 0 ? 'need' : ''}"><span class="s">${filled(1)}</span><span>${g}</span></div>`).join('');
-  w4intro.hidden = false;
-}
-document.getElementById('w4introMenu').addEventListener('click', () => showW4Menu());
-document.getElementById('w4go').addEventListener('click', () => { startAudio(); w4StartLevel(w4.L); });
-function w4StartLevel(L) {
-  w4.L = L; for (const el of [w4menu, w4intro, w4res, pauseEl]) el.hidden = true; paused = false;
-  if (!w4.lev || w4.lev.cfg.L !== L || w4.lev.xmas !== XMAS) buildW4(w4Cfg(L));
-  w4Reset(); w4.hearts = 3 + w4bank.up.hearts; w4.preview = false; w4.state = 'play'; renderW4Hud(); w4hudEl.hidden = false; pauseBtn.hidden = false; sfxWhee();
+function w4StartRun(mode, reg) {
+  for (const el of [w4menu, w4res, pauseEl]) el.hidden = true; paused = false;
+  w4Begin(mode, reg); w4.state = 'play'; renderW4Hud(); w4hudEl.hidden = false; pauseBtn.hidden = false; sfxWhee();
+  w4Banner(mode === 'endless' ? '<small>Extra</small>Endless Dash' : `<small>Section ${reg + 1}</small>${W4REGIONS()[reg]}`);
 }
 function renderW4Hud(light) {
-  document.getElementById('w4coins').textContent = w4.coins; if (light) return;
-  document.getElementById('w4lvl').textContent = w4.L;
+  const st = w4.st;
+  document.getElementById('w4coins').textContent = w4.coins;
+  document.getElementById('w4dist').textContent = `${Math.floor(st.s)} m`;
+  document.getElementById('w4fill').style.width = w4.mode === 'course' ? `${clamp(st.s / W4C.LEN, 0, 1) * 100}%` : '0%';
+  if (light) return;
   document.getElementById('w4hearts').innerHTML = Array.from({ length: 3 + w4bank.up.hearts }, (_, k) => `<svg viewBox="0 0 24 24" class="${k < w4.hearts ? '' : 'off'}" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>`).join('');
-  document.getElementById('w4stars').textContent = `${w4.bells}/3`;
 }
 function showW4Result() {
   pauseBtn.hidden = true; w4hudEl.hidden = true;
-  const won = w4.state === 'won', got = [won, won && w4.bells === 3, won && !w4.hit], n = got.filter(Boolean).length, L = w4.L;
-  if (n > best4[L - 1]) { best4[L - 1] = n; saveW4(); }
-  w4bank.coins += w4.coins; w4bank.earned += w4.coins; saveW4Bank();
-  document.getElementById('w4resTitle').textContent = !won ? 'Out of hearts!' : n === 3 ? 'Perfect run!' : 'You made it!';
-  document.getElementById('w4resStars').innerHTML = stars(n);
-  document.getElementById('w4resGoals').innerHTML = GOALS4().map((g, k) => `<div class="goal ${got[k] ? 'top' : ''}"><span>${got[k] ? '✓' : '✗'}</span><span>${g}</span></div>`).join('') + `<p class="sub">+${w4.coins} coins · ${w4bank.coins} saved for upgrades</p>`;
-  document.getElementById('w4next').hidden = !(won && L < W4L);
-  document.getElementById('w4again').classList.toggle('go', !(won && L < W4L));
+  const st = w4.st, m = Math.floor(st.s), won = w4.state === 'won';
+  w4bank.coins += w4.coins; w4bank.earned += w4.coins; w4bank.runs++;
+  let title, line;
+  if (w4.mode === 'endless') { const rec = m > w4bank.endless; if (rec) w4bank.endless = m; title = rec ? 'New record!' : 'Nice run!'; line = `Best ${w4bank.endless} m`; }
+  else { const rec = m > w4bank.best; if (rec) w4bank.best = Math.min(W4C.LEN, m); const first = won && !w4bank.done; if (won) w4bank.done = true;
+    title = won ? (first ? (XMAS ? 'You reached the North Pole!' : 'You reached the Town Plaza!') : 'You made it again!') : rec ? 'New record!' : 'Out of hearts!';
+    line = won && first ? 'World 4 complete!' : w4.newReg ? `New checkpoint: ${W4REGIONS()[w4bank.reached - 1]}` : `Best ${w4bank.best} m`; }
+  saveW4Bank();
+  document.getElementById('w4resTitle').textContent = title;
+  document.getElementById('w4resDist').textContent = `${m} m`;
+  document.getElementById('w4resMap').innerHTML = w4.mode === 'course' ? w4MapHtml(m) : '';
+  document.getElementById('w4resMap').hidden = w4.mode !== 'course';
+  document.getElementById('w4resRows').innerHTML = [['Coins', `+${w4.coins}`], ...(w4.bellsRun ? [['Golden bells', `+${w4.bellsRun} (${w4BellCount()} / 15)`]] : []), ['', line]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   w4res.hidden = false;
+  if (won) sparks.burst(new THREE.Vector3(st.x, 3, -st.s - 4), 200, ['#ff4d5e', '#ffd27a', '#7de8c0', '#ffffff'], 8);
 }
-document.getElementById('w4again').addEventListener('click', () => { startAudio(); w4StartLevel(w4.L); });
-document.getElementById('w4next').addEventListener('click', () => { startAudio(); showW4Intro(w4.L + 1); });
+document.getElementById('w4again').addEventListener('click', () => { startAudio(); w4StartRun(w4.mode, w4.mode === 'course' ? w4bank.reached - 1 : 0); });
 document.getElementById('w4toMenu').addEventListener('click', () => showW4Menu());
 
 // ================================================================ CHRISTMAS / BASIC LOOK for every world
@@ -4534,7 +4565,7 @@ const STAGE_XMAS = STAGE_NAMES.slice(), STAGE_BASIC = ['', 'Bare Frame', 'Basic 
 const STAGE_SLEIGH = ['', 'Little Sled', 'Wooden Sleigh', 'Red Sleigh', 'Twinkling Sleigh', 'Golden Sleigh', "Santa's Sleigh"], STAGE_SLEIGH_BASIC = ['', 'Little Sled', 'Wooden Sleigh', 'Blue Sleigh', 'Twinkling Sleigh', 'Golden Sleigh', 'Royal Sleigh'];
 const REGION_XMAS = W2CFG.regions.map(r => r.name), REGION_BASIC = ['Frosty Foothills', 'Crystal Forest', 'Glacier Peaks', 'Frozen Pass', 'Summit Village'];
 const REGION_SLEIGH = ['Candy Cane Lane', 'Reindeer Meadow', 'Starlight Woods', 'Aurora Ridge', 'The North Pole'], REGION_SLEIGH_BASIC = ['Sunset Lane', 'Deer Meadow', 'Starlight Woods', 'Aurora Ridge', 'Snowy Summit'];
-const BASIC_WORDS = [['Candy Cane Dash', 'Snow Town Dash'], ['present piles', 'crate piles'], ["Santa's Workshop", 'Toy Factory'], ["Santa's door", 'the exit'], ["Santa's Village", 'Summit Village'], ['Christmas Wonderland', 'Winter Wonderland'],
+const BASIC_WORDS = [['Candy Cane Dash', 'Snow Town Dash'], ['present piles', 'crate piles'], ['to the North Pole', 'to the Town Plaza'], ["Santa's Workshop", 'Toy Factory'], ["Santa's door", 'the exit'], ["Santa's Village", 'Summit Village'], ['Christmas Wonderland', 'Winter Wonderland'],
   ['CHRISTMAS WONDERLAND', 'WINTER WONDERLAND'], ['Christmas slingshot', 'giant slingshot'], ['a Christmas tree car', 'the Evergreen Racer'], ['Christmas tree car', 'Evergreen Racer'], ['Christmas', 'winter']];
 const themeText = t => XMAS ? t : BASIC_WORDS.reduce((a, [x, y]) => a.split(x).join(y), t);
 const FESTIVE = (kind, part) => kind === 'cane' || kind === 'ornament' || (kind === 'litTree' && part === 1);
@@ -4560,13 +4591,13 @@ function setTheme(x) {
   if (travel.state === 'select') renderWorldCard();
   if (world === 1 && !menuEl.hidden) showMenu();
   if (world === 2 && !w2hub.hidden) { renderHub(); if (w2map === 2) refreshCar(); }
-  if (world === 4 && w4.state !== 'play') { buildW4(w4Cfg(w4.lev ? w4.lev.cfg.L : 1)); w4Reset(); if (!w4menu.hidden) showW4Menu(); }
+  if (world === 4 && w4.state !== 'play') { buildW4Scene(); w4Begin('course', 0); w4.state = 'idle'; if (!w4menu.hidden) showW4Menu(); }
   if (world === 3 && w3.state !== 'play') { buildW3(w3Cfg(w3.lev ? w3.lev.cfg.L : 1)); w3Reset(); w3.snap = true; if (!w3menu.hidden) showW3Menu(); }
 }
 document.querySelectorAll('.themeBtn').forEach(b => b.addEventListener('click', () => { startAudio(); sfxGrab(); setTheme(!XMAS); }));
 applyTheme();
 
-window.cocoaDebug = { w4, w4StartLevel, showW4Menu, genW4, w4Cfg, w4Do, get w4bank() { return w4bank; }, get best4() { return best4; }, w3, moverX, trainX, cellBlocked, w3Hop, w3StartLevel, showW3Menu, genW3, w3Cfg, setTheme, get best3() { return best3; }, w2step: (st, dt) => w2Step(st, dt, { target: st.x, boost: false }), openWorlds, playWorld, stepWorld, get travel() { return travel; }, w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); W2M[w2map] = w2; saveW2(); }, swapW2Map, get w2map() { return w2map; }, W2M, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
+window.cocoaDebug = { w4, w4StartRun, showW4Menu, w4Do, w4Course, get w4bank() { return w4bank; }, set w4bank(v) { w4bank = cleanW4Bank(v); saveW4Bank(); }, w3, moverX, trainX, cellBlocked, w3Hop, w3StartLevel, showW3Menu, genW3, w3Cfg, setTheme, get best3() { return best3; }, w2step: (st, dt) => w2Step(st, dt, { target: st.x, boost: false }), openWorlds, playWorld, stepWorld, get travel() { return travel; }, w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); W2M[w2map] = w2; saveW2(); }, swapW2Map, get w2map() { return w2map; }, W2M, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
 newRide(null);
 requestAnimationFrame(tick);
 </script>
