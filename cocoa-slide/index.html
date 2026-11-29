@@ -193,6 +193,33 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 .endcard h2 { margin: 0; font-size: min(7vw, 32px); line-height: 1.1; color: #183b55; text-wrap: balance; }
 .eyebrow { margin: 0; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #5ca9d6; font-weight: 700; }
 .w2go { width: 100%; margin-top: 8px; font-size: 18px; padding: 14px 18px; }
+/* world map: planets floating in deep space */
+#atmo { position: fixed; inset: 0; z-index: 7; pointer-events: none; opacity: 0; }
+#worlds { position: fixed; inset: 0; z-index: 6; pointer-events: none; color: #eef3ff; --accent: #ffc070; }
+#worlds .wtitle { position: absolute; top: calc(20px + env(safe-area-inset-top, 0px)); left: 0; right: 0; margin: 0; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: rgba(238, 243, 255, .7); }
+.glabel { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; white-space: nowrap; text-shadow: 0 2px 12px rgba(0, 0, 0, .9); }
+.glabel b { font-size: 12px; letter-spacing: .24em; } #glabel1 b { color: #ffc070; } #glabel2 b { color: #bdebff; }
+.glabel span { font-size: 15px; font-weight: 700; } .glabel em { display: none; font-style: normal; font-size: 12px; color: #ffb4a8; } .glabel.locked em { display: block; }
+.wnav { pointer-events: auto; position: absolute; top: 36%; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .35); background: rgba(10, 16, 40, .55);
+  color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.wnav svg { width: 24px; height: 24px; } #wPrev { left: calc(12px + env(safe-area-inset-left, 0px)); } #wNext { right: calc(12px + env(safe-area-inset-right, 0px)); }
+.wnav:disabled { opacity: .2; cursor: default; } .wnav:focus-visible, .wplay:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wcard { pointer-events: auto; position: absolute; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(calc(100% - 32px), 440px);
+  padding: 16px 18px; border-radius: 22px; background: linear-gradient(rgba(16, 22, 52, .78), rgba(8, 12, 32, .88)); border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.wnum { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .24em; color: var(--accent); }
+.wcard h2 { margin: 0; font-size: 25px; line-height: 1.1; text-wrap: balance; }
+.wtheme { margin: 0; font-size: 14px; line-height: 1.4; color: rgba(238, 243, 255, .75); }
+.wprog { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wbar { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .12); overflow: hidden; } .wbar i { display: block; height: 100%; width: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.wstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.wstats div { background: rgba(255, 255, 255, .06); border-radius: 12px; padding: 7px 6px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wstats span { font-size: 11px; color: rgba(238, 243, 255, .6); } .wstats b { font-size: 13.5px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.wplay { margin-top: 4px; border: 0; border-radius: 999px; padding: 14px; font: 700 18px/1 var(--font); letter-spacing: .08em; color: #241030; background: var(--accent); box-shadow: 0 0 30px var(--accent); cursor: pointer; }
+#worlds[data-world="2"] .wplay { color: #183b55; } .wplay:disabled { background: rgba(255, 255, 255, .15); color: rgba(255, 255, 255, .6); box-shadow: none; cursor: default; }
+.wdots { display: flex; gap: 6px; justify-content: center; } .wdots i { width: 8px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .25); transition: width .3s; } .wdots i.on { background: var(--accent); width: 22px; }
+.whint { margin: 0; font-size: 12px; color: rgba(238, 243, 255, .5); }
+.pill svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }
 @keyframes popin { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { #play, #hint, .btn.go { animation: none; } }
 </style>
@@ -234,6 +261,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
 
 <div id="menu" class="panel" hidden>
   <div class="topbar">
+    <button class="pill" id="toWorlds" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Worlds</button>
     <button class="pill" id="resetAsk" type="button">Reset progress</button>
     <span id="resetConfirm" hidden><button class="pill warn" id="resetYes" type="button">Erase all stars</button> <button class="pill" id="resetNo" type="button">Cancel</button></span>
   </div>
@@ -251,6 +279,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
   <p class="sub" id="pauseInfo"></p>
   <div class="row">
     <span class="btnlabel"><button class="btn" id="pauseMenu" type="button" aria-label="All levels"><svg viewBox="0 0 48 48" fill="#4a2412" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="27" y="6" width="15" height="15" rx="4"/><rect x="6" y="27" width="15" height="15" rx="4"/><rect x="27" y="27" width="15" height="15" rx="4"/></svg></button><span id="pauseMenuLabel">Levels</span></span>
+    <span class="btnlabel"><button class="btn" id="pauseWorlds" type="button" aria-label="World map"><svg viewBox="0 0 24 24" fill="none" stroke="#4a2412" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></button>Worlds</span>
     <span class="btnlabel"><button class="btn" id="pauseRestart" type="button" aria-label="Restart level"><svg viewBox="0 0 48 48" fill="none" stroke="#4a2412" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M36 6v10H26"/></svg></button>Restart</span>
     <span class="btnlabel"><button class="btn go" id="pauseResume" type="button" aria-label="Resume"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4l26 16-26 16z" fill="#4a2412" stroke="#4a2412" stroke-width="4" stroke-linejoin="round"/></svg></button>Resume</span>
   </div>
@@ -291,6 +320,25 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night)
     <h2>YOU COMPLETED THE CHRISTMAS WONDERLAND!</h2>
     <div class="rows" id="w2endStats"></div>
     <div class="row2"><button class="fbtn ghost" id="w2endHub" type="button">Keep upgrading</button><button class="fbtn launch" id="w2endAgain" type="button">Ride again</button></div>
+  </div>
+</div>
+
+<div id="atmo"></div>
+<div id="worlds" hidden>
+  <p class="wtitle">Choose a world</p>
+  <div class="glabel" id="glabel1" hidden><b>WORLD 1</b><span>Cocoa Village</span></div>
+  <div class="glabel" id="glabel2" hidden><b>WORLD 2</b><span>FROSTBOUND: CHRISTMAS WONDERLAND</span><em>Locked</em></div>
+  <button class="wnav" id="wPrev" type="button" aria-label="Previous world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="wnav" id="wNext" type="button" aria-label="Next world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="wcard">
+    <p class="wnum" id="wNum">WORLD 1</p>
+    <h2 id="wName">Cocoa Village</h2>
+    <p class="wtheme" id="wTheme"></p>
+    <div class="wprog"><span id="wPct">0% complete</span><div class="wbar"><i id="wBar"></i></div></div>
+    <div class="wstats" id="wStats"></div>
+    <button class="wplay" id="wPlay" type="button">PLAY WORLD</button>
+    <div class="wdots" id="wDots"><i></i><i></i></div>
+    <p class="whint">Swipe or use the arrows to switch worlds</p>
   </div>
 </div>
 
@@ -1653,7 +1701,9 @@ const fadeEl = document.getElementById('fade'), ouchEl = document.getElementById
 const perf = { t: -1, n: 0, sum: 0, level: 0, lastNow: 0 };
 document.getElementById('play').addEventListener('click', () => {
   startAudio();
-  started = true; startEl.hidden = true; muteEl.hidden = false; showMenu();
+  started = true; startEl.hidden = true; muteEl.hidden = false;
+  let lastW = 1; try { lastW = +localStorage.getItem('cocoaSlide.lastWorld') || 1; } catch (e) {}
+  if (lastW === 2 && w2Open()) enterW2(); else showMenu();
   try { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el)?.catch?.(() => {}); } catch (e) {}
   try { navigator.wakeLock?.request('screen').catch(() => {}); } catch (e) {}
   sfxWhee(); perf.t = 0; perf.n = 0; perf.sum = 0;
@@ -1862,7 +1912,7 @@ function showMenu() {
   gridEl.innerHTML = html;
   const total = best.reduce((a, b) => a + b, 0), all3 = best.every(v => v === 3);
   document.getElementById('world2').innerHTML = all3
-    ? `<b>World 2: Frostbound is open!</b>${w2.launches ? ` ${fmt(w2.best)} m best · ${fmt(w2.presents)} presents${w2.done ? ' · complete' : ''}` : ' A frozen Christmas wonderland.'}<button class="fbtn w2go" id="w2enter" type="button">Enter Frostbound</button>`
+    ? `<b>World 2: Frostbound is open!</b>${w2.launches ? ` ${fmt(w2.best)} m best · ${fmt(w2.presents)} presents${w2.done ? ' · complete' : ''}` : ' A frozen Christmas wonderland.'}<button class="fbtn w2go" id="w2enter" type="button">Fly to Frostbound</button>`
     : `World 2: Frostbound opens when every level has 3 stars. <b>${total} / ${LEVELS * 3}</b> stars so far.`;
   menuEl.hidden = false; renderSaveNote();
 }
@@ -1870,7 +1920,9 @@ const resetAsk = document.getElementById('resetAsk'), resetConfirm = document.ge
 resetAsk.addEventListener('click', () => { resetAsk.hidden = true; resetConfirm.hidden = false; document.getElementById('resetNo').focus(); });
 document.getElementById('resetNo').addEventListener('click', () => { resetConfirm.hidden = true; resetAsk.hidden = false; });
 document.getElementById('resetYes').addEventListener('click', () => { best = Array(LEVELS).fill(0); saveBest(); resetConfirm.hidden = true; resetAsk.hidden = false; showMenu(); });
-document.getElementById('world2').addEventListener('click', e => { if (e.target.closest('#w2enter')) { startAudio(); enterW2(); } });
+document.getElementById('world2').addEventListener('click', e => { if (e.target.closest('#w2enter')) openWorlds(1); });
+document.getElementById('toWorlds').addEventListener('click', () => openWorlds(0));
+document.getElementById('pauseWorlds').addEventListener('click', () => openWorlds());
 gridEl.addEventListener('click', e => { const b = e.target.closest('.lv'); if (b && !b.disabled) showIntro(+b.dataset.l); });
 function showIntro(L) {
   current = L; playing = false; hideAll(); clearCover(); hudEl.hidden = true;
@@ -1935,7 +1987,7 @@ function updateSanta(dt) {
 }
 
 function tick(now) {
-  let dt = Math.min(0.05, (now - last) / 1000); last = now; if (paused) dt = 0; time += dt;
+  let dt = Math.min(0.05, (now - last) / 1000); last = now; const rdt = dt; if (paused || travel.freeze) dt = 0; time += dt;
   // keep it smooth on slower tablets: drop resolution, then the glow, if frames are slow
   if (perf.t >= 0 && perf.level < 2) {
     perf.t += dt; if (perf.t > 2) { perf.n++; perf.sum += now - perf.lastNow; }
@@ -1947,6 +1999,7 @@ function tick(now) {
       perf.t = 0; perf.n = 0; perf.sum = 0;
     }
   }
+  if (travelStep(rdt)) { requestAnimationFrame(tick); return; }
   if (world === 2) { w2Tick(dt); requestAnimationFrame(tick); return; }
   // steering
   if (keys.ArrowLeft || keys.a) { targetX = Math.max(-MAXX, targetX - 9 * dt); touched = true; }
@@ -2054,10 +2107,10 @@ function tick(now) {
     if (t >= 1) { fgScene.remove(f.g); flyers.splice(i, 1); if (playing) addPoint(f.value); }
   }
 
+  applyTravelCam();
   renderer.clear();
   if (useComposer) composer.render(); else renderer.render(scene, camera);
-  renderer.clearDepth();
-  renderer.render(fgScene, fgCam);
+  if (travel.state === 'none') { renderer.clearDepth(); renderer.render(fgScene, fgCam); }
   requestAnimationFrame(tick);
 }
 // ================================================================ WORLD 2 · FROSTBOUND
@@ -2677,7 +2730,7 @@ document.getElementById('w2ups').addEventListener('click', e => {
   sparks.burst(car.position.clone().add(new THREE.Vector3(0, 1.2, 0)), 40, ['#8edcf5', '#f8fcff', '#f4d477'], 3);
 });
 document.getElementById('w2launch').addEventListener('click', () => { startAudio(); startAim(); });
-document.getElementById('w2back').addEventListener('click', () => { leaveW2(); showMenu(); });
+document.getElementById('w2back').addEventListener('click', () => openWorlds(1));
 document.getElementById('w2again').addEventListener('click', () => { startAudio(); startAim(); });
 document.getElementById('w2up').addEventListener('click', () => showHub());
 document.getElementById('w2endHub').addEventListener('click', () => showHub());
@@ -2699,12 +2752,12 @@ function launch(power) {
 }
 // pulling the slingshot back
 canvas.addEventListener('pointerdown', e => {
-  if (world !== 2 || paused) return;
+  if (world !== 2 || paused || travel.state !== 'none') return;
   if (run.state === 'aim') { run.pulling = true; run.pullY = e.clientY; canvas.setPointerCapture?.(e.pointerId); }
   else if (run.state === 'run') { canvas.setPointerCapture?.(e.pointerId); run.target = clamp(((e.clientX / innerWidth) * 2 - 1) * 1.25, -1, 1) * MAXX; }
 });
 canvas.addEventListener('pointermove', e => {
-  if (world !== 2 || paused) return;
+  if (world !== 2 || paused || travel.state !== 'none') return;
   if (run.state === 'aim' && run.pulling) { run.pull = clamp((e.clientY - run.pullY) / (innerHeight * 0.3), 0, 1); document.getElementById('w2power').style.width = Math.round(run.pull * 100) + '%'; }
   else if (run.state === 'run' && (e.pointerType !== 'mouse' || e.buttons)) run.target = clamp(((e.clientX / innerWidth) * 2 - 1) * 1.25, -1, 1) * MAXX;
 });
@@ -2882,6 +2935,7 @@ function w2Tick(dt) {
   if (wind) wind.gain.value = 0.03 + (st ? Math.min(0.08, st.v * 0.0015) : 0);
   if (w2Boost) w2Boost.gain.value = st && st.boosting ? 0.14 : 0.0001;
 
+  applyTravelCam();
   renderer.clear();
   if (useComposer) composer.render(); else renderer.render(scene, camera);
 }
@@ -2928,7 +2982,351 @@ function w2Pace(opts = {}) {
   return log;
 }
 
-window.cocoaDebug = { w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); saveW2(); }, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
+// ================================================================ WORLD MAP: miniature planets you fly between
+// Each world is a small living planet built from that world's own scenery pieces. Leaving a world pulls the camera
+// up out of the landscape and into space; choosing a world dives back down through its atmosphere.
+const GR = 10, GAP = 34;                                  // planet radius and spacing
+const space = new THREE.Scene(); space.background = new THREE.Color(0x040817);
+const spaceCam = new THREE.PerspectiveCamera(42, 1, 0.05, 3000);
+space.add(new THREE.HemisphereLight(0xa8b8ff, 0x1a1030, 0.6));
+const sunL = new THREE.DirectionalLight(0xfff1dc, 2.8);
+sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048);
+Object.assign(sunL.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 140 });
+sunL.shadow.bias = -0.0006; sunL.shadow.normalBias = 0.03; sunL.shadow.radius = 3;
+space.add(sunL, sunL.target);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// deep space: stars, soft nebulae and drifting dust
+{
+  const p = [], c = [], r = rng(606);
+  for (let i = 0; i < 3000; i++) {
+    const u = r() * 2 - 1, a = r() * 6.283, s = Math.sqrt(1 - u * u), d = 700 + r() * 200;
+    p.push(Math.cos(a) * s * d, u * d, Math.sin(a) * s * d);
+    const t = r(), b = 0.4 + r() * 0.6; c.push(b * (t < 0.2 ? 1 : 0.85), b * 0.9, b * (t > 0.7 ? 1 : 0.9));
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+  space.add(new THREE.Points(g, new THREE.PointsMaterial({ map: glowTex, size: 5, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+  for (const [x, y, z, s, col] of [[-260, 120, -500, 520, 0x3a2a8a], [320, -80, -560, 600, 0x1a4a8a], [60, 260, -620, 480, 0x5a2a6a], [-120, -220, -520, 420, 0x1a5a7a]]) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: poolTex, color: col, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending }));
+    sp.position.set(x, y, z); sp.scale.setScalar(s); space.add(sp);
+  }
+}
+const dust = (() => {
+  const N = 400, pos = new Float32Array(N * 3), r = rng(8);
+  for (let i = 0; i < N; i++) { pos[i * 3] = -40 + r() * 110; pos[i * 3 + 1] = -25 + r() * 50; pos[i * 3 + 2] = -30 + r() * 60; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const m = new THREE.Points(g, new THREE.PointsMaterial({ map: glowTex, size: 0.18, color: 0xbfd4ff, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+  space.add(m); return m;
+})();
+
+// ---- painting a planet's surface: colour, night lights, shininess and relief share one layout
+const dirFromUV = (u, v) => { const ph = u * Math.PI * 2, th = v * Math.PI; return new THREE.Vector3(-Math.cos(ph) * Math.sin(th), Math.cos(th), Math.sin(ph) * Math.sin(th)); };
+function paintPlanet(theme) {
+  const TW = 2048, TH = 1024, mk = () => { const c = document.createElement('canvas'); c.width = TW; c.height = TH; return c; };
+  const base = mk(), lit = mk(), rough = mk(), bump = mk();
+  const gb = base.getContext('2d'), gl = lit.getContext('2d'), gr = rough.getContext('2d'), gh = bump.getContext('2d');
+  const r = rng(theme === 1 ? 1201 : 2203), w1 = theme === 1;
+  gb.fillStyle = w1 ? '#e2d9e6' : '#f6fbff'; gb.fillRect(0, 0, TW, TH);
+  gl.fillStyle = '#000'; gl.fillRect(0, 0, TW, TH);
+  gr.fillStyle = '#e0e0e0'; gr.fillRect(0, 0, TW, TH);
+  gh.fillStyle = '#404040'; gh.fillRect(0, 0, TW, TH);
+  const blob = (g, u, v, rad, fill, alpha = 1) => {      // a round patch, widened toward the poles so it stays round on the sphere
+    const sx = 1 / Math.max(0.25, Math.sin(v * Math.PI));
+    for (const off of [-1, 0, 1]) { g.save(); g.globalAlpha = alpha; g.translate((u + off) * TW, v * TH); g.scale(sx, 1); g.beginPath(); g.arc(0, 0, rad * TH, 0, 7); g.fillStyle = fill; g.fill(); g.restore(); }
+  };
+  const grad = (g, u, v, rad, stops) => {
+    const sx = 1 / Math.max(0.25, Math.sin(v * Math.PI));
+    for (const off of [-1, 0, 1]) { g.save(); g.translate((u + off) * TW, v * TH); g.scale(sx, 1); const q = g.createRadialGradient(0, 0, 0, 0, 0, rad * TH); stops.forEach(([o, c]) => q.addColorStop(o, c)); g.fillStyle = q; g.fillRect(-rad * TH, -rad * TH, rad * TH * 2, rad * TH * 2); g.restore(); }
+  };
+  // gentle snow shading
+  for (let i = 0; i < 260; i++) blob(gb, r(), 0.1 + r() * 0.8, 0.01 + r() * 0.05, w1 ? (r() < 0.5 ? '#d2c6da' : '#efe8ee') : (r() < 0.5 ? '#dcefff' : '#ffffff'), 0.35);
+  const feat = { forests: [], villages: [], lakes: [], peaks: [], path: [] };
+  const lat = () => 0.22 + r() * 0.56;
+  for (let i = 0; i < 9; i++) {                           // lakes: cocoa in World 1, frozen blue in World 2
+    const u = r(), v = lat(), rad = 0.03 + r() * 0.04; feat.lakes.push([u, v, rad]);
+    grad(gb, u, v, rad * 1.25, w1 ? [[0, '#3c1a0a'], [0.7, '#5a2a12'], [0.85, '#8a5a3a'], [1, 'rgba(226,217,230,0)']] : [[0, '#5ca9d6'], [0.55, '#8edcf5'], [0.82, '#bdebff'], [1, 'rgba(246,251,255,0)']]);
+    blob(gr, u, v, rad, '#141414');
+  }
+  for (let i = 0; i < 26; i++) {                          // mountain ranges
+    const u = r(), v = 0.12 + r() * 0.76, rad = 0.018 + r() * 0.03; feat.peaks.push([u, v, rad]);
+    grad(gb, u, v, rad * 1.6, w1 ? [[0, '#ffffff'], [0.35, '#f1ebe6'], [0.55, '#7a5038'], [0.85, '#5a3a28'], [1, 'rgba(90,58,40,0)']] : [[0, '#ffffff'], [0.4, '#e8f6ff'], [0.65, '#a9cbe2'], [1, 'rgba(169,203,226,0)']]);
+    grad(gh, u, v, rad * 1.6, [[0, '#ffffff'], [1, 'rgba(64,64,64,0)']]);
+  }
+  for (let i = 0; i < 22; i++) {                          // forests
+    const u = r(), v = lat(), rad = 0.03 + r() * 0.05; feat.forests.push([u, v, rad]);
+    for (let k = 0; k < 90; k++) { const a = r() * 6.28, d = Math.sqrt(r()) * rad; blob(gb, u + Math.cos(a) * d / 2, v + Math.sin(a) * d, 0.0035 + r() * 0.003, w1 ? '#1f3a2a' : '#164d37', 0.85); }
+  }
+  for (let i = 0; i < 14; i++) {                          // villages twinkle on the night side
+    const u = r(), v = lat(); feat.villages.push([u, v]);
+    for (let k = 0; k < 26; k++) { const a = r() * 6.28, d = r() * 0.025; blob(gl, u + Math.cos(a) * d / 2, v + Math.sin(a) * d, 0.0018 + r() * 0.0015, w1 ? '#ffc070' : ['#f4d477', '#b83d48', '#8edcf5'][k % 3]); }
+    grad(gl, u, v, 0.03, [[0, w1 ? 'rgba(255,170,80,.35)' : 'rgba(244,212,119,.3)'], [1, 'rgba(0,0,0,0)']]);
+  }
+  // the slide winds around the whole planet
+  for (let k = 0; k <= 600; k++) { const u = k / 600, v = 0.5 + 0.11 * Math.sin(u * Math.PI * 6) + 0.04 * Math.sin(u * Math.PI * 14 + 1); feat.path.push([u, v]); }
+  for (const [g, col, wdt] of [[gb, w1 ? '#5a2a12' : '#8edcf5', 0.007], [gr, '#202020', 0.007]]) {
+    g.strokeStyle = col; g.lineWidth = wdt * TH; g.lineCap = 'round'; g.beginPath();
+    feat.path.forEach(([u, v], i) => { const x = u * TW, y = v * TH; i && Math.abs(u - feat.path[i - 1][0]) < 0.5 ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  }
+  for (let k = 0; k < 600; k += 3) { const [u, v] = feat.path[k]; blob(gl, u, v - 0.006, 0.0016, w1 ? '#ffd49a' : (k % 2 ? '#f4d477' : '#dff6ff')); blob(gl, u, v + 0.006, 0.0016, w1 ? '#ffd49a' : '#dff6ff'); }
+  const tex = c => { const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t; };
+  const map = tex(base); map.colorSpace = THREE.SRGBColorSpace; const lights = tex(lit); lights.colorSpace = THREE.SRGBColorSpace;
+  return { map, lights, rough: tex(rough), bump: tex(bump), feat };
+}
+
+// ---- building a planet from its world's own scenery
+const planets = [];
+function instOn(group, kindName, mats, colors) {           // copy one of the world's scenery kinds onto the planet surface
+  for (const src of kinds[kindName].meshes) {
+    const m = new THREE.InstancedMesh(src.geometry, src.material, mats.length);
+    mats.forEach((mx, i) => { m.setMatrixAt(i, mx); if (src.tint && colors) m.setColorAt(i, colors[i]); });
+    m.castShadow = !src.material.isMeshBasicMaterial && !src.material.transparent; m.receiveShadow = true; group.add(m);
+  }
+}
+function buildPlanet(theme) {
+  const g = new THREE.Group(), w1 = theme === 1, P = paintPlanet(theme), r = rng(theme * 777);
+  const surf = new THREE.Mesh(new THREE.SphereGeometry(GR, 160, 100), new THREE.MeshStandardMaterial({
+    map: P.map, emissiveMap: P.lights, emissive: new THREE.Color(1, 1, 1), emissiveIntensity: w1 ? 1.6 : 1.1, roughnessMap: P.rough, roughness: 1, bumpMap: P.bump, bumpScale: 2, metalness: 0 }));
+  if (w1) surf.material.color.set(0xcdbedb);   // World 1 keeps its night-time mood
+  surf.receiveShadow = true; g.add(surf); g.userData.surf = surf;
+  const dir = (u, v) => dirFromUV(u, v);
+  const onSurf = (d, s, yaw = r() * 6.28, sink = 0.02) => { const q = new THREE.Quaternion().setFromUnitVectors(UP, d); q.multiply(new THREE.Quaternion().setFromAxisAngle(UP, yaw)); return new THREE.Matrix4().compose(d.clone().multiplyScalar(GR - sink), q, new THREE.Vector3(s, s, s)); };
+  const around = (u, v, rad) => { const a = r() * 6.28, d = Math.sqrt(r()) * rad; return dir(u + Math.cos(a) * d / 2 / Math.max(0.3, Math.sin(v * Math.PI)), clamp(v + Math.sin(a) * d, 0.04, 0.96)); };
+  // mountains
+  const mtn = bake([[new THREE.ConeGeometry(1, 1, 9), w1 ? '#5a3a28' : '#a9cbe2', M(0, 0.5)], [new THREE.ConeGeometry(0.46, 0.42, 9), w1 ? SNOW : '#f8fcff', M(0, 0.8)]]);
+  const peaks = new THREE.InstancedMesh(mtn, snowVC, 220); let pn = 0;
+  for (const [u, v, rad] of P.feat.peaks) for (let k = 0; k < 7 && pn < 220; k++) {
+    const s = (0.35 + r() * 0.5) * (1 - k * 0.06), d = around(u, v, rad);
+    peaks.setMatrixAt(pn++, new THREE.Matrix4().compose(d.clone().multiplyScalar(GR - 0.05), new THREE.Quaternion().setFromUnitVectors(UP, d), new THREE.Vector3(s * 0.8, s * 1.3, s * 0.8)));
+  }
+  peaks.count = pn; peaks.castShadow = true; peaks.receiveShadow = true; g.add(peaks);
+  // forests
+  const trees = []; for (const [u, v, rad] of P.feat.forests) for (let k = 0; k < 34; k++) trees.push(onSurf(around(u, v, rad), 0.035 + r() * 0.025));
+  instOn(g, 'tree', trees);
+  // villages
+  const cabins = [], lamps = [], lit = [], extra = [];
+  for (const [u, v] of P.feat.villages) {
+    for (let k = 0; k < 4; k++) cabins.push(onSurf(around(u, v, 0.018), 0.045 + r() * 0.02));
+    for (let k = 0; k < 3; k++) lamps.push(onSurf(around(u, v, 0.022), 0.045));
+    lit.push(onSurf(around(u, v, 0.01), w1 ? 0.06 : 0.12 + r() * 0.06));
+  }
+  instOn(g, 'cabin', cabins); instOn(g, 'lamp', lamps); instOn(g, 'litTree', lit);
+  // the winding slide, with its lights
+  const pts = P.feat.path.filter((_, i) => i % 4 === 0).map(([u, v]) => dir(u, v).multiplyScalar(GR + 0.03));
+  const curve = new THREE.CatmullRomCurve3(pts, true);
+  const slide = new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.12, 8, true), w1 ? new THREE.MeshPhysicalMaterial({ color: 0x5a2a12, roughness: 0.2, clearcoat: 1 }) : new THREE.MeshPhysicalMaterial({ color: 0x8edcf5, roughness: 0.08, clearcoat: 1, emissive: 0x1a4a66 }));
+  slide.castShadow = true; g.add(slide);
+  const bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 4), new THREE.MeshBasicMaterial({ color: w1 ? hdr(0xffd49a, 3) : hdr(0xdff6ff, 3) }), 480);
+  for (let i = 0; i < 240; i++) { const t = i / 240, p = curve.getPointAt(t), tg = curve.getTangentAt(t), side = new THREE.Vector3().crossVectors(tg, p.clone().normalize()).normalize(); for (const s of [-1, 1]) bulbs.setMatrixAt(i * 2 + (s > 0 ? 1 : 0), new THREE.Matrix4().makeTranslation(p.x + side.x * 0.14 * s, p.y + side.y * 0.14 * s, p.z + side.z * 0.14 * s)); }
+  g.add(bulbs);
+  if (w1) {
+    // cocoa lakes shine, candy canes and marshmallow friends along the slide
+    const canes = [], mallows = [];
+    for (const [u, v] of P.feat.villages) for (let k = 0; k < 3; k++) canes.push(onSurf(around(u, v, 0.03), 0.05));
+    instOn(g, 'cane', canes);
+    const mm = new THREE.InstancedMesh(mallowBodyGeo, mallowMat, 60);
+    for (let i = 0; i < 60; i++) { const t = i / 60, p = curve.getPointAt(t), tg = curve.getTangentAt(t), side = new THREE.Vector3().crossVectors(tg, p.clone().normalize()).normalize().multiplyScalar(i % 2 ? 0.32 : -0.32); mm.setMatrixAt(i, onSurf(p.clone().add(side).normalize(), 0.09)); }
+    mm.castShadow = true; g.add(mm); void mallows;
+  } else {
+    // ice peaks, crystals, frozen waterfalls, giant trees, ornaments and reindeer
+    const spires = [], crystals = [], falls = [], orn = [], ornC = [], deer = [], giants = [];
+    for (const [u, v, rad] of P.feat.peaks) { for (let k = 0; k < 3; k++) spires.push(onSurf(around(u, v, rad * 1.4), 0.09 + r() * 0.07)); if (r() < 0.4) falls.push(onSurf(around(u, v, rad * 1.1), 0.045)); }
+    for (const [u, v, rad] of P.feat.lakes) for (let k = 0; k < 4; k++) crystals.push(onSurf(around(u, v, rad * 1.3), 0.09 + r() * 0.06));
+    for (const [u, v] of P.feat.villages) { orn.push(onSurf(around(u, v, 0.025), 0.06)); ornC.push(new THREE.Color([0xb83d48, 0xf4d477, 0x8edcf5, 0xdce5ee][orn.length % 4])); deer.push(onSurf(around(u, v, 0.02), 0.05)); }
+    for (let k = 0; k < 6; k++) giants.push(onSurf(dir(r(), lat01(r)), 0.28));
+    instOn(g, 'spire', spires); instOn(g, 'crystal', crystals); instOn(g, 'fall', falls); instOn(g, 'ornament', orn, ornC); instOn(g, 'reindeer', deer); instOn(g, 'litTree', giants);
+  }
+  // glowing atmosphere: a soft rim on the planet and a halo around it
+  const glowMat = (col, power, inten, side) => new THREE.ShaderMaterial({
+    uniforms: { c: { value: new THREE.Color(col) }, p: { value: power }, k: { value: inten } }, side, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 c; uniform float p; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float d = dot(vN, vV); float f = pow(clamp(1.0 - abs(d), 0.0, 1.0), p); gl_FragColor = vec4(c * f * k, f); }',
+  });
+  const rim = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.012, 64, 40), glowMat(w1 ? 0xffb46a : 0xbdebff, 2.6, w1 ? 1.1 : 1.5, THREE.FrontSide)); g.add(rim);
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.16, 64, 40), new THREE.ShaderMaterial({
+    uniforms: { c: { value: new THREE.Color(w1 ? 0x9a6cff : 0x9fe6ff) }, k: { value: w1 ? 1.0 : 1.4 } }, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 c; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(clamp(dot(vN, vV) + 0.55, 0.0, 1.0), 5.0); gl_FragColor = vec4(c * f * k, f); }',
+  })); g.add(halo);
+  // World 2 has its own little snowfall
+  if (!w1) {
+    const N = 700, pos = new Float32Array(N * 3), rr = rng(4);
+    for (let i = 0; i < N; i++) { const d = dirFromUV(rr(), rr()).multiplyScalar(GR * (1.04 + rr() * 0.45)); pos.set([d.x, d.y, d.z], i * 3); }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const snow = new THREE.Points(sg, new THREE.PointsMaterial({ map: glowTex, size: 0.14, color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false }));
+    g.add(snow); g.userData.snow = snow;
+  }
+  g.rotation.z = 0.32; g.userData.spin = new THREE.Group();
+  const holder = new THREE.Group(); holder.add(g); space.add(holder);
+  return { holder, body: g, theme };
+}
+const lat01 = r => 0.25 + r() * 0.5;
+let planetsBuilt = false;
+function ensurePlanets() {
+  if (planetsBuilt) return; planetsBuilt = true;
+  for (const t of [1, 2]) { const p = buildPlanet(t); p.holder.position.set((t - 1) * GAP, 0, 0); planets.push(p); }
+}
+
+// ---- the world map screen
+const worldsEl = document.getElementById('worlds'), atmoEl = document.getElementById('atmo');
+const glabels = [document.getElementById('glabel1'), document.getElementById('glabel2')];
+const w2Open = () => best.every(v => v === 3);
+const WORLDS = [
+  { num: 'WORLD 1', name: 'Cocoa Village', theme: 'A cozy night ride down a glowing hot chocolate slide, past marshmallow friends and twinkling cabins.', accent: '#ffc070', atmo: 'radial-gradient(circle at 50% 55%, #ffe2b8 0%, #c79060 35%, #3a2350 75%, #120a24 100%)' },
+  { num: 'WORLD 2', name: 'Frostbound: Christmas Wonderland', theme: 'Launch your car from a Christmas slingshot across a frozen wonderland and build it into a Christmas tree car.', accent: '#bdebff', atmo: 'radial-gradient(circle at 50% 55%, #ffffff 0%, #dff6ff 40%, #8edcf5 75%, #3a6f99 100%)' },
+];
+function worldInfo(i) {
+  if (i === 0) {
+    const stars = best.reduce((a, b) => a + b, 0), open = best.filter((_, k) => isOpen(k + 1)).length;
+    return { pct: Math.round(stars / (LEVELS * 3) * 100), rows: [['Stars', `${stars} / ${LEVELS * 3}`], ['Levels open', `${open} / ${LEVELS}`], ['Status', 'Unlocked']], open: true };
+  }
+  if (!w2Open()) { const stars = best.reduce((a, b) => a + b, 0); return { pct: 0, rows: [['Status', 'Locked'], ['To unlock', 'Get 3 stars on every World 1 level'], ['World 1 stars', `${stars} / ${LEVELS * 3}`]], open: false }; }
+  const pct = w2.done ? 100 : Math.round(clamp(w2.best / W2CFG.T, 0, 1) * 100);
+  return { pct, rows: [['Best distance', `${fmt(w2.best)} m`], ['Presents', fmt(w2.presents)], ['Car', STAGE_NAMES[carStage(w2.up)]]], open: true };
+}
+function renderWorldCard() {
+  const i = travel.idx, W_ = WORLDS[i], info = worldInfo(i);
+  document.getElementById('wNum').textContent = W_.num;
+  document.getElementById('wName').textContent = W_.name;
+  document.getElementById('wTheme').textContent = W_.theme;
+  document.getElementById('wPct').textContent = `${info.pct}% complete`;
+  document.getElementById('wBar').style.width = info.pct + '%';
+  document.getElementById('wStats').innerHTML = info.rows.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+  const play = document.getElementById('wPlay'); play.disabled = !info.open; play.textContent = info.open ? 'PLAY WORLD' : 'LOCKED';
+  worldsEl.style.setProperty('--accent', W_.accent);
+  worldsEl.dataset.world = String(i + 1);
+  document.getElementById('wPrev').disabled = i === 0; document.getElementById('wNext').disabled = i === 1;
+  document.querySelectorAll('#wDots i').forEach((d, k) => d.classList.toggle('on', k === i));
+  glabels[1].classList.toggle('locked', !w2Open());
+}
+const travel = { state: 'none', mode: 'world', t: 0, H: 0, idx: 0, camX: 0, drag: 0, dragging: false, x0: 0, target: 1, freeze: false, fogBase: null, wheel: 0 };
+const spaceT = { time: 0 };
+const _tv = new THREE.Vector3(), _sp = new THREE.Vector3(), _sl = new THREE.Vector3();
+function openWorlds(focus) {
+  if (travel.state !== 'none') return;
+  startAudio(); ensurePlanets();
+  travel.idx = focus ?? (world - 1); travel.camX = travel.idx * GAP;
+  for (const el of [menuEl, introEl, doneEl, pauseEl, startEl, w2hub, w2res, w2endEl, w2hud, w2pull, w2boostBtn]) el.hidden = true;
+  hudEl.hidden = true; hint.hidden = true; pauseBtn.hidden = true; paused = false; clearCover();
+  playing = false; run.boostHeld = false; run.pulling = false;
+  travel.state = 'out'; travel.mode = 'world'; travel.t = 0; travel.freeze = true; travel.H = 0;
+  travel.fogBase = { near: scene.fog.near, far: scene.fog.far };
+  sfxWhoosh(true);
+}
+function enterSpace() {
+  composer.passes[0].scene = space; composer.passes[0].camera = spaceCam;
+  bloom.strength = 0.8; bloom.radius = 0.5; bloom.threshold = 0.85; renderer.toneMappingExposure = 1.05;
+  camera.clearViewOffset();
+}
+function exitSpace() { composer.passes[0].scene = scene; composer.passes[0].camera = camera; applyLook(world); }
+function enterWorld(w) {
+  try { localStorage.setItem('cocoaSlide.lastWorld', String(w)); } catch (e) {}
+  if (w === 2) { enterW2(); w2hub.hidden = true; }
+  else { if (world === 2) leaveW2(); else newRide(null); playing = false; hideAll(); clearCover(); hudEl.hidden = true; }
+}
+const spaceDist = () => { const a = innerWidth / innerHeight, t = Math.tan(THREE.MathUtils.degToRad(21)); return Math.max(GR / (0.33 * t), GR / (0.36 * t * a)); };
+function selectCam(i) { const d = spaceDist(); _sp.set(travel.camX, d * 0.11, d); _sl.set(travel.camX, 0.2, 0); void i; }
+function surfaceCam(i, k) {   // k = 0 at the surface, 1 at the map view
+  const c = (i) * GAP;
+  const d = spaceDist(), far = new THREE.Vector3(travel.camX, d * 0.11, d), near = new THREE.Vector3(c, GR * 0.32, GR * 1.03);
+  _sp.lerpVectors(near, far, k); _sl.set(c, 0, 0).lerp(new THREE.Vector3(c, 0.2, 0), k);
+}
+function spaceFrame(rdt) {
+  spaceT.time += rdt;
+  for (const p of planets) { p.body.rotation.y += rdt * 0.07; const s = p.body.userData.snow; if (s) s.rotation.y -= rdt * 0.12; }
+  const surf = planets[0] && planets[0].body.userData.surf; if (surf) surf.material.emissiveIntensity = 1.5 + Math.sin(spaceT.time * 2) * 0.15;
+  dust.rotation.y += rdt * 0.01;
+  spaceCam.position.copy(_sp); spaceCam.lookAt(_sl);
+  { const W_ = innerWidth, H_ = innerHeight; if (spaceCam.aspect !== W_ / H_) { spaceCam.aspect = W_ / H_; } spaceCam.setViewOffset(W_, H_, 0, H_ * (W_ < H_ ? 0.17 : 0.1), W_, H_); }
+  const fc = Math.round(clamp(travel.camX / GAP, 0, 1)) * GAP;
+  sunL.position.set(fc - 34, 24, 30); sunL.target.position.set(fc, 0, 0);
+  // labels under each planet
+  planets.forEach((p, i) => {
+    _tv.set(i * GAP, -GR * 1.25, 0).project(spaceCam);
+    const el = glabels[i], vis = travel.state === 'select' && _tv.z < 1 && Math.abs(_tv.x) < 1.2;
+    el.hidden = !vis; if (vis) el.style.transform = `translate(${(_tv.x * 0.5 + 0.5) * innerWidth}px, ${(-_tv.y * 0.5 + 0.5) * innerHeight}px) translate(-50%, 0)`;
+  });
+  renderer.clear();
+  if (useComposer) composer.render(); else renderer.render(space, spaceCam);
+}
+function travelStep(rdt) {
+  if (travel.state === 'none') return false;
+  travel.t += rdt; const t = travel.t;
+  if (travel.state === 'out') {
+    if (travel.mode === 'world') {                         // rise out of the landscape
+      const k = clamp(t / 1.7, 0, 1); travel.H = 700 * k * k * k;
+      atmoEl.style.opacity = String(smooth01((t - 1.15) / 0.55)); atmoEl.style.background = WORLDS[world - 1].atmo;
+      if (t >= 1.7) { travel.mode = 'space'; travel.H = 0; scene.fog.near = travel.fogBase.near; scene.fog.far = travel.fogBase.far; travel.freeze = false; if (world === 2) run.state = 'hub'; enterSpace(); travel.camX = (world - 1) * GAP; }
+      return false;
+    }
+    const k = smooth01((t - 1.7) / 1.9);                    // the planet shrinks into view
+    surfaceCam(world - 1, 1 - Math.pow(1 - k, 3)); travel.camX += (travel.idx * GAP - travel.camX) * Math.min(1, rdt * 2 * k);
+    atmoEl.style.opacity = String(1 - smooth01((t - 1.7) / 0.7));
+    if (t >= 3.6) { travel.state = 'select'; atmoEl.style.opacity = '0'; renderWorldCard(); worldsEl.hidden = false; }
+    spaceFrame(rdt); return true;
+  }
+  if (travel.state === 'select') {
+    const goal = travel.idx * GAP - travel.drag * 0.045;
+    travel.camX += (goal - travel.camX) * Math.min(1, rdt * 5);
+    selectCam(travel.idx); spaceFrame(rdt); return true;
+  }
+  if (travel.state === 'in') {
+    if (travel.mode === 'space') {                        // dive toward the chosen planet
+      const k = clamp(t / 1.8, 0, 1); surfaceCam(travel.target - 1, 1 - k * k);
+      atmoEl.style.background = WORLDS[travel.target - 1].atmo; atmoEl.style.opacity = String(smooth01((t - 1.25) / 0.55));
+      if (t >= 1.8) {
+        travel.mode = 'world'; exitSpace(); enterWorld(travel.target);
+        travel.fogBase = { near: scene.fog.near, far: scene.fog.far }; travel.H = 700;
+      } else { spaceFrame(rdt); return true; }
+    }
+    const k = smooth01((t - 1.8) / 2.0); travel.H = 700 * Math.pow(1 - k, 3);   // fly down into the world
+    atmoEl.style.opacity = String(1 - smooth01((t - 1.8) / 0.8));
+    if (t >= 3.8) {
+      travel.state = 'none'; travel.H = 0; scene.fog.near = travel.fogBase.near; scene.fog.far = travel.fogBase.far; atmoEl.style.opacity = '0';
+      if (travel.target === 2) showHub(); else showMenu();
+    }
+    return false;
+  }
+  return false;
+}
+function applyTravelCam() {
+  if (!travel.H) return;
+  const H = travel.H;
+  _tv.set(camera.position.x - look.x, 0, camera.position.z - look.z); if (_tv.lengthSq() < 1e-6) _tv.set(0, 0, 1); _tv.normalize();
+  camera.clearViewOffset();
+  camera.position.y += H; camera.position.addScaledVector(_tv, H * 0.45);
+  camera.up.set(0, 1, 0); camera.lookAt(look.x, look.y - H * 0.08, look.z);
+  scene.fog.near = travel.fogBase.near + H * 0.9; scene.fog.far = travel.fogBase.far + H * 3;
+  sky.position.copy(camera.position);
+}
+function playWorld() {
+  if (travel.state !== 'select') return;
+  const i = travel.idx; if (i === 1 && !w2Open()) return;
+  worldsEl.hidden = true; for (const el of glabels) el.hidden = true;
+  travel.state = 'in'; travel.mode = 'space'; travel.t = 0; travel.target = i + 1; sfxWhoosh(false);
+}
+function stepWorld(d) { if (travel.state !== 'select') return; const n = clamp(travel.idx + d, 0, 1); if (n !== travel.idx) { travel.idx = n; renderWorldCard(); sfxGrab(); } }
+document.getElementById('wPrev').addEventListener('click', () => stepWorld(-1));
+document.getElementById('wNext').addEventListener('click', () => stepWorld(1));
+document.getElementById('wPlay').addEventListener('click', playWorld);
+canvas.addEventListener('pointerdown', e => { if (travel.state !== 'select') return; travel.dragging = true; travel.x0 = e.clientX; travel.drag = 0; canvas.setPointerCapture?.(e.pointerId); });
+canvas.addEventListener('pointermove', e => { if (travel.state === 'select' && travel.dragging) travel.drag = e.clientX - travel.x0; });
+const endDrag = () => { if (!travel.dragging) return; travel.dragging = false; const d = travel.drag; travel.camX = travel.idx * GAP - d * 0.045; travel.drag = 0; if (Math.abs(d) > 50) stepWorld(d < 0 ? 1 : -1); };
+canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
+canvas.addEventListener('wheel', e => { if (travel.state !== 'select') return; e.preventDefault(); travel.wheel += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (Math.abs(travel.wheel) > 60) { stepWorld(travel.wheel > 0 ? 1 : -1); travel.wheel = 0; } }, { passive: false });
+addEventListener('keydown', e => {
+  if (travel.state !== 'select') return;
+  if (e.key === 'ArrowLeft') stepWorld(-1); else if (e.key === 'ArrowRight') stepWorld(1); else if (e.key === 'Enter') playWorld();
+});
+function sfxWhoosh(up) {
+  if (!ctx) return; const t = ctx.currentTime;
+  const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2;
+  bp.frequency.setValueAtTime(up ? 300 : 2400, t); bp.frequency.exponentialRampToValueAtTime(up ? 2600 : 260, t + 1.8);
+  const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
+  src.connect(bp).connect(g).connect(sfxBus); src.start(t); src.stop(t + 2);
+  chime(freq(up ? 'G5' : 'C6'), t + 1.4, 0.1, 1.2, sfxBus); chime(freq(up ? 'D6' : 'G6'), t + 1.5, 0.08, 1.2, sfxBus);
+}
+
+window.cocoaDebug = { openWorlds, playWorld, stepWorld, get travel() { return travel; }, w2Pace, enterW2, refreshCar, showHub, startAim, launch, get w2() { return w2; }, set w2(v) { w2 = cleanW2(v); saveW2(); }, get run() { return run; }, course2, W2CFG, scene, get dist() { return dist; }, set dist(v) { dist = v; }, get score() { return score; }, get x() { return playerX; }, get phase() { return phase; }, set phaseT(v) { phaseT = v; }, get END() { return END; }, get plan() { return plan; }, get best() { return best; }, get rideScore() { return rideScore; }, get dsToe() { return dsToe; }, get paused() { return paused; }, planFor(L) { const c = levelCfg(L); return { cfg: c, plan: planItems(c), CH }; }, levels() { return Array.from({ length: LEVELS }, (_, i) => { const c = levelCfg(i + 1), p = planItems(c); return [i + 1, c.chunks * CH / c.speed | 0, p.items.length, p.maxGet, p.goals.join("/"), c.magnet.toFixed(1)]; }); }, santa(t) { if (t) { santa.t = t; santa.g.visible = true; } else santa.next = 0; } };
 newRide(null);
 requestAnimationFrame(tick);
 </script>
