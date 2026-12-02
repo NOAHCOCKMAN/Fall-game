@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2a6c"/><stop offset="0.6" stop-color="#2b1a5a"/><stop offset="1" stop-color="#4a1a3a"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1a4a"/><stop offset="0.7" stop-color="#3a4ab0"/><stop offset="1" stop-color="#8ab0f0"/></linearGradient>
+    <radialGradient id="glass" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="0.7" stop-color="#bfe6ff" stop-opacity=".06"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".35"/></radialGradient>
+    <linearGradient id="choc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a4a22"/><stop offset="1" stop-color="#4a2210"/></linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0243a"/><stop offset="1" stop-color="#7a1020"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8860b"/><stop offset="0.5" stop-color="#ffe08a"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+    <linearGradient id="mug" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8344a"/><stop offset="0.6" stop-color="#ff6a7a"/><stop offset="1" stop-color="#b81830"/></linearGradient>
+    <clipPath id="globe"><circle cx="512" cy="440" r="318"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <g fill="#fff" opacity=".8"><circle cx="110" cy="140" r="5"/><circle cx="900" cy="120" r="6"/><circle cx="860" cy="300" r="4"/><circle cx="150" cy="380" r="4"/><circle cx="930" cy="560" r="5"/><circle cx="80" cy="620" r="5"/><circle cx="240" cy="90" r="3"/><circle cx="760" cy="70" r="3"/></g>
+  <circle cx="512" cy="460" r="430" fill="url(#glow)"/>
+  <!-- inside the globe -->
+  <g clip-path="url(#globe)">
+    <rect x="150" y="100" width="724" height="700" fill="url(#sky)"/>
+    <g fill="#fff"><circle cx="330" cy="220" r="4"/><circle cx="600" cy="190" r="5"/><circle cx="700" cy="270" r="3"/><circle cx="420" cy="300" r="3"/><circle cx="560" cy="330" r="2.5"/></g>
+    <circle cx="660" cy="250" r="44" fill="#fff8e0"/><circle cx="678" cy="238" r="40" fill="#1c2a6c" opacity=".0"/>
+    <!-- snowy hills -->
+    <path d="M150 560 C 280 430, 420 420, 520 480 S 760 470, 874 520 L 874 800 L 150 800 Z" fill="#e8eefc"/>
+    <path d="M150 640 C 300 560, 460 600, 600 620 S 800 600, 874 640 L 874 800 L 150 800 Z" fill="#ffffff"/>
+    <!-- trees -->
+    <g fill="#1f5a3a"><path d="M280 540 l38 -100 l38 100 z"/><path d="M290 500 l28 -80 l28 80 z"/><path d="M720 520 l30 -84 l30 84 z"/></g>
+    <g fill="#ffd27a"><circle cx="318" cy="436" r="9"/></g>
+    <g><circle cx="302" cy="510" r="6" fill="#ff4d5e"/><circle cx="330" cy="490" r="6" fill="#ffd27a"/><circle cx="316" cy="470" r="6" fill="#5ad1ff"/><circle cx="740" cy="490" r="5" fill="#ff4d5e"/><circle cx="756" cy="470" r="5" fill="#ffd27a"/></g>
+    <!-- cabin -->
+    <g transform="translate(560 452)"><rect x="0" y="28" width="96" height="62" fill="#8a5a36"/><path d="M-12 32 L48 -14 L108 32 Z" fill="#ffffff"/><rect x="34" y="44" width="28" height="26" fill="#ffd27a"/><rect x="70" y="-6" width="14" height="26" fill="#6a3a2a"/></g>
+    <!-- the hot cocoa slide winding down the hill -->
+    <path d="M400 470 C 520 520, 330 560, 450 610 S 640 640, 560 720 S 420 780, 470 830" fill="none" stroke="#f8fbff" stroke-width="70" stroke-linecap="round"/>
+    <path d="M400 470 C 520 520, 330 560, 450 610 S 640 640, 560 720 S 420 780, 470 830" fill="none" stroke="url(#choc)" stroke-width="48" stroke-linecap="round"/>
+    <path d="M400 470 C 520 520, 330 560, 450 610 S 640 640, 560 720 S 420 780, 470 830" fill="none" stroke="#c88a5a" stroke-width="8" stroke-linecap="round" opacity=".6" transform="translate(-8 -6)"/>
+    <g fill="#ffd27a"><circle cx="430" cy="474" r="7"/><circle cx="468" cy="540" r="7"/><circle cx="400" cy="580" r="7"/><circle cx="520" cy="625" r="7"/><circle cx="600" cy="690" r="7"/><circle cx="520" cy="760" r="7"/></g>
+    <!-- snow falling inside -->
+    <g fill="#fff"><circle cx="250" cy="300" r="7"/><circle cx="360" cy="380" r="5"/><circle cx="470" cy="250" r="6"/><circle cx="780" cy="380" r="7"/><circle cx="640" cy="390" r="5"/><circle cx="220" cy="460" r="6"/><circle cx="800" cy="200" r="5"/><circle cx="540" cy="410" r="4"/></g>
+  </g>
+  <!-- the glass -->
+  <circle cx="512" cy="440" r="318" fill="url(#glass)"/>
+  <circle cx="512" cy="440" r="318" fill="none" stroke="#dff2ff" stroke-width="10" opacity=".7"/>
+  <path d="M300 250 A 260 260 0 0 1 470 160" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+  <circle cx="290" cy="300" r="12" fill="#fff" opacity=".6"/>
+  <!-- the base -->
+  <path d="M250 730 Q512 800 774 730 L820 880 Q512 950 204 880 Z" fill="url(#base)"/>
+  <path d="M232 790 Q512 860 792 790 L800 818 Q512 888 224 818 Z" fill="url(#gold)"/>
+  <ellipse cx="512" cy="735" rx="262" ry="34" fill="#5a0e18" opacity=".55"/>
+  <!-- a mug of cocoa in front -->
+  <g transform="translate(640 700)">
+    <path d="M0 40 L20 210 Q90 236 160 210 L180 40 Z" fill="url(#mug)"/>
+    <path d="M178 80 C 250 80, 250 180, 168 176" fill="none" stroke="#c81830" stroke-width="26" stroke-linecap="round"/>
+    <ellipse cx="90" cy="40" rx="90" ry="26" fill="#5a2a12"/>
+    <rect x="40" y="10" width="40" height="36" rx="10" fill="#fff" transform="rotate(-12 60 28)"/>
+    <rect x="92" y="6" width="40" height="36" rx="10" fill="#fff6ec" transform="rotate(10 112 24)"/>
+    <path d="M20 120 Q90 140 160 120" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="18 14" opacity=".9"/>
+    <path d="M60 -10 C 40 -50, 90 -60, 70 -100" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+    <path d="M110 -14 C 90 -54, 140 -64, 120 -104" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".45"/>
+  </g>
+</svg>
