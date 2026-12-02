@@ -224,8 +224,23 @@ function buildWorld(scene, ctx, A) {
   sign(-60, 28.6, (g) => { g.fillStyle = '#fff'; g.fillRect(20, 20, 120, 130); g.strokeStyle = '#111'; g.lineWidth = 4; g.strokeRect(24, 24, 112, 122); g.fillStyle = '#111'; g.textAlign = 'center'; g.font = '20px system-ui'; g.fillText('SPEED', 80, 52); g.fillText('LIMIT', 80, 74); g.font = 'bold 52px system-ui'; g.fillText('45', 80, 126); }, 0.85, 0.9);
   sign(-72, 45.6, (g) => { g.fillStyle = '#1f5a30'; g.fillRect(0, 30, 160, 100); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = 'bold 22px system-ui'; g.fillText('NC-150', 80, 68); g.font = '19px system-ui'; g.fillText('bp · gas →', 80, 104); }, 1.2, 1.2, Math.PI);
   sign(56, -34, (g) => { g.fillStyle = '#1f4432'; g.fillRect(0, 30, 160, 100); g.fillStyle = '#f6efe0'; g.textAlign = 'center'; g.font = 'bold 20px Georgia'; g.fillText('Harris Teeter', 80, 72); g.font = '18px system-ui'; g.fillText('↑ just ahead', 80, 102); }, 1.25, 1.25);
+  function lobedGeo(seed) {
+    const parts = [];
+    const lobes = [[0, 0, 0, 1], [0.62, -0.14, 0.18, 0.72], [-0.55, -0.1, -0.3, 0.66], [0.1, 0.52, -0.35, 0.6], [-0.2, -0.3, 0.55, 0.58]];
+    for (const [lx, ly, lz, lr] of lobes) { const g2 = new THREE.SphereGeometry(lr, 9, 7); g2.translate(lx, ly, lz); parts.push(g2); }
+    const g3 = THREE_mergeGeometries(parts, false); parts.forEach(x => x.dispose());
+    const pos = g3.attributes.position; let sd = seed;
+    const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647 - 0.5;
+    for (let i = 0; i < pos.count; i++) pos.setXYZ(i, pos.getX(i) + rnd() * 0.17, pos.getY(i) + rnd() * 0.17, pos.getZ(i) + rnd() * 0.17);
+    g3.computeVertexNormals(); return g3;
+  }
+  const LOBED = lobedGeo(11);
+  const PINE = (() => { const a = new THREE.ConeGeometry(1.0, 1.7, 9); a.translate(0, 0.55, 0); const b2 = new THREE.ConeGeometry(0.74, 1.4, 9); b2.translate(0, 1.5, 0); const c2 = new THREE.ConeGeometry(0.46, 1.1, 9); c2.translate(0, 2.35, 0); const m2 = THREE_mergeGeometries([a, b2, c2], false); [a, b2, c2].forEach(x => x.dispose()); return m2; })();
   // street trees with trunks you can't drive through, set WELL back from every curb
-  { const leafColsT = [0xd9622b, 0xe8a23a, 0xb83a26, 0xe3c14b]; for (let x = -170; x <= 215; x += 26) { for (const sz of [25.2, 47.6]) { if (sz < 40 && x > -186 && x < -76) continue; if (sz > 40 && x > 60 && x < 146) continue; if (x > 27 && x < 57) continue; C(W, 0.14, 0.2, 2.6, M(0x4a3628, 0.9), x, GY, sz, 7); const lv = S(W, 1.5, M(leafColsT[(Math.random() * 4) | 0], 0.9), x, GY + 3.4, sz, 10, 8); lv.scale.y = 1.25; COL(x - 0.25, GY, sz - 0.25, x + 0.25, GY + 2, sz + 0.25); } } }
+  { const leafColsT = [0xd9622b, 0xe8a23a, 0xb83a26, 0xe3c14b]; for (let x = -170; x <= 215; x += 26) { for (const sz of [25.2, 47.6]) { if (sz < 40 && x > -186 && x < -76) continue; if (sz > 40 && x > 60 && x < 146) continue; if (x > 27 && x < 57) continue; C(W, 0.11, 0.22, 2.7, M(0x4a3628, 0.95), x, GY, sz, 7);
+    for (const br of [[0.5, 0.4], [-0.45, -0.3]]) { const bb = C(W, 0.05, 0.08, 1.1, M(0x4a3628, 0.95), x + br[0] * 0.4, GY + 2.3, sz + br[1] * 0.3, 6); bb.rotation.z = -br[0] * 1.1; bb.rotation.x = br[1] * 0.9; }
+    const lv = new THREE.Mesh(LOBED, M(leafColsT[(Math.random() * 4) | 0], 0.92)); lv.position.set(x, GY + 3.6, sz); const scl = 1.35 + Math.random() * 0.4; lv.scale.set(scl, scl * 0.95, scl); lv.rotation.y = Math.random() * TAU; W.add(lv);
+    COL(x - 0.25, GY, sz - 0.25, x + 0.25, GY + 2, sz + 0.25); } } }
 
   // ================= Harris Teeter plaza (next door) =================
   const HT = { x0: -118, x1: -72, z0: -34, z1: -58 };
@@ -539,7 +554,7 @@ function buildWorld(scene, ctx, A) {
     const tom = makePerson({ shirt: 0xd93a35, pants: 0x6b5a3a, skin: 0xe2b08a, hair: 0x8a6a3a, hat: 0xd93a35 });
     tom.g.position.set(-148.5, GY + 0.06, -13.4); W.add(tom.g);
     ctx.tick(tom.g, (dt, t) => animPerson(tom, dt, t, 0));
-    makeTalker(ctx, tom, { name: 'Tom', task: 'garage', firstLine: 'Welcome to TREX Lawn Care! You the fella from Avalon with the red Corolla?', lines: ['Leaf season. We\'re slammed.', 'That zero-turn? Eleven minutes, your whole complex. I\'m telling you.', 'Mums are five bucks. Wives love mums. Trust me.', 'Crew\'s out back loading the trailer if you need \'em.'] });
+    makeTalker(ctx, tom, { name: 'Tom', task: 'garage', firstLine: 'Welcome to TREX Lawn Care! Demo zero-turn\'s by the lawn out west — mow a stripe, I\'ll pay you for it.', lines: ['Leaf season. We\'re slammed.', 'Two bucks a stripe on the demo lawn. Best job in Mooresville.', 'Mums are five bucks. Wives love mums. Trust me.', 'Crew\'s in the yard loading the trailer if you need \'em.'] });
     const svcHit = B(L_, 2.8, 1.2, 1.2, new THREE.MeshBasicMaterial({ visible: false }), -148.5, GY + 0.06, -12.1);
     ctx.interact(svcHit, { cook: true, reach: 3.4, label: () => 'Book a fall cleanup 🍂 · $15', action: () => { if (!ctx.spend(15, 'fall cleanup')) return; ctx.need('fun', 0.12); queueReply('Lilah', ['Wait, the balcony planters look AMAZING. Did you do that??'], 3); ctx.msg('🍂 The crew will swing by Avalon tomorrow. Balcony\'s covered.'); } });
     // the yard: work trailer with mowers, mulch pallets, sod, the crew's pickup
@@ -583,6 +598,52 @@ function buildWorld(scene, ctx, A) {
       jm.rotation.y = jesse.g.rotation.y;
     });
     makeTalker(ctx, jesse, { name: 'Jesse', firstLine: 'CAN\'T HEAR YA — MOWER!', lines: ['One more pass and this strip\'s done.', 'Fall grass is the best grass, man.'] });
+    // ---- the demo lawn: shaggy grass you get PAID to mow (on the demo zero-turn) ----
+    {
+      const LAWN = [-208, 2, -184, 30]; A.mowLawn = LAWN;
+      const shag = M(0x6d8a46, 0.98); plane(W, LAWN[2] - LAWN[0], LAWN[3] - LAWN[1], shag, (LAWN[0] + LAWN[2]) / 2, GY + 0.012, (LAWN[1] + LAWN[3]) / 2, -Math.PI / 2);
+      // tufts: one per mow-cell, zeroed out when that cell is mowed
+      const CELL = 1.5, NX = Math.floor((LAWN[2] - LAWN[0]) / CELL), NZ = Math.floor((LAWN[3] - LAWN[1]) / CELL);
+      const tuftG = new THREE.ConeGeometry(0.34, 0.5, 5); tuftG.translate(0, 0.25, 0);
+      const tufts = new THREE.InstancedMesh(tuftG, M(0x5d7a3c, 0.95), NX * NZ);
+      const d2 = new THREE.Object3D(); const tuftIdx = {};
+      let ti = 0;
+      for (let gx = 0; gx < NX; gx++) for (let gz = 0; gz < NZ; gz++) {
+        const wx = LAWN[0] + (gx + 0.5) * CELL + rand(-0.35, 0.35), wz = LAWN[1] + (gz + 0.5) * CELL + rand(-0.35, 0.35);
+        d2.position.set(wx, GY, wz); d2.scale.set(rand(0.8, 1.3), rand(0.8, 1.4), rand(0.8, 1.3)); d2.rotation.y = rand(0, TAU); d2.updateMatrix();
+        tufts.setMatrixAt(ti, d2.matrix); tuftIdx[gx + '|' + gz] = ti; ti++;
+      }
+      W.add(tufts); markDyn(tufts); noRay(tufts);
+      // mown stripes: one instanced mesh, written as you drive
+      const stripeG = new THREE.PlaneGeometry(1.1, 1.8); stripeG.rotateX(-Math.PI / 2);
+      const stripes = new THREE.InstancedMesh(stripeG, M(0x8fb05c, 0.95), 600); stripes.count = 0;
+      W.add(stripes); markDyn(stripes); noRay(stripes);
+      let sIdx = 0; const zeroM = new THREE.Matrix4().makeScale(0, 0, 0);
+      A.mowCells = new Set();
+      A.mowAt = (x, z, yaw) => { // returns true when this spot is freshly mowed
+        if (x < LAWN[0] || x > LAWN[2] || z < LAWN[1] || z > LAWN[3]) return false;
+        const gx = Math.floor((x - LAWN[0]) / CELL), gz = Math.floor((z - LAWN[1]) / CELL), key = gx + '|' + gz;
+        if (A.mowCells.has(key)) return false;
+        A.mowCells.add(key);
+        const t = tuftIdx[key]; if (t !== undefined) { tufts.setMatrixAt(t, zeroM); tufts.instanceMatrix.needsUpdate = true; }
+        d2.position.set(x, GY + 0.025, z); d2.rotation.set(0, yaw, 0); d2.scale.set(1, 1, 1); d2.updateMatrix();
+        stripes.setMatrixAt(sIdx % 600, d2.matrix); sIdx++; stripes.count = Math.min(600, sIdx); stripes.instanceMatrix.needsUpdate = true;
+        return true;
+      };
+      // sign by the lawn
+      sign(-186, 29, (g) => { g.fillStyle = '#f6f3ea'; g.fillRect(0, 24, 160, 116); g.strokeStyle = '#b22620'; g.lineWidth = 5; g.strokeRect(4, 28, 152, 108); g.fillStyle = '#b22620'; g.textAlign = 'center'; g.font = '900 30px system-ui'; g.fillText('DEMO', 80, 66); g.fillText('LAWN', 80, 100); g.fillStyle = '#231f1c'; g.font = '700 15px system-ui'; g.fillText('mow it · get paid', 80, 126); }, 1.05, 1.05);
+      // the rideable demo zero-turn, parked by the lawn
+      const dz = G(W, -181, GY, 18, 1.2); markDyn(dz);
+      B(dz, 1.3, 0.3, 1.5, M(0xe07a3f, 0.5), 0, 0.25, 0); B(dz, 0.7, 0.5, 0.7, M(0x1a1a1a, 0.6), 0, 0.55, 0.25); B(dz, 0.6, 0.6, 0.1, M(0xc9542a, 0.5), 0, 0.75, 0.62);
+      B(dz, 1.6, 0.14, 0.95, M(0x2a2d31, 0.6), 0, 0.12, -0.55); // the deck, out front under your feet
+      const dzWheels = [];
+      for (const sd of [-1, 1]) { B(dz, 0.07, 0.6, 0.07, M(0x222, 0.5), sd * 0.22, 0.8, 0.1).rotation.x = -0.25; const w = C(dz, 0.3, 0.3, 0.22, M(0x15181a, 0.8), sd * 0.6, 0.3, 0.45, 12); w.rotation.z = Math.PI / 2; dzWheels.push(w); const w2 = C(dz, 0.16, 0.16, 0.16, M(0x15181a, 0.8), sd * 0.62, 0.16, -1.0, 10); w2.rotation.z = Math.PI / 2; dzWheels.push(w2); }
+      const dzT = gsT.clone(); dzT.needsUpdate = true; plane(dz, 0.9, 0.24, M(0xffffff, 0.7, 0, { map: dzT }), 0, 0.45, -0.72, 0, Math.PI);
+      A.mower = { g: dz, wheels: dzWheels, steer: null, seat: V3(0, 1.3, 0.22), exitSide: V3(-1.3, 0, 0), radius: 0.95,
+        st: { sp: 0, yaw: 1.2, fuel: 1, radio: null, snd: null, lights: [], kind: 'mower', driving: false } };
+      ctx.interact(dz, { reach: 3.2, cook: true, label: () => A.mower.st.driving ? '' : 'Hop on the demo zero-turn 🛞', action: () => ctx.enterCar && ctx.enterCar(A.mower) });
+    }
+
     // ---- the mascot: a 20-foot TREX Lawn Care dinosaur statue out front ----
     {
       const ST = G(W, -146.5, GY, 24.5, 0.35); markDyn(ST); // facing the highway
@@ -639,28 +700,42 @@ function buildWorld(scene, ctx, A) {
     for (let i = 0; i < 5; i++) plane(W, 12, 2.0, M(i % 2 ? 0x8fae6a : 0x7c9a58, 0.95), -191, GY + 0.015, 10 + i * 2.05, -Math.PI / 2);
   }
 
-  // autumn woods (instanced), provably clear of every road, lot and parcel
+  // autumn woods (instanced): merged multi-lobe canopies with jittered vertices, plus pines
   {
     const leafCols = [0xd9622b, 0xe8a23a, 0xb83a26, 0xe3c14b, 0x8f5a2a, 0x6f8a3e, 0xc94f1f, 0xf0b54a];
     const NO = [[-40, -37, 46, 22], [26, -14, 57, 40], [-204, 24, 228, 48], [28, -120, 108, -34], [-140, 40, -76, 125], [40, -96, 58, 40], [60, 48, 100, 88], [106, 48, 146, 90], [-60, -2, -34, 16], [-56, -30, -32, -12], [-24, -58, 4, -38]];
     const clearOf = (x, z) => !RD.some(q => x > q.r[0] - 5 && x < q.r[2] + 5 && z > q.r[1] - 5 && z < q.r[3] + 5) && !NO.some(r => x > r[0] && x < r[2] && z > r[1] && z < r[3]);
     A.treeClear = clearOf;
-    const N = 420, sg = new THREE.IcosahedronGeometry(1, 1), im = new THREE.InstancedMesh(sg, M(0xffffff, 0.9), N);
-    const tg = new THREE.CylinderGeometry(0.15, 0.25, 1, 6), tm = new THREE.InstancedMesh(tg, M(0x4a3628, 0.9), N);
-    const d = new THREE.Object3D(), c = new THREE.Color(); let k = 0, guard = 0;
+    const N = 300, NP = 150;
+    const im = new THREE.InstancedMesh(LOBED, M(0xffffff, 0.92), N);
+    const ip = new THREE.InstancedMesh(PINE, M(0xffffff, 0.9), NP);
+    const tg = new THREE.CylinderGeometry(0.13, 0.3, 1, 7), tm = new THREE.InstancedMesh(tg, M(0x4a3628, 0.95), N + NP);
+    const d = new THREE.Object3D(), c = new THREE.Color(); let k = 0, kp = 0, guard = 0;
+    const pineCols = [0x2f5a3a, 0x3a6b42, 0x27492f, 0x45704a];
     A.treeSpots = [];
-    while (k < N && guard++ < 9000) {
+    while (k + kp < N + NP && guard++ < 12000) {
       const x = rand(-230, 250), z = rand(-230, 180);
       if (!clearOf(x, z)) continue;
-      const sc = rand(1.6, 3.2), h = rand(5, 10);
-      d.position.set(x, GY + h, z); d.scale.set(sc, sc * 1.3, sc); d.rotation.set(Math.random(), Math.random(), 0); d.updateMatrix(); im.setMatrixAt(k, d.matrix); im.setColorAt(k, c.set(leafCols[(Math.random() * leafCols.length) | 0]).offsetHSL(0, 0, rand(-0.05, 0.05)));
-      d.position.set(x, GY + h / 2, z); d.scale.set(1, h, 1); d.rotation.set(0, 0, 0); d.updateMatrix(); tm.setMatrixAt(k, d.matrix); A.treeSpots.push([x, z]); k++;
+      const pine = kp < NP && (k >= N || Math.random() < 0.36);
+      if (pine) {
+        const sc = rand(1.4, 2.4), h = rand(1.2, 2.6);
+        d.position.set(x, GY + h, z); d.scale.set(sc, sc * rand(1.15, 1.5), sc); d.rotation.set(0, Math.random() * TAU, 0); d.updateMatrix(); ip.setMatrixAt(kp, d.matrix);
+        ip.setColorAt(kp, c.set(pineCols[(Math.random() * 4) | 0]).offsetHSL(0, 0, rand(-0.04, 0.04)));
+        d.position.set(x, GY + h / 2 + 0.2, z); d.scale.set(0.9, h + 0.5, 0.9); d.rotation.set(0, 0, 0); d.updateMatrix(); tm.setMatrixAt(N + kp, d.matrix); kp++;
+      } else {
+        const sc = rand(1.7, 3.4), h = rand(4.5, 9);
+        d.position.set(x, GY + h, z); d.scale.set(sc, sc * rand(0.9, 1.15), sc); d.rotation.set(rand(-0.12, 0.12), Math.random() * TAU, rand(-0.12, 0.12)); d.updateMatrix(); im.setMatrixAt(k, d.matrix);
+        im.setColorAt(k, c.set(leafCols[(Math.random() * leafCols.length) | 0]).offsetHSL(rand(-0.015, 0.015), 0, rand(-0.06, 0.06)));
+        d.position.set(x, GY + h / 2, z); d.scale.set(1.1, h, 1.1); d.rotation.set(0, 0, rand(-0.05, 0.05)); d.updateMatrix(); tm.setMatrixAt(k, d.matrix); k++;
+      }
+      A.treeSpots.push([x, z]);
     }
-    W.add(im); W.add(tm);
+    im.count = k; ip.count = kp;
+    W.add(im); W.add(ip); W.add(tm);
   }
 
   // ================= your red Corolla =================
-  const car = { st: { sp: 0, yaw: Math.PI, fuel: 0.55, radio: null, snd: null, lights: [] } };
+  const car = { seat: V3(-0.42, 1.14, -0.12), exitSide: V3(-1.6, 0, 0), radius: 1.12, st: { sp: 0, yaw: Math.PI, fuel: 0.55, radio: null, snd: null, lights: [], kind: 'car' } };
   {
     const g = G(W, 12.5, GY, -7.2, Math.PI); markDyn(g); car.g = g;
     const red = M(0xc8102e, 0.25, 0.55), dark = M(0x1a1d21, 0.3, 0.4), glass = M(0x2a3640, 0.08, 0.6, { transparent: true, opacity: 0.85 });

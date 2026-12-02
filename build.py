@@ -14,6 +14,14 @@ open(os.path.join(root, 'dist/artifact.html'), 'w').write(frag)
 head_end = frag.index('</style>') + len('</style>')
 full = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">\n'
+        '<link rel="manifest" href="manifest.webmanifest">\n'
+        '<link rel="apple-touch-icon" href="icons/icon-180.png">\n'
+        '<link rel="icon" type="image/png" href="icons/icon-192.png">\n'
+        '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+        '<meta name="mobile-web-app-capable" content="yes">\n'
+        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
+        '<meta name="apple-mobile-web-app-title" content="Fall Apt">\n'
+        '<meta name="theme-color" content="#c4561e">\n'
         + frag[:head_end] + '\n</head>\n<body>\n' + frag[head_end:] + '\n</body>\n</html>\n')
 open(os.path.join(root, 'index.html'), 'w').write(full)
 print('built', len(full) // 1024, 'KB')

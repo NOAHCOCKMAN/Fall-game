@@ -688,84 +688,104 @@ function slidePz(i) {
 
 // ---- driving the Corolla ----
 const CAR_R = 1.12; const driveSet = new Set();
-function carHit(x, z) {
+function carHit(x, z, R2) {
+  const CR = R2 || CAR_R;
   const y0 = A.GY + 0.28, y1 = A.GY + 1.25;
   for (const c of STATIC) {
     const b = c.box; if (!b || b.isEmpty() || b.max.y <= y0 || b.min.y >= y1) continue;
     const qx = clamp(x, b.min.x, b.max.x), qz = clamp(z, b.min.z, b.max.z);
-    if ((x - qx) ** 2 + (z - qz) ** 2 < CAR_R * CAR_R) return true;
+    if ((x - qx) ** 2 + (z - qz) ** 2 < CR * CR) return true;
   }
   return false;
 }
-function enterCar() {
-  const car = A.car; if (!car || P.drive || P.action) return;
+function enterCar(v) {
+  const car = v || A.car; if (!car || P.drive || P.action) return;
   if (held) dropHeld();
   P.drive = { car }; P.sit = null; P.yaw = car.g.rotation.y; P.pitch = -0.04;
   driveSet.clear(); car.g.traverse(o => driveSet.add(o)); car.st.driving = true;
-  car.st.snd = Sfx.loop('hum', () => car.g.position, 0.06);
+  car.st.snd = Sfx.loop(car.st.kind === 'mower' ? 'fan' : 'hum', () => car.g.position, car.st.kind === 'mower' ? 0.14 : 0.06);
   document.body.classList.add('driving');
   if (isTouch) { $('#tUse').textContent = 'Exit'; $('#tUseHeld').textContent = 'Horn'; $('#tGrab').textContent = 'Radio'; }
   $('#driveHud').hidden = false;
-  toast(isTouch ? '🚗 Stick: drive & steer · Exit when stopped' : '🚗 W/S gas & reverse · A/D steer · left-click horn · right-click radio · E to get out');
-  completeTask('drive'); Sfx.door(false);
+  if (car.st.kind === 'mower') toast(isTouch ? '🛞 Stick to mow · fresh grass pays $2 a stripe · Exit when stopped' : '🛞 W/S & A/D to mow — fresh grass on the demo lawn pays $2 a stripe. E hops off.');
+  else { toast(isTouch ? '🚗 Stick: drive & steer · Exit when stopped' : '🚗 W/S gas & reverse · A/D steer · left-click horn · right-click radio · E to get out'); completeTask('drive'); }
+  Sfx.door(false);
 }
-function exitCar() {
+function exitCar(force) {
   const car = P.drive && P.drive.car; if (!car) return;
-  if (Math.abs(car.st.sp) > 2) return toast('Slow down to get out.');
+  if (!force && Math.abs(car.st.sp) > 2) return toast('Slow down to get out.');
   car.st.sp = 0; car.st.snd && car.st.snd.stop(); car.st.snd = null;
   if (car.st.radio) { car.st.radio.stop(); car.st.radio = null; }
   P.drive = null; driveSet.clear(); car.st.driving = false; document.body.classList.remove('driving');
   if (isTouch) { $('#tUse').textContent = 'Use'; $('#tUseHeld').textContent = 'Eat / Hit'; $('#tGrab').textContent = 'Grab / Drop'; }
   $('#driveHud').hidden = true;
-  const g = car.g, side = _fwd.set(-1.6, 0, 0).applyAxisAngle(V3(0, 1, 0), g.rotation.y);
+  const g = car.g, exS = car.exitSide || _exDef, side = _fwd.copy(exS).applyAxisAngle(V3(0, 1, 0), g.rotation.y);
   let ex = g.position.x + side.x, ez = g.position.z + side.z;
-  if (carHit(ex, ez)) { ex = g.position.x - side.x; ez = g.position.z - side.z; }
+  if (carHit(ex, ez, car.radius)) { ex = g.position.x - side.x; ez = g.position.z - side.z; }
   P.pos.set(ex, A.groundAt(ex, ez, A.GY + 1), ez); P.vy = 0; Sfx.door(true);
 }
 function carHorn() { Sfx.tone(392, 0.45, 'square', 0.18); Sfx.tone(494, 0.45, 'square', 0.14); completeTask('horn'); }
 function carRadio() {
   const car = P.drive && P.drive.car; if (!car) return;
+  if (car.st.kind === 'mower') return carHorn();
   if (car.st.radio) { car.st.radio.stop(); car.st.radio = null; toast('📻 Radio off.'); }
   else { car.st.radio = Sfx.music(() => car.g.position, 0); toast('📻 Lo-fi on the radio.'); completeTask('music'); }
 }
-const _fwd = V3();
+const _fwd = V3(); const _exDef = V3(-1.6, 0, 0);
 let fuelWarned = false, lastHudTxt = '';
 function updateCar(dt) {
   const car = P.drive.car, st = car.st, g = car.g;
   let th = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y;
   let steer = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + joy.x;
   if (uiOpen() || P.action) { th = 0; steer = 0; }
+  const mow = st.kind === 'mower';
   const area = A.areaAt(g.position.x, g.position.z, A.GY);
   const onRoad = area && area.id !== 'outside';
-  const maxF = st.fuel <= 0 ? 2.2 : onRoad ? 16 : 6.5;
-  const target = th > 0 ? th * maxF : th * 5;
-  st.sp += clamp(target - st.sp, -1, 1) * (th !== 0 ? 9 : 4.5) * dt;
+  const maxF = mow ? 4.6 : st.fuel <= 0 ? 2.2 : onRoad ? 16 : 6.5;
+  const target = th > 0 ? th * maxF : th * (mow ? 2.6 : 5);
+  st.sp += clamp(target - st.sp, -1, 1) * (th !== 0 ? (mow ? 6 : 9) : 4.5) * dt;
   if (th === 0 && Math.abs(st.sp) < 0.25) st.sp = 0;
   if (keys.Space) st.sp *= Math.max(0, 1 - 3.5 * dt);
   const dir = Math.abs(st.sp) > 0.05 ? Math.sign(st.sp) : 0;
-  g.rotation.y -= steer * clamp(0.55 + Math.abs(st.sp) * 0.13, 0, 1.7) * dir * dt;
+  g.rotation.y -= steer * clamp(mow ? 1.1 + Math.abs(st.sp) * 0.2 : 0.55 + Math.abs(st.sp) * 0.13, 0, mow ? 2.4 : 1.7) * dir * dt;
   _fwd.set(-Math.sin(g.rotation.y), 0, -Math.cos(g.rotation.y));
   const step = st.sp * dt, nx = g.position.x + _fwd.x * step, nz = g.position.z + _fwd.z * step;
-  const noseX = nx + _fwd.x * 1.9 * dir, noseZ = nz + _fwd.z * 1.9 * dir;
-  if (carHit(nx, nz) || carHit(noseX, noseZ)) { if (Math.abs(st.sp) > 3) { Sfx.thud(); P.shake = 0.25; } st.sp = -st.sp * 0.22; }
+  const nose = mow ? 0.9 : 1.9;
+  const noseX = nx + _fwd.x * nose * dir, noseZ = nz + _fwd.z * nose * dir;
+  if (carHit(nx, nz, car.radius) || carHit(noseX, noseZ, car.radius)) { if (Math.abs(st.sp) > 3) { Sfx.thud(); P.shake = 0.25; } st.sp = -st.sp * 0.22; }
   else { g.position.x = clamp(nx, -240, 270); g.position.z = clamp(nz, -160, 190); }
   g.position.y = Math.min(A.groundAt(g.position.x, g.position.z, A.GY + 1), A.GY + 0.25);
-  st.fuel = Math.max(0, st.fuel - Math.abs(step) * 0.00045);
+  if (!mow) st.fuel = Math.max(0, st.fuel - Math.abs(step) * 0.00045);
   if (st.fuel < 0.15 && !fuelWarned && st.fuel > 0) { fuelWarned = true; toast('⛽ Low fuel! The BP is west on Highway 150 — press M for the map.'); }
   if (st.fuel <= 0 && Math.abs(st.sp) > 2.3) toast('⛽ Running on fumes…');
-  car.wheels.forEach((w, i) => { w.rotation.x -= st.sp * dt / 0.32; if (i === 0 || i === 2) w.rotation.y = -steer * 0.4; });
+  car.wheels.forEach((w, i) => { w.rotation.x -= st.sp * dt / 0.32; if (!mow && (i === 0 || i === 2)) w.rotation.y = -steer * 0.4; });
   if (car.steer) car.steer.rotation.y = -steer * 0.55;
-  if (st.snd) st.snd.setVol(0.05 + Math.abs(st.sp) / 16 * 0.22);
+  if (st.snd) st.snd.setVol(mow ? 0.12 + Math.abs(st.sp) / 5 * 0.14 : 0.05 + Math.abs(st.sp) / 16 * 0.22);
   const night = ctx.isNight(); st.lights.forEach((m, i) => m.emissiveIntensity = night ? (i < 2 ? 3 : 1.6) : (keys.Space && i >= 2 ? 2 : 0));
+  // mowing: fresh cells on the demo lawn become stripes and pay out
+  if (mow && Math.abs(st.sp) > 0.7) {
+    st.mowAcc = (st.mowAcc || 0) + Math.abs(step);
+    if (st.mowAcc > 0.8) {
+      st.mowAcc = 0;
+      if (A.mowAt && A.mowAt(g.position.x, g.position.z, g.rotation.y)) {
+        st.mowN = (st.mowN || 0) + 1; Sfx.noise(0.08, 0.1, 2400, 1.5);
+        if (st.mowN % 8 === 0) {
+          if (P.mowDay !== P.dayNum) { P.mowDay = P.dayNum; P.mowPaid = 0; }
+          if ((P.mowPaid || 0) < 24) { P.mowPaid = (P.mowPaid || 0) + 2; ctx.earn(2, 'mowing'); toast('🌱 +$2 — Tom likes your stripes. ($' + P.mowPaid + ' today)'); completeTask('garage'); }
+          else toast('🌱 Lawn\'s looking great — Tom\'s out of petty cash for today.');
+        }
+      }
+    }
+  }
   // camera: driver seat, free look
-  _cs.set(-0.42, 1.14, -0.12).applyAxisAngle(_up, g.rotation.y).add(g.position);
+  _cs.copy(car.seat || _seatDef).applyAxisAngle(_up, g.rotation.y).add(g.position);
   camera.position.copy(_cs); camera.rotation.set(P.pitch + (P.shake > 0 ? (Math.random() - 0.5) * P.shake * 0.05 : 0), P.yaw, 0);
   if (P.shake > 0) P.shake -= dt;
   P.pos.set(g.position.x, g.position.y + 0.4, g.position.z); // keep ticks/lights centred on the car
-  const mph = Math.abs(st.sp * 2.237) | 0, txt = mph + ' mph · ⛽ ' + Math.round(st.fuel * 100) + '%' + (st.radio ? ' · 📻' : '');
+  const mph = Math.abs(st.sp * 2.237) | 0, txt = st.kind === 'mower' ? mph + ' mph · 🛞 mowing · 🌱 $' + (P.mowPaid || 0) + ' today' : mph + ' mph · ⛽ ' + Math.round(st.fuel * 100) + '%' + (st.radio ? ' · 📻' : '');
   if (txt !== lastHudTxt) { lastHudTxt = txt; $('#driveHud').textContent = txt; }
 }
-const _cs = V3(), _up = V3(0, 1, 0);
+const _cs = V3(), _up = V3(0, 1, 0), _seatDef = V3(-0.42, 1.14, -0.12);
 
 // ---- Simon says: the memory toy in the navy present ----
 const Simon = { d: null, onWin: null, onPad: null, seq: [], at: 0, mode: 'idle', t: 0, round: 0, GOAL: 6 };
@@ -835,7 +855,7 @@ function drawMap() {
   g.drawImage(c, 0, 0);
   const cp = A.car.g.position; g.save(); g.translate(X(cp.x), Y(cp.z)); g.rotate(-A.car.g.rotation.y); g.fillStyle = '#c8102e'; g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.fillRect(-5, -8, 10, 16); g.strokeRect(-5, -8, 10, 16); g.restore();
   const px = X(P.pos.x), py = Y(P.pos.z);
-  g.save(); g.translate(px, py); g.rotate(-(P.drive ? A.car.g.rotation.y : P.yaw));
+  g.save(); g.translate(px, py); g.rotate(-(P.drive ? P.drive.car.g.rotation.y : P.yaw));
   g.fillStyle = '#2e7dd1'; g.strokeStyle = '#fff'; g.lineWidth = 2.5;
   g.beginPath(); g.moveTo(0, -13); g.lineTo(9, 9); g.lineTo(0, 4); g.lineTo(-9, 9); g.closePath(); g.fill(); g.stroke(); g.restore();
   g.font = '700 13px system-ui'; g.fillStyle = '#1d4f8c'; g.textAlign = 'center'; g.fillText('you', px, py + 24);
@@ -1029,6 +1049,12 @@ $('#sens').value = settings.sens; $('#sens').oninput = (e) => { settings.sens = 
 $('#invert').checked = settings.invert; $('#invert').onchange = (e) => { settings.invert = e.target.checked; store.set('settings', settings); };
 $('#quality').value = settings.quality; $('#quality').onchange = (e) => { settings.quality = e.target.value; applyQuality(); resize(); store.set('settings', settings); };
 $('#mute').checked = settings.muted; $('#mute').onchange = (e) => { settings.muted = e.target.checked; Sfx.setMuted(settings.muted); store.set('settings', settings); };
+$('#resetHome').onclick = () => {
+  if (P.drive) { P.drive.car.st.sp = 0; exitCar(true); }
+  P.sit = null; P.action = null; P.anim = null; P.vy = 0; $('#action').hidden = true;
+  closeMenu();
+  fade(() => { P.pos.set(A.spawn.x, 0, A.spawn.z); P.yaw = A.spawn.yaw; P.pitch = -0.05; toast('🏠 Back home in 2A.'); });
+};
 $('#resetTasks').onclick = () => { done.clear(); store.set('tasks', []); P.needs = { hunger: 0.7, energy: 0.75, hygiene: 0.65, bladder: 0.7, fun: 0.6 }; P.minutes = 9 * 60; P.dayNum = 1; renderTasks(); updateHud(); toast('Fresh start: Day 1, 9:00 AM.'); };
 
 // ---- start ----
