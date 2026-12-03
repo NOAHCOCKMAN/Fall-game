@@ -21,7 +21,7 @@ full = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="mobile-web-app-capable" content="yes">\n'
         '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
         '<meta name="apple-mobile-web-app-title" content="Fall Apt">\n'
-        '<meta name="theme-color" content="#c4561e">\n'
+        '<meta name="theme-color" content="#2f7fd6">\n'
         + frag[:head_end] + '\n</head>\n<body>\n' + frag[head_end:] + '\n</body>\n</html>\n')
 open(os.path.join(root, 'index.html'), 'w').write(full)
 print('built', len(full) // 1024, 'KB')
