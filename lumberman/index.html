@@ -67,6 +67,13 @@ const DROP_SPEED = 12;           // how fast the tree slides down after a chop
 const SWING_TIME = 0.1;          // seconds the chop pose is shown
 const RETRY_DELAY = 0.6;         // seconds before you can restart after losing
 const CLOUD_SPEED = 5;           // cloud drift, pixels per second
+const REVELATION_SCORE = 25;     // at this score he stops, walks up to the screen and speaks (once per run)
+const REVELATION_TEXT = "I just had a revelation. You need to go to church. Tapes aren't the only thing we need. Go to church. You need your pastor.";
+const WALK_IN_TIME = 1.6;        // seconds to walk up to the screen
+const WALK_OUT_TIME = 0.8;       // seconds to walk back to the tree
+const TYPE_SPEED = 32;           // letters per second in the speech bubble with the sound off
+const VOICE_TYPE_SPEED = 13;     // slowest the bubble fills while he is talking (his words usually lead it)
+const TALK_SCALE = 4;            // game pixels per art pixel once he is up close (normal size is 2)
 
 /* ---------------- colours ---------------- */
 const C = {
@@ -114,7 +121,8 @@ const FONT_SRC = {
   4:'00010 00110 01010 10010 11111 00010 00010', 5:'11111 10000 11110 00001 00001 10001 01110',
   6:'00110 01000 10000 11110 10001 10001 01110', 7:'11111 00001 00010 00100 01000 01000 01000',
   8:'01110 10001 10001 01110 10001 10001 01110', 9:'01110 10001 10001 01111 00001 00010 01100',
-  ':':'00000 01100 01100 00000 01100 01100 00000', '!':'00100 00100 00100 00100 00100 00000 00100',
+  ':':'00000 01100 01100 00000 01100 01100 00000', '.':'00000 00000 00000 00000 00000 01100 01100',
+  "'":'00100 00100 01000 00000 00000 00000 00000', ',':'00000 00000 00000 00000 01100 00100 01000', '!':'00100 00100 00100 00100 00100 00000 00100',
 };
 const FONT = {};
 for (const [ch, s] of Object.entries(FONT_SRC)) FONT[ch] = s.split(' ').map(r => [...r].map(Number));
@@ -235,8 +243,39 @@ function sfxChop() {
 }
 const sfxLose = () => { tone('square', 320, 70, 0.55, 0.12); tone('sine', 120, 40, 0.4, 0.4); };
 const sfxClick = () => tone('square', 660, 880, 0.06, 0.08);
+const sfxBlip = () => tone('square', 380 + Math.random() * 60, 300, 0.04, 0.04);
+
+/* ---------------- his voice (the browser's built-in text-to-speech) ---------------- */
+const tts = window.speechSynthesis || null;
+let speaking = false, voiceUnlocked = false;
+function pickVoice() {
+  const vs = tts ? tts.getVoices().filter(v => /^en/i.test(v.lang)) : [];
+  return vs.find(v => /daniel|alex|fred|david|guy|aaron|arthur|tom|male|george|james|ryan/i.test(v.name) && !/female/i.test(v.name))
+      || vs.find(v => /en-US/i.test(v.lang)) || vs[0] || null;
+}
+// Phones only allow speech that starts from a tap, so the first tap of the game says a silent word.
+function unlockVoice() {
+  if (!tts || voiceUnlocked) return;
+  voiceUnlocked = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; tts.speak(u); } catch (e) {}
+}
+function say(text, onWord, onEnd, onFail) {
+  if (!tts || muted) return false;
+  try {
+    tts.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice(); if (v) u.voice = v;
+    u.rate = 0.95; u.pitch = 0.85;
+    u.onboundary = e => onWord(e.charIndex);
+    u.onend = () => { speaking = false; onEnd(); };
+    u.onerror = () => { speaking = false; onFail(); };   // no voice on this device: the bubble just types
+    speaking = true; tts.speak(u);
+    return true;
+  } catch (e) { speaking = false; return false; }
+}
+function hush() { if (tts && speaking) { try { tts.cancel(); } catch (e) {} } speaking = false; }
 function toggleMute() {
-  muted = !muted; store.set('lumberMute', muted ? '1' : '0');
+  muted = !muted; if (muted) hush(); store.set('lumberMute', muted ? '1' : '0');
   if (!muted) sfxClick();
 }
 
@@ -256,6 +295,9 @@ let flying = [];      // chopped pieces flying off
 let chips = [];       // wood chips
 let gap = 0;          // pieces since the last branch (for the generator)
 let barkCount = 0;
+let revealed = false; // the revelation has played this run
+// the revelation cutscene: phase 'in' (walking up), 'talk' (speech bubble), 'out' (walking back)
+let talk = { phase: 'in', t: 0, chars: 0, doneAt: 0 };
 
 /* ---------------- tree generator ----------------
    Rule: after every branch comes at least one empty piece, so there is
@@ -271,11 +313,12 @@ function startRun() {
   tree = []; gap = 1;
   for (let i = 0; i < ROWS; i++) tree.push(makePiece(i < SAFE_START_ROWS ? null : makeBranch()));
   side = 'L'; score = 0; timer = TIMER_START; drop = 0; swing = 0; flying = []; chips = []; overTime = 0;
-  started = false; screen = 'play';
+  started = false; screen = 'play'; revealed = false;
   sfxClick();
 }
 
 function lose() {
+  hush();
   screen = 'over'; overTime = 0;
   if (score > best) { best = score; store.set('lumberBest', best); }
   sfxLose();
@@ -308,7 +351,45 @@ function chop(s) {
   timer = Math.min(1, timer + TIMER_BONUS);
   sfxChop();
 
-  if (tree[0].b === side) lose();
+  if (tree[0].b === side) { lose(); return; }
+  if (score === REVELATION_SCORE && !revealed) startRevelation();
+}
+
+/* ---------------- the revelation ----------------
+   At REVELATION_SCORE the game freezes, he walks up to the screen and speaks.
+   Tap once to show the whole message, then tap again and he walks back to the tree. */
+function startRevelation() {
+  revealed = true; screen = 'talk'; swing = 0;
+  talk = { phase: 'in', t: 0, chars: 0, doneAt: 0, voiced: false };
+}
+function talkTap() {
+  if (talk.phase !== 'talk') return;
+  if (talk.chars < REVELATION_TEXT.length) { talk.chars = REVELATION_TEXT.length; talk.doneAt = talk.t; return; }
+  if (talk.t - talk.doneAt > 0.3) { hush(); talk.phase = 'out'; talk.t = 0; sfxClick(); }
+}
+function updateTalk(dt) {
+  talk.t += dt;
+  if (talk.phase === 'in' && talk.t >= WALK_IN_TIME) {
+    talk.phase = 'talk'; talk.t = 0;
+    const T = REVELATION_TEXT;
+    talk.voiced = say(T, i => {               // each spoken word shows up in the bubble as he says it
+      let end = T.indexOf(' ', i + 1); if (end < 0) end = T.length;
+      if (end > talk.chars) { talk.chars = end; talk.lastWord = talk.t; }
+    }, () => { if (talk.chars < T.length) { talk.chars = T.length; talk.doneAt = talk.t; } },
+       () => { talk.voiced = false; });
+  }
+  else if (talk.phase === 'talk' && talk.chars < REVELATION_TEXT.length) {
+    // with his voice on, words appear as he speaks (and keep moving if the browser gives no word timing);
+    // with sound off, the letters type out with little blips
+    const speed = talk.voiced ? VOICE_TYPE_SPEED : TYPE_SPEED;
+    const n = Math.min(REVELATION_TEXT.length, Math.max(talk.chars, Math.floor(talk.t * speed)));
+    if (n > talk.chars) {
+      if (!talk.voiced && Math.floor(n / 2) !== Math.floor(talk.chars / 2) && REVELATION_TEXT[n - 1] !== ' ') sfxBlip();
+      talk.chars = n;
+    }
+    if (talk.chars === REVELATION_TEXT.length) talk.doneAt = talk.t;
+  }
+  else if (talk.phase === 'out' && talk.t >= WALK_OUT_TIME) { screen = 'play'; }
 }
 
 function restart() { if (screen === 'over' && overTime > RETRY_DELAY) startRun(); }
@@ -321,6 +402,8 @@ const inside = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y +
 /* ---------------- controls ---------------- */
 addEventListener('keydown', e => {
   if (e.repeat) return;
+  unlockVoice();
+  if (screen === 'talk') { if (['ArrowLeft', 'ArrowRight', ' ', 'Enter', 'a', 'A', 'd', 'D'].includes(e.key)) talkTap(); return; }
   audio();
   if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') chop('L');
   if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') chop('R');
@@ -332,7 +415,9 @@ cv.addEventListener('pointerdown', e => {
   audio();
   const r = cv.getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
-  if (screen !== 'play' && inside(SOUND_BTN, x, y)) { toggleMute(); return; }
+  unlockVoice();
+  if (screen === 'talk') { talkTap(); return; }
+  if (screen === 'title' || screen === 'over') { if (inside(SOUND_BTN, x, y)) { toggleMute(); return; } }
   if (screen === 'over') { if (inside(PLAY_BTN, x, y)) restart(); return; }
   chop(x < W / 2 ? 'L' : 'R');                     // tap left half = left, right half = right
 });
@@ -395,6 +480,61 @@ function drawTimer() {
   }
 }
 
+/* ---------------- revelation drawing ---------------- */
+const BODY_COL = 28.5, ART_W = 70, ART_H = 67;   // middle of his body in the art, and the art's size
+// Draw him with the middle of his body at cx and his feet at feetY, s game pixels per art pixel.
+function drawManAt(cx, feetY, s, flip) {
+  const x = flip ? cx - (ART_W - BODY_COL) * s : cx - BODY_COL * s;
+  sprite('player', Math.round(x), Math.round(feetY - ART_H * s), ART_W * s, ART_H * s, flip);
+}
+const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+function wrapText(text, maxChars) {
+  const lines = []; let line = '';
+  for (const w of text.split(' ')) {
+    if (line && (line + ' ' + w).length > maxChars) { lines.push(line); line = w; } else line = line ? line + ' ' + w : w;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function drawTalk() {
+  const flip = side === 'R';
+  const homeCx = flip ? playerX('R') + (ART_W - BODY_COL) * AS : playerX('L') + BODY_COL * AS;
+  const homeFeet = PLAYER_Y + PLAYER_H;
+  const nearCx = W / 2, nearFeet = H - 22;
+  let k = 1, t = talk.t;
+  if (talk.phase === 'in') k = ease(Math.min(1, t / WALK_IN_TIME));
+  if (talk.phase === 'out') k = 1 - ease(Math.min(1, t / WALK_OUT_TIME));
+  // dim the world behind him as he comes forward
+  ctx.fillStyle = `rgba(0, 0, 0, ${0.45 * k})`; ctx.fillRect(0, 0, W, H);
+  const walking = talk.phase !== 'talk';
+  const bob = walking ? -Math.abs(Math.sin(t * 11)) * 3 * (1 + k) : 0;
+  const s = AS + (TALK_SCALE - AS) * k;
+  drawManAt(homeCx + (nearCx - homeCx) * k, homeFeet + (nearFeet - homeFeet) * k + bob, s, flip);
+  if (talk.phase === 'talk') drawBubble();
+}
+function drawBubble() {
+  const cell = 2, adv = 6 * cell, lineH = 9 * cell, maxChars = 24;
+  const lines = wrapText(REVELATION_TEXT.toUpperCase(), maxChars);
+  const bw = 312, bh = lines.length * lineH + 30, bx = (W - bw) / 2, by = 112;
+  // pixel speech bubble: black outline, white inside, notched corners, tail pointing at his head
+  rect(bx + 4, by, bw - 8, bh, '#000'); rect(bx, by + 4, bw, bh - 8, '#000'); rect(bx + 2, by + 2, bw - 4, bh - 4, '#000');
+  rect(bx + 6, by + 4, bw - 12, bh - 8, '#fff'); rect(bx + 4, by + 6, bw - 8, bh - 12, '#fff');
+  for (let i = 0; i < 6; i++) {
+    rect(W / 2 - 14 + i * 2, by + bh - 2 + i * 2, 16 - i * 2 + 4, 2, '#000');
+    if (i < 5) rect(W / 2 - 12 + i * 2, by + bh - 4 + i * 2, 16 - i * 2, 2, '#fff');
+  }
+  let left = talk.chars;   // typewriter: show only the letters typed so far
+  lines.forEach((ln, i) => {
+    const shown = ln.slice(0, Math.max(0, left)); left -= ln.length + 1;
+    if (!shown) return;
+    const lineW = ln.length * adv - cell;     // keep each line where it will end up, so it types in place
+    pixText(shown, bx + (bw - lineW) / 2 + (shown.length * adv - cell) / 2, by + 15 + i * lineH, { cw: cell, color: '#222' });
+  });
+  if (talk.chars >= REVELATION_TEXT.length && Math.floor(talk.t * 2.5) % 2 === 0) {
+    for (let i = 0; i < 4; i++) rect(bx + bw - 26 + i * 2, by + bh - 16 + i * 2, 12 - i * 4, 2, '#222');   // blinking "next" arrow
+  }
+}
+
 /* ---------------- main loop ---------------- */
 let last = performance.now();
 function frame(now) {
@@ -406,6 +546,7 @@ function frame(now) {
     if (timer <= 0) { timer = 0; lose(); }
   }
   if (screen === 'over') overTime += dt;
+  if (screen === 'talk') updateTalk(dt);
   drop = Math.max(0, drop - dt * DROP_SPEED);
   swing = Math.max(0, swing - dt);
   for (const f of flying) { f.x += f.vx; f.y += f.vy; f.vy += 0.6; f.angle += f.spin; }
@@ -444,10 +585,13 @@ function frame(now) {
     }
     for (const c of chips) rect(Math.round(c.x), Math.round(c.y), c.s, c.s, c.c);
 
-    drawPlayer();
+    if (screen !== 'talk') drawPlayer();
     drawTimer();
 
-    if (screen === 'play') {
+    if (screen === 'talk') {
+      drawNumber(score, W / 2, 120);
+      drawTalk();
+    } else if (screen === 'play') {
       drawNumber(score, W / 2, 120);
       if (!started) { art('tapText', 8, 514); art('arrowL', 30, 538); art('arrowR', 288, 538); }
     } else {
