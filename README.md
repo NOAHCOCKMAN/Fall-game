@@ -30,4 +30,8 @@ Source lives in `src/` (`01_util.js` textures and synthesized audio, `02_catalog
 
 ## Lumber Man (bonus game)
 
-`lumberman/index.html` is a separate pixel-art chopping game: tap the left or right side to chop, dodge the branches and beat the timer. It is one self-contained file with no downloads. To use your own pictures, put them in `lumberman/` and type their file names into the `ART` list at the top of the file.
+`churchkids/games/lumberman/index.html` is a separate pixel-art chopping game: tap the left or right side to chop, dodge the branches and beat the timer. It is one self-contained file with no downloads. To use your own pictures, put them in `churchkids/games/lumberman/` and type their file names into the `ART` list at the top of the file.
+
+## Church Kids website (draft)
+
+`churchkids/index.html` is a draft home page for churchkids.org. Numbered green boxes mark spots for pictures still to come. Its Games section opens Lumber Man in a window on the page.
