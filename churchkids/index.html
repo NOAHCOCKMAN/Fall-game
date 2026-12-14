@@ -22,17 +22,19 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:6px}
 
 /* ---------- header ---------- */
-header{position:fixed;inset:0 0 auto;z-index:20;height:68px;display:flex;align-items:center;gap:16px;padding:0 20px;
-  transition:background .25s, box-shadow .25s}
-header.solid{background:rgba(255,255,255,.96);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+header{position:fixed;inset:0 0 auto;z-index:20;height:176px;display:flex;align-items:center;gap:16px;padding:0 20px;pointer-events:none;
+  transition:background .25s, box-shadow .25s, height .25s}
+header>*{pointer-events:auto}
+header.solid{height:68px;background:rgba(255,255,255,.96);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+@media(max-width:760px){header{height:68px}}
 .mono{font:400 40px/1 "Caveat Brush",cursive;text-decoration:none;letter-spacing:-4px;opacity:0;transition:opacity .25s;width:64px}
 .mono b{font-weight:400;color:var(--sky);position:relative;top:6px;left:-2px}
 header.solid .mono{opacity:1}
-nav.main{flex:1;display:flex;justify-content:center;gap:clamp(14px,2.4vw,34px);font:400 clamp(16px,1.5vw,21px) Bitter,serif}
+nav.main{position:absolute;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:clamp(14px,2.4vw,34px);font:400 clamp(16px,1.5vw,21px) Bitter,serif}
 nav.main a{text-decoration:none;color:var(--white);padding:8px 2px}
 header.solid nav.main a{color:var(--ink)}
 nav.main a:hover{text-decoration:underline;text-underline-offset:6px}
-.tools{display:flex;align-items:center;gap:14px}
+.tools{display:flex;align-items:center;gap:14px;margin-left:auto}
 .search{display:flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,.75);border-radius:99px;padding:0 16px;height:40px;width:min(200px,24vw);color:var(--white)}
 header.solid .search{border-color:#bfcfd0;color:var(--soft)}
 .search input{border:0;background:none;outline:0;font:15px Saira,sans-serif;color:inherit;width:100%}
@@ -42,10 +44,11 @@ header.solid .icon{color:var(--ink)}
 @media(max-width:760px){nav.main,.search{display:none}header{justify-content:space-between}.mono{opacity:1;color:var(--white)}header.solid .mono{color:var(--ink)}}
 
 /* ---------- hero ---------- */
-.hero{background:var(--hero);position:relative;overflow:hidden;padding:24px 0 64px}
+.hero{background:var(--hero);position:relative;overflow:hidden;padding:30px 0 64px}
+@media(max-width:760px){.hero{padding-top:76px}}
 .globe{position:absolute;left:50%;top:40px;width:min(780px,110vw);transform:translateX(-50%);opacity:.22;pointer-events:none}
 .logo{position:relative;display:inline-block;margin:0 0 0 clamp(12px,2vw,24px);color:var(--white);text-decoration:none;
-  font:400 clamp(64px,9vw,112px)/.9 "Caveat Brush",cursive;letter-spacing:-2px;transform:rotate(-2deg)}
+  font:400 clamp(54px,6.2vw,92px)/.9 "Caveat Brush",cursive;letter-spacing:-2px;transform:rotate(-2deg)}
 .logo small{display:block;text-align:right;font:300 clamp(22px,2.6vw,34px)/1 Saira,sans-serif;letter-spacing:1px;margin-top:-6px;transform:rotate(2deg)}
 .rail{position:relative;margin-top:clamp(40px,6vw,80px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 6px 6px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
@@ -156,8 +159,9 @@ dialog::backdrop{background:rgba(15,40,48,.82)}
 .mfoot{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 22px}
 .mfoot a,.mfoot span{display:flex;align-items:center;gap:10px;text-decoration:none;color:#24343a;font-size:17px}
 .mfoot select{border:0;background:none;font:17px Saira,sans-serif;color:#24343a;min-height:44px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:60;transition:transform .25s;font-size:16px;max-width:90vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:60;transition:transform .25s, opacity .25s;font-size:16px;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast:empty{display:none}
 </style>
 </head>
 <body>
@@ -276,7 +280,7 @@ dialog::backdrop{background:rgba(15,40,48,.82)}
   <blockquote><b>Believe</b> in the Lord your <b>God</b>, so shall ye be established; believe his <b>prophets</b>, so shall ye prosper.<cite style="font-weight:600;font-size:18px">2 Chronicles 20:20</cite></blockquote>
   <div class="arch slot" data-n="12"></div>
 </section>
-<svg class="mtn" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true" style="background:#87bfc8;margin:0"><path fill="#fff" d="M0 130c50-10 70-60 110-60 40 0 60-14 100-30 40 10 90 30 140 50 50 20 90 20 140 0 70-30 90-50 150-90 40 30 70 50 110 70 50 26 100 10 160 0 50-10 100 14 150 30 50 16 90-10 150-30 50-16 80 10 130 30v70H0Z"/></svg>
+<svg class="mtn" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true" style="background:#87bfc8;margin:0"><path fill="#fff" d="M0 140C40 120 70 88 120 80 180 70 230 100 300 85 370 70 400 30 450 20 500 10 540 30 600 60 660 90 720 100 780 80 840 60 880 20 940 30 1000 40 1050 80 1120 95 1190 110 1230 80 1290 70 1340 60 1380 110 1440 120V170H0Z"/></svg>
 
 <!-- ===== calendar / sign up / share photos ===== -->
 <section class="mini" id="calendar" aria-label="Get involved">
