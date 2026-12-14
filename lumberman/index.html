@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#3fb5d6">
 <title>Lumber Man</title>
+<meta name="claude:search" content="Lumber Man is a pixel-art arcade chopping game. Tap the left or right side of the screen to swing the axe, chop the tree and dodge falling branches before the timer runs out. A bearded lumberjack in a green beanie stands under a blue sky with drifting clouds. A quick reflex game in the timber-chopping genre.">
 <style>
   html, body { margin: 0; height: 100%; background: #1d2a30; overflow: hidden; touch-action: none;
                -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -331,7 +332,9 @@ function fit() {
 addEventListener('resize', fit); fit();
 
 /* ---------------- sound (made in code, no files) ---------------- */
-let muted = localStorage.getItem('lumberMute') === '1';
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+let muted = store.get('lumberMute') === '1';
 let actx = null, noiseBuf = null;
 function audio() {
   if (!actx) {
@@ -362,7 +365,7 @@ function sfxChop() {
 const sfxLose = () => { tone('square', 320, 70, 0.55, 0.12); tone('sine', 120, 40, 0.4, 0.4); };
 const sfxClick = () => tone('square', 660, 880, 0.06, 0.08);
 function toggleMute() {
-  muted = !muted; localStorage.setItem('lumberMute', muted ? '1' : '0');
+  muted = !muted; store.set('lumberMute', muted ? '1' : '0');
   if (!muted) sfxClick();
 }
 
@@ -373,7 +376,7 @@ let tree = [];        // tree[0] is the bottom piece; each is { b: 'L' | 'R' | n
 let side = 'L';       // which side of the trunk the player stands on
 let started = false;  // false until the first chop of a run (the timer waits, the hint shows)
 let score = 0;
-let best = +(localStorage.getItem('lumberBest') || 0);
+let best = +(store.get('lumberBest') || 0);
 let timer = TIMER_START;
 let drop = 0;         // 1 right after a chop, slides to 0 (tree falling animation)
 let swing = 0;        // > 0 while the chop pose shows
@@ -403,7 +406,7 @@ function startRun() {
 
 function lose() {
   screen = 'over'; overTime = 0;
-  if (score > best) { best = score; localStorage.setItem('lumberBest', best); }
+  if (score > best) { best = score; store.set('lumberBest', best); }
   sfxLose();
 }
 
