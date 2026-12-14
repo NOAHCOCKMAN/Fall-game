@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#3fb5d6">
+<title>Lumber Man</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d2a30; overflow: hidden; touch-action: none;
+               -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+</style>
+</head>
+<body>
+<canvas id="game" width="360" height="640"></canvas>
+<script>
+/* =====================================================================
+   LUMBER MAN
+   Chop the tree, dodge the branches, beat the clock.
+
+   All the art is pixel art drawn by the code below, so the game works
+   with no picture files at all.
+
+   HOW TO USE YOUR OWN PICTURES INSTEAD
+   Put the image file in the same folder as this file, then type its
+   file name into ART below, e.g.  player: 'player.png'
+   A slot left as '' uses the built-in pixel art.
+   Sizes are the box each picture is stretched to fit (in game pixels).
+   ===================================================================== */
+const ART = {
+  background: '',   // whole screen (sky + grass, no clouds), 360 x 640
+  trunk:      '',   // one tree piece, TRUNK_W x SEG
+  branchL:    '',   // branch sticking out to the LEFT,  BRANCH_W x BRANCH_H
+  branchR:    '',   // branch sticking out to the RIGHT, BRANCH_W x BRANCH_H
+  stump:      '',   // flared bottom of the tree, TRUNK_W + 20 x 12
+  player:     '',   // lumberjack standing, on the LEFT of the tree (axe on his right), PLAYER_W x PLAYER_H
+  playerChop: '',   // lumberjack mid-swing, on the LEFT of the tree, PLAYER_W x PLAYER_H
+  playerDead: '',   // shown where he stood after losing (optional, e.g. a gravestone), PLAYER_W x PLAYER_H
+  title:      '',   // title logo on the start screen, 280 x 120
+};
+
+/* ---------------- tuning: change these to change how it plays ---------------- */
+const W = 360, H = 640;          // game size in pixels (scaled to fit the window)
+const HORIZON = 340;             // y where the sky meets the grass
+const GROUND = 493;              // y the tree and the lumberjack stand on
+const SEG = 90;                  // height of one tree piece
+const TRUNK_W = 62;              // width of the trunk
+const BRANCH_W = 96, BRANCH_H = 24; // branch size
+const BRANCH_RISE = 100;         // branch height above the bottom of its piece (puts the bottom branch at head height)
+const PLAYER_W = 112, PLAYER_H = 128; // lumberjack size
+const PLAYER_GAP = 3;            // space between the lumberjack and the trunk
+const ROWS = 8;                  // tree pieces kept in memory (enough to fill the screen)
+const SAFE_START_ROWS = 2;       // empty pieces at the start of a run
+const BRANCH_CHANCE = 0.7;       // chance a piece gets a branch (after a gap)
+const TIMER_START = 1.0;         // timer bar, 1 = full
+const TIMER_DRAIN = 0.15;        // bar lost per second at score 0
+const TIMER_DRAIN_GROWTH = 0.004;// extra drain per point scored
+const TIMER_DRAIN_MAX = 0.8;     // drain never goes above this
+const TIMER_BONUS = 0.08;        // bar gained per chop
+const DROP_SPEED = 12;           // how fast the tree slides down after a chop
+const SWING_TIME = 0.1;          // seconds the chop pose is shown
+const RETRY_DELAY = 0.6;         // seconds before you can restart after losing
+const CLOUD_SPEED = 5;           // cloud drift, pixels per second
+
+/* ---------------- colours ---------------- */
+const C = {
+  sky: '#3fb5d6', grass: '#4cb840', grassDark: '#3a9a32', grassLight: '#6fd05a', horizon: '#3a8f33',
+  bark: '#5d3c31', barkDark: '#4a2f26', barkLight: '#6d4839', barkEdge: '#2e1d17',
+  branch: '#5e3c30', branchDark: '#452b22', branchLight: '#76503f',
+  hat: '#2f9e4a', hatDark: '#237a39', hatLight: '#55c870',
+  skin: '#f4cdb0', skinDark: '#dca688', eye: '#ffffff', pupil: '#1a1a1a',
+  beard: '#8a4a2a', beardDark: '#653420',
+  plaid: '#aeb8c0', plaidDark: '#7f8b96', plaidLight: '#c9d1d7',
+  pants: '#d63c3c', pantsDark: '#a82a2e', boot: '#5a3a22',
+  axe: '#e03a3a', axeDark: '#a82228', axeLight: '#ff8080', handle: '#8a5a32',
+  outline: '#2a1a12',
+  logo: '#e4c7a4', logoEdge: '#9b6d48',
+  wood: '#9b6d48', woodLight: '#bb8d61', woodDark: '#6e4c33', woodEdge: '#4e3423', woodIcon: '#7f5739',
+  stone: '#8f959a', stoneLight: '#aab0b4', stoneDark: '#63686c', stoneEdge: '#44484b', stoneIcon: '#72787c',
+  barFill: '#ee7420', barTop: '#f69a42', barBottom: '#c65c14', barTrack: 'rgba(22, 92, 112, 0.82)',
+  arrow: '#e4c7a4', arrowDark: '#bd9c78', text: '#ffffff', textShadow: 'rgba(0,0,0,0.28)',
+};
+
+/* =====================================================================
+   PIXEL FONT (5 x 7)
+   ===================================================================== */
+const FONT_SRC = {
+  A:'01110 10001 10001 11111 10001 10001 10001', B:'11110 10001 10001 11110 10001 10001 11110',
+  C:'01110 10001 10000 10000 10000 10001 01110', D:'11110 10001 10001 10001 10001 10001 11110',
+  E:'11111 10000 10000 11110 10000 10000 11111', F:'11111 10000 10000 11110 10000 10000 10000',
+  G:'01110 10001 10000 10111 10001 10001 01111', H:'10001 10001 10001 11111 10001 10001 10001',
+  I:'01110 00100 00100 00100 00100 00100 01110', J:'00111 00010 00010 00010 00010 10010 01100',
+  K:'10001 10010 10100 11000 10100 10010 10001', L:'10000 10000 10000 10000 10000 10000 11111',
+  M:'10001 11011 10101 10101 10001 10001 10001', N:'10001 11001 10101 10011 10001 10001 10001',
+  O:'01110 10001 10001 10001 10001 10001 01110', P:'11110 10001 10001 11110 10000 10000 10000',
+  Q:'01110 10001 10001 10001 10101 10010 01101', R:'11110 10001 10001 11110 10100 10010 10001',
+  S:'01111 10000 10000 01110 00001 00001 11110', T:'11111 00100 00100 00100 00100 00100 00100',
+  U:'10001 10001 10001 10001 10001 10001 01110', V:'10001 10001 10001 10001 10001 01010 00100',
+  W:'10001 10001 10001 10101 10101 10101 01010', X:'10001 10001 01010 00100 01010 10001 10001',
+  Y:'10001 10001 01010 00100 00100 00100 00100', Z:'11111 00001 00010 00100 01000 10000 11111',
+  a:'00000 00000 01110 00001 01111 10001 01111', c:'00000 00000 01110 10000 10000 10001 01110',
+  e:'00000 00000 01110 10001 11111 10000 01110', h:'10000 10000 10110 11001 10001 10001 10001',
+  o:'00000 00000 01110 10001 10001 10001 01110', r:'00000 00000 10110 11001 10000 10000 10000',
+  s:'00000 00000 01111 10000 01110 00001 11110', t:'01000 01000 11110 01000 01000 01001 00110',
+  u:'00000 00000 10001 10001 10001 10011 01101',
+  0:'01110 10001 10011 10101 11001 10001 01110', 1:'00100 01100 00100 00100 00100 00100 01110',
+  2:'01110 10001 00001 00010 00100 01000 11111', 3:'11110 00001 00001 01110 00001 00001 11110',
+  4:'00010 00110 01010 10010 11111 00010 00010', 5:'11111 10000 11110 00001 00001 10001 01110',
+  6:'00110 01000 10000 11110 10001 10001 01110', 7:'11111 00001 00010 00100 01000 01000 01000',
+  8:'01110 10001 10001 01110 10001 10001 01110', 9:'01110 10001 10001 01111 00001 00010 01100',
+  ':':'00000 01100 01100 00000 01100 01100 00000', '!':'00100 00100 00100 00100 00100 00000 00100',
+};
+const FONT = {};
+for (const [ch, s] of Object.entries(FONT_SRC)) FONT[ch] = s.split(' ').map(r => [...r].map(Number));
+
+// Draw text in the pixel font. top = y of the top of the letters, cx = centre x.
+// o: { cw, ch (cell size), gap (cells between letters), bold, color, edge, edgeW, shadow }
+function pixText(str, cx, top, o) {
+  const cw = o.cw, ch = o.ch || o.cw, gap = o.gap ?? 1, gw = o.bold ? 6 : 5;
+  const adv = gw + gap, total = str.length * adv - gap;
+  const x0 = cx - total * cw / 2;
+  const cells = [];
+  [...str].forEach((c, i) => {
+    const g = FONT[c] || FONT[c.toUpperCase()];
+    if (!g) return;
+    for (let r = 0; r < 7; r++) for (let k = 0; k < gw; k++) {
+      const on = (g[r][k] || 0) || (o.bold && k > 0 && g[r][k - 1]);
+      if (on) cells.push([i * adv + k, r]);
+    }
+  });
+  const rect = (col, row, grow, dx, dy, color) => {
+    const xa = Math.round(x0 + col * cw), xb = Math.round(x0 + (col + 1) * cw);
+    const ya = Math.round(top + row * ch), yb = Math.round(top + (row + 1) * ch);
+    ctx.fillStyle = color; ctx.fillRect(xa - grow + dx, ya - grow + dy, xb - xa + 2 * grow, yb - ya + 2 * grow);
+  };
+  if (o.edge) for (const [c, r] of cells) rect(c, r, o.edgeW, 0, 0, o.edge);
+  if (o.shadow) for (const [c, r] of cells) rect(c, r, 0, 2, 2, o.shadow);
+  for (const [c, r] of cells) rect(c, r, 0, 0, 0, o.color || C.text);
+}
+const whiteText = (s, cx, top, cell, gap = 1) =>
+  pixText(s, cx, top, { cw: cell, gap, color: C.text, shadow: C.textShadow });
+
+/* =====================================================================
+   BUILT-IN PIXEL ART (drawn once into small off-screen canvases)
+   ===================================================================== */
+function rng(seed) {   // small repeatable random numbers, so the art is the same every time
+  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+// Draw a tiny picture one cell = one pixel, then add a dark outline around it.
+function pixelArt(w, h, draw, outline) {
+  const c = canvas(w, h), g = c.getContext('2d');
+  draw((x, y, ww, hh, col) => { g.fillStyle = col; g.fillRect(x, y, ww, hh); }, g);
+  if (outline) {
+    const d = g.getImageData(0, 0, w, h), a = d.data, on = i => a[i * 4 + 3] > 0, add = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (on(i)) continue;
+      if ((x > 0 && on(i - 1)) || (x < w - 1 && on(i + 1)) || (y > 0 && on(i - w)) || (y < h - 1 && on(i + w))) add.push(i);
+    }
+    const rgb = [1, 3, 5].map(k => parseInt(outline.slice(k, k + 2), 16));
+    for (const i of add) { a[i * 4] = rgb[0]; a[i * 4 + 1] = rgb[1]; a[i * 4 + 2] = rgb[2]; a[i * 4 + 3] = 255; }
+    g.putImageData(d, 0, 0);
+  }
+  return c;
+}
+function mirror(src) {
+  const c = canvas(src.width, src.height), g = c.getContext('2d');
+  g.translate(src.width, 0); g.scale(-1, 1); g.drawImage(src, 0, 0); return c;
+}
+function plaid(p, x, y, w, h) {
+  p(x, y, w, h, C.plaid);
+  for (let i = x + 1; i < x + w; i += 3) p(i, y, 1, h, C.plaidDark);
+  for (let j = y + 1; j < y + h; j += 3) p(x, j, w, 1, C.plaidDark);
+  for (let i = x + 2; i < x + w; i += 3) for (let j = y + 2; j < y + h; j += 3) p(i, j, 1, 1, C.plaidLight);
+}
+
+// The lumberjack, 28 x 32 cells (4 game pixels each). Drawn standing LEFT of the tree, axe on his right.
+function lumberjack(p, chopping) {
+  // legs and boots
+  p(5, 28, 6, 2, C.boot); p(14, 28, 6, 2, C.boot);
+  p(5, 25, 15, 2, C.pants); p(5, 27, 6, 1, C.pants); p(14, 27, 6, 1, C.pants); p(12, 25, 1, 2, C.pantsDark);
+  // shirt and the arm on the far side
+  plaid(p, 3, 15, 19, 10);
+  plaid(p, 1, 16, 3, 7); p(1, 23, 3, 2, C.skin);
+  // head
+  p(7, 7, 11, 6, C.skin);
+  p(8, 7, 3, 3, C.eye); p(13, 7, 3, 3, C.eye); p(9, 8, 1, 1, C.pupil); p(14, 8, 1, 1, C.pupil);
+  p(11, 10, 2, 1, C.skinDark);
+  p(7, 11, 11, 5, C.beard); p(7, 9, 1, 2, C.beard); p(17, 9, 1, 2, C.beard);
+  p(8, 16, 9, 1, C.beard); p(10, 17, 5, 1, C.beard);
+  p(9, 11, 7, 1, C.beardDark); p(11, 13, 3, 1, C.beardDark);
+  // beanie
+  p(8, 1, 9, 1, C.hat); p(7, 2, 11, 3, C.hat); p(6, 5, 13, 2, C.hatDark); p(9, 2, 3, 1, C.hatLight);
+  for (let i = 7; i < 19; i += 2) p(i, 5, 1, 2, C.hat);
+
+  if (!chopping) {            // axe held upright, ready
+    p(23, 4, 1, 21, C.handle);
+    p(22, 1, 5, 6, C.axe); p(22, 6, 5, 1, C.axeDark); p(22, 1, 1, 5, C.axeDark); p(25, 2, 1, 3, C.axeLight);
+    plaid(p, 19, 13, 3, 4); p(21, 12, 4, 3, C.skin);   // raised arm, fist on the handle
+    plaid(p, 17, 20, 5, 3); p(21, 20, 3, 3, C.skin);   // lower arm, hand on the handle
+  } else {                    // axe swung flat into the tree
+    p(20, 17, 6, 1, C.handle);
+    plaid(p, 16, 16, 6, 3); p(21, 16, 3, 3, C.skin);
+    p(24, 13, 3, 9, C.axe); p(24, 13, 1, 9, C.axeDark); p(26, 14, 1, 7, C.axeLight);
+  }
+}
+
+// Twiggy branch growing to the RIGHT from the trunk, 32 x 8 cells (3 game pixels each).
+function branchArt(p) {
+  p(0, 2, 7, 4, C.branch); p(0, 3, 26, 2, C.branch); p(26, 3, 4, 1, C.branch);
+  p(13, 2, 1, 1, C.branch); p(14, 1, 1, 1, C.branch);
+  p(8, 5, 1, 1, C.branch); p(9, 6, 1, 1, C.branch);
+  p(22, 2, 1, 1, C.branch); p(23, 1, 2, 1, C.branch);
+  p(18, 5, 2, 1, C.branch); p(20, 6, 1, 1, C.branch);
+  p(28, 2, 1, 1, C.branch); p(29, 1, 1, 1, C.branch); p(28, 4, 2, 1, C.branch);
+  p(0, 4, 26, 1, C.branchDark); p(0, 5, 7, 1, C.branchDark);
+  p(0, 3, 22, 1, C.branchLight);
+}
+
+// One piece of bark, TRUNK_W x SEG at 2 game pixels per cell. A few variants so the trunk is not stripy.
+function barkArt(seed) {
+  const w = TRUNK_W / 2, h = SEG / 2, R = rng(seed);
+  return pixelArt(w, h, p => {
+    p(0, 0, w, h, C.bark);
+    for (let k = 0; k < 46; k++) {
+      const x = 2 + Math.floor(R() * (w - 4)), y = Math.floor(R() * h), len = 2 + Math.floor(R() * 6);
+      const col = R() < 0.7 ? C.barkDark : C.barkLight;
+      p(x, y, 1, len, col); if (y + len > h) p(x, y - h, 1, len, col);   // wraps so pieces join up
+    }
+    p(0, 0, 1, h, C.barkEdge); p(1, 0, 1, h, C.barkDark);
+    p(w - 1, 0, 1, h, C.barkEdge); p(w - 2, 0, 1, h, C.barkDark);
+  });
+}
+
+// Flared bottom of the tree, (TRUNK_W + 20) x 12 at 2 game pixels per cell.
+function stumpArt() {
+  const w = (TRUNK_W + 20) / 2, tw = TRUNK_W / 2, flare = [0, 0, 1, 2, 3, 5];
+  return pixelArt(w, 6, p => {
+    flare.forEach((e, r) => {
+      const x = 5 - e, ww = tw + 2 * e;
+      p(x, r, ww, 1, r === 5 ? C.barkDark : C.bark);
+      p(x, r, 1, 1, C.barkEdge); p(x + ww - 1, r, 1, 1, C.barkEdge);
+    });
+    p(9, 3, 1, 2, C.barkDark); p(w - 10, 3, 1, 2, C.barkDark); p(15, 4, 1, 1, C.barkDark);
+    p(0, 5, w, 1, C.barkEdge);
+  });
+}
+
+// Fluffy pixel cloud, 3 game pixels per cell.
+function cloudArt(wc, seed) {
+  const R = rng(seed), hc = 10;
+  const shape = pixelArt(wc, hc, p => {
+    p(1, hc - 4, wc - 2, 3, '#fff');
+    const n = 2 + Math.floor(wc / 7);
+    for (let k = 0; k < n; k++) {
+      const bw = 4 + Math.floor(R() * 4), bx = 1 + Math.floor(R() * (wc - bw - 2)), by = 1 + Math.floor(R() * 4);
+      p(bx, by, bw, hc - 2 - by, '#fff'); p(bx - 1, by + 1, bw + 2, hc - 3 - by, '#fff');
+    }
+  });
+  const g = shape.getContext('2d'), d = g.getImageData(0, 0, wc, hc), a = d.data;
+  for (let y = 0; y < hc; y++) for (let x = 0; x < wc; x++) {   // shade the underside
+    const i = (y * wc + x) * 4, below = y + 1 < hc ? a[i + wc * 4 + 3] : 0;
+    if (a[i + 3] && !below) { a[i] = 0xd2; a[i + 1] = 0xea; a[i + 2] = 0xf3; }
+  }
+  g.putImageData(d, 0, 0);
+  return pixelArt(wc, hc, (p, g2) => g2.drawImage(shape, 0, 0), '#b7d4df');
+}
+
+function backgroundArt() {
+  const c = canvas(W, H), g = c.getContext('2d'), R = rng(7);
+  const p = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  p(0, 0, W, H, C.sky);
+  p(0, HORIZON, W, H - HORIZON, C.grass);
+  for (let x = 0; x < W; x += 6 + Math.floor(R() * 14)) {          // grass blades poking above the horizon
+    const hgt = 2 + Math.floor(R() * 4); p(x, HORIZON - hgt, 2, hgt, C.grassLight);
+  }
+  p(0, HORIZON, W, 2, C.horizon); p(0, HORIZON + 2, W, 2, C.grassLight);
+  for (let k = 0; k < 130; k++) {                                   // little dark tufts
+    const x = Math.floor(R() * W), y = HORIZON + 10 + Math.floor(R() * (H - HORIZON - 12));
+    const len = 4 + Math.floor(R() * 6) * 2;
+    p(x, y, len, 2, C.grassDark); if (R() < 0.6) p(x + len, y - 2, 2, 2, C.grassDark);
+  }
+  return c;
+}
+
+const gen = {
+  background: backgroundArt(),
+  trunk: [barkArt(11), barkArt(23), barkArt(37)],
+  branchR: pixelArt(32, 8, branchArt, C.outline),
+  stump: stumpArt(),
+  player: pixelArt(28, 32, p => lumberjack(p, false), C.outline),
+  playerChop: pixelArt(28, 32, p => lumberjack(p, true), C.outline),
+};
+gen.branchL = mirror(gen.branchR);
+const cloudArts = [cloudArt(16, 3), cloudArt(22, 5), cloudArt(28, 9), cloudArt(19, 13)];
+// [x, y, which cloud]: placed like the reference screens
+const clouds = [[18, 8, 2], [118, 4, 0], [255, 12, 1], [132, 32, 3], [50, 52, 1], [290, 60, 1],
+                [-14, 82, 0], [128, 102, 2], [225, 104, 0], [-4, 128, 0], [245, 132, 3], [162, 150, 1]]
+  .map(([x, y, k]) => ({ x, y, art: cloudArts[k] }));
+
+/* ---------------- loading your own pictures (optional) ---------------- */
+const img = {};
+for (const [k, src] of Object.entries(ART)) {
+  if (!src) continue;
+  const im = new Image();
+  im.onload = () => { img[k] = im; };   // only used once it has finished loading
+  im.src = src;
+}
+// Draw your picture if there is one, else the built-in art. flip = mirror left-right.
+function sprite(key, x, y, w, h, flip = false, variant = 0) {
+  let pic = img[key] || gen[key];
+  if (Array.isArray(pic)) pic = pic[variant % pic.length];
+  if (!pic) return;
+  if (flip) { ctx.save(); ctx.translate(x + w, y); ctx.scale(-1, 1); ctx.drawImage(pic, 0, 0, w, h); ctx.restore(); }
+  else ctx.drawImage(pic, x, y, w, h);
+}
+
+/* ---------------- canvas setup ---------------- */
+const cv = document.getElementById('game');
+const ctx = cv.getContext('2d');
+ctx.imageSmoothingEnabled = false;      // keeps pixel art sharp
+function fit() {
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px';
+}
+addEventListener('resize', fit); fit();
+
+/* ---------------- sound (made in code, no files) ---------------- */
+let muted = localStorage.getItem('lumberMute') === '1';
+let actx = null, noiseBuf = null;
+function audio() {
+  if (!actx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    actx = new AC();
+    noiseBuf = actx.createBuffer(1, actx.sampleRate * 0.12, actx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+  }
+  if (actx.state === 'suspended') actx.resume();
+  return actx;
+}
+function tone(type, f0, f1, dur, vol) {
+  const a = audio(); if (!a || muted) return;
+  const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur);
+}
+function sfxChop() {
+  const a = audio(); if (!a || muted) return;
+  const t = a.currentTime, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = noiseBuf; f.type = 'lowpass'; f.frequency.value = 1400 + Math.random() * 400; g.gain.value = 0.7;
+  s.connect(f).connect(g).connect(a.destination); s.start(t);
+  tone('sine', 170, 60, 0.09, 0.5);
+}
+const sfxLose = () => { tone('square', 320, 70, 0.55, 0.12); tone('sine', 120, 40, 0.4, 0.4); };
+const sfxClick = () => tone('square', 660, 880, 0.06, 0.08);
+function toggleMute() {
+  muted = !muted; localStorage.setItem('lumberMute', muted ? '1' : '0');
+  if (!muted) sfxClick();
+}
+
+/* ---------------- game state ---------------- */
+// screen: 'title' (waiting to start) | 'play' | 'over'
+let screen = 'title';
+let tree = [];        // tree[0] is the bottom piece; each is { b: 'L' | 'R' | null (branch side), v: bark variant }
+let side = 'L';       // which side of the trunk the player stands on
+let started = false;  // false until the first chop of a run (the timer waits, the hint shows)
+let score = 0;
+let best = +(localStorage.getItem('lumberBest') || 0);
+let timer = TIMER_START;
+let drop = 0;         // 1 right after a chop, slides to 0 (tree falling animation)
+let swing = 0;        // > 0 while the chop pose shows
+let overTime = 0;     // seconds since losing
+let flying = [];      // chopped pieces flying off
+let chips = [];       // wood chips
+let gap = 0;          // pieces since the last branch (for the generator)
+let barkCount = 0;
+
+/* ---------------- tree generator ----------------
+   Rule: after every branch comes at least one empty piece, so there is
+   always time to switch sides and a run can always be survived.        */
+function makeBranch() {
+  if (gap === 0) { gap = 1; return null; }      // forced empty piece after a branch
+  if (Math.random() < BRANCH_CHANCE) { gap = 0; return Math.random() < 0.5 ? 'L' : 'R'; }
+  gap++; return null;
+}
+const makePiece = b => ({ b, v: barkCount++ });
+
+function startRun() {
+  tree = []; gap = 1;
+  for (let i = 0; i < ROWS; i++) tree.push(makePiece(i < SAFE_START_ROWS ? null : makeBranch()));
+  side = 'L'; score = 0; timer = TIMER_START; drop = 0; swing = 0; flying = []; chips = []; overTime = 0;
+  started = false; screen = 'play';
+  sfxClick();
+}
+
+function lose() {
+  screen = 'over'; overTime = 0;
+  if (score > best) { best = score; localStorage.setItem('lumberBest', best); }
+  sfxLose();
+}
+
+/* ---------------- the core move ----------------
+   1. Player moves to the chosen side.
+   2. If the bottom piece has a branch on that side, the player walked into it: lose.
+   3. Bottom piece is removed (flies away), everything drops one piece, a new piece is added on top.
+   4. Score +1, timer gets a bonus.
+   5. If the NEW bottom piece has a branch on the player's side, it fell on them: lose. */
+function chop(s) {
+  if (screen === 'title') { startRun(); return; }
+  if (screen !== 'play') return;
+
+  started = true;
+  side = s; swing = SWING_TIME;
+  if (tree[0].b === side) { lose(); return; }
+
+  const removed = tree.shift();
+  tree.push(makePiece(makeBranch()));
+  flying.push({ x: trunkX(), y: GROUND - SEG, vx: side === 'L' ? 9 : -9, vy: -5,
+                angle: 0, spin: side === 'L' ? 0.2 : -0.2, piece: removed });
+  for (let k = 0; k < 6; k++) chips.push({
+    x: side === 'L' ? trunkX() + 2 : trunkX() + TRUNK_W - 6, y: GROUND - 70 + Math.random() * 30,
+    vx: (side === 'L' ? -1 : 1) * (1 + Math.random() * 3), vy: -2 - Math.random() * 3,
+    c: Math.random() < 0.5 ? '#c49a6e' : '#8a5a32', s: 3 + Math.floor(Math.random() * 2) * 2 });
+  drop = 1;
+  score++;
+  timer = Math.min(1, timer + TIMER_BONUS);
+  sfxChop();
+
+  if (tree[0].b === side) lose();
+}
+
+function restart() { if (screen === 'over' && overTime > RETRY_DELAY) startRun(); }
+
+/* ---------------- buttons ---------------- */
+const PLAY_BTN = { x: 30, y: 515, w: 86, h: 96 };
+const SOUND_BTN = { x: 250, y: 515, w: 86, h: 96 };
+const inside = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+
+/* ---------------- controls ---------------- */
+addEventListener('keydown', e => {
+  if (e.repeat) return;
+  audio();
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') chop('L');
+  if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') chop('R');
+  if (e.key === ' ' || e.key === 'Enter') { if (screen === 'title') startRun(); else restart(); }
+  if (e.key === 'm' || e.key === 'M') toggleMute();
+});
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  audio();
+  const r = cv.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+  if (screen !== 'play' && inside(SOUND_BTN, x, y)) { toggleMute(); return; }
+  if (screen === 'over') { if (inside(PLAY_BTN, x, y)) restart(); return; }
+  chop(x < W / 2 ? 'L' : 'R');                     // tap left half = left, right half = right
+});
+
+/* ---------------- drawing helpers ---------------- */
+const trunkX = () => W / 2 - TRUNK_W / 2;
+const rect = (x, y, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+
+function drawPiece(y, piece) {
+  sprite('trunk', trunkX(), y, TRUNK_W, SEG, false, piece.v);
+  const by = y + SEG - BRANCH_RISE - BRANCH_H / 2;
+  if (piece.b === 'L') sprite('branchL', trunkX() - BRANCH_W + 4, by, BRANCH_W, BRANCH_H);
+  if (piece.b === 'R') sprite('branchR', trunkX() + TRUNK_W - 4, by, BRANCH_W, BRANCH_H);
+}
+
+function playerX(s) { return s === 'L' ? trunkX() - PLAYER_GAP - PLAYER_W : trunkX() + TRUNK_W + PLAYER_GAP; }
+function drawPlayer() {
+  const x = playerX(side), y = GROUND - PLAYER_H, flip = side === 'R';  // art is for the left side; mirror on the right
+  if (screen === 'over') { if (img.playerDead) sprite('playerDead', x, y, PLAYER_W, PLAYER_H, flip); }
+  else if (swing > 0) sprite('playerChop', x, y, PLAYER_W, PLAYER_H, flip);
+  else sprite('player', x, y, PLAYER_W, PLAYER_H, flip);
+}
+
+// Chunky raised button (wood or stone) with a darker lip underneath.
+function button(b, stone) {
+  const face = stone ? C.stone : C.wood, light = stone ? C.stoneLight : C.woodLight,
+        dark = stone ? C.stoneDark : C.woodDark, edge = stone ? C.stoneEdge : C.woodEdge;
+  rect(b.x - 2, b.y - 2, b.w + 4, b.h + 4, edge);
+  rect(b.x, b.y + b.h - 12, b.w, 12, dark);
+  rect(b.x, b.y, b.w, b.h - 12, light);
+  rect(b.x + 5, b.y + 5, b.w - 10, b.h - 22, face);
+}
+function soundButton() {
+  const b = SOUND_BTN, col = C.woodIcon, cx = b.x + b.w / 2, cy = b.y + (b.h - 12) / 2;
+  button(b, false);
+  rect(cx - 22, cy - 9, 10, 18, col);                         // speaker box
+  for (let i = 0; i < 6; i++) rect(cx - 12 + i * 3, cy - 10 - i * 2, 3, 20 + i * 4, col);   // cone
+  if (muted) {
+    for (let i = 0; i < 6; i++) { rect(cx + 10 + i * 2, cy - 7 + i * 3, 3, 3, col); rect(cx + 20 - i * 2, cy - 7 + i * 3, 3, 3, col); }
+  } else {
+    rect(cx + 12, cy - 5, 3, 10, col); rect(cx + 18, cy - 10, 3, 20, col);
+  }
+}
+function playButton() {
+  const b = PLAY_BTN, col = C.stoneIcon, cx = b.x + b.w / 2, cy = b.y + (b.h - 12) / 2;
+  ctx.globalAlpha = overTime > RETRY_DELAY ? 1 : 0.5;
+  button(b, true);
+  for (let i = 0; i < 12; i++) { const h = 40 - i * 3.4; rect(cx - 16 + i * 3, cy - h / 2, 3, h, col); }
+  ctx.globalAlpha = 1;
+}
+function arrow(x, y, dir) {          // tan pixel triangle, 30 x 34
+  for (let i = 0; i < 10; i++) {
+    const h = 34 - i * 3.4, xx = dir < 0 ? x + 27 - i * 3 : x + i * 3;
+    rect(xx, y + (34 - h) / 2, 3, h / 2, C.arrow);
+    rect(xx, y + 17, 3, h / 2, C.arrowDark);
+  }
+}
+
+function drawTimer() {
+  const x = 65, y = 48, w = 228, h = 52;
+  rect(x - 2, y - 2, w + 4, h + 4, C.woodEdge);
+  rect(x, y, w, h, C.woodLight);
+  rect(x + 4, y + 4, w - 8, h - 8, C.wood);
+  const tx = x + 14, ty = y + 11, tw = w - 28, th = h - 22;
+  rect(tx - 2, ty - 2, tw + 4, th + 4, C.woodEdge);
+  rect(tx, ty, tw, th, C.barTrack);
+  const fw = Math.round(tw * Math.max(0, Math.min(1, timer)));
+  if (fw > 0) {
+    rect(tx, ty, fw, th, C.barFill);
+    rect(tx, ty, fw, 4, C.barTop);
+    rect(tx, ty + th - 4, fw, 4, C.barBottom);
+    if (fw < tw) rect(tx + fw, ty, 3, th, '#3a2a20');
+  }
+}
+
+/* ---------------- main loop ---------------- */
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+
+  // update
+  if (screen === 'play' && started) {
+    timer -= dt * Math.min(TIMER_DRAIN_MAX, TIMER_DRAIN + score * TIMER_DRAIN_GROWTH);
+    if (timer <= 0) { timer = 0; lose(); }
+  }
+  if (screen === 'over') overTime += dt;
+  drop = Math.max(0, drop - dt * DROP_SPEED);
+  swing = Math.max(0, swing - dt);
+  for (const f of flying) { f.x += f.vx; f.y += f.vy; f.vy += 0.6; f.angle += f.spin; }
+  flying = flying.filter(f => f.y < H + 200);
+  for (const c of chips) { c.x += c.vx; c.y += c.vy; c.vy += 0.4; }
+  chips = chips.filter(c => c.y < GROUND + 20);
+  for (const c of clouds) { c.x += dt * CLOUD_SPEED; if (c.x > W) c.x = -c.art.width * 3; }
+
+  // background and clouds
+  if (img.background) ctx.drawImage(img.background, 0, 0, W, H); else ctx.drawImage(gen.background, 0, 0);
+  for (const c of clouds) ctx.drawImage(c.art, Math.round(c.x), c.y, c.art.width * 3, c.art.height * 3);
+
+  if (screen === 'title') {
+    whiteText('Best: ' + best, W / 2, 180, 3.5);
+    if (img.title) ctx.drawImage(img.title, 40, 214, 280, 120);
+    else {
+      const logo = { cw: 6.3, ch: 7.5, gap: 1, bold: true, color: C.logo, edge: C.logoEdge, edgeW: 5 };
+      pixText('LUMBER', W / 2, 219, logo);
+      pixText('MAN', W / 2, 277, logo);
+    }
+    sprite('player', 108, GROUND - PLAYER_H, PLAYER_W, PLAYER_H, true);
+    whiteText('Touch To Start!', W / 2, 455, 3.5, 1.3);
+    soundButton();
+  } else {
+    // tree: draw from the top down; while 'drop' > 0 the whole tree is lifted by part of a piece
+    const lift = drop * SEG;
+    for (let i = tree.length - 1; i >= 0; i--) drawPiece(GROUND - (i + 1) * SEG - lift, tree[i]);
+    sprite('stump', trunkX() - 10, GROUND - 10, TRUNK_W + 20, 12);
+
+    for (const f of flying) {   // chopped pieces flying away
+      ctx.save();
+      ctx.translate(f.x + TRUNK_W / 2, f.y + SEG / 2); ctx.rotate(f.angle);
+      sprite('trunk', -TRUNK_W / 2, -SEG / 2, TRUNK_W, SEG, false, f.piece.v);
+      ctx.restore();
+    }
+    for (const c of chips) rect(Math.round(c.x), Math.round(c.y), c.s, c.s, c.c);
+
+    drawPlayer();
+    drawTimer();
+
+    if (screen === 'play') {
+      whiteText(String(score), W / 2, 120, 4);
+      if (!started) {
+        whiteText('TAP LEFT OR RIGHT', W / 2, 506, 3, 1.2);
+        arrow(39, 534, -1); arrow(291, 534, 1);
+      }
+    } else {
+      const px = 60, py = 166, pw = 240, ph = 240;   // wooden score board
+      rect(px - 2, py - 2, pw + 4, ph + 4, C.woodEdge);
+      rect(px, py, pw, ph, C.woodLight);
+      rect(px + 5, py + 5, pw - 10, ph - 10, C.wood);
+      rect(px + 5, py + ph - 9, pw - 10, 4, C.woodDark);
+      pixText('GAME OVER', W / 2, 140, { cw: 3.9, ch: 7, gap: 1, bold: true, color: C.logo, edge: C.logoEdge, edgeW: 4 });
+      whiteText('Score:', W / 2, 228, 2.6);
+      whiteText(String(score), W / 2, 252, 3.4);
+      whiteText('Best:', W / 2, 322, 2.6);
+      whiteText(String(best), W / 2, 346, 3.4);
+      playButton();
+      soundButton();
+    }
+  }
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

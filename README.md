@@ -27,3 +27,7 @@ A first-person, fully interactive 3D recreation of my apartment, built from a wa
 ## Development
 
 Source lives in `src/` (`01_util.js` textures and synthesized audio, `02_catalog.js` furniture and decor, `03_apartment.js` the building, built-ins and outdoors, `04_main.js` engine, UI and saving, `template.html` the page shell). Run `python3 build.py` to bundle everything into `index.html`.
+
+## Lumber Man (bonus game)
+
+`lumberman/index.html` is a separate pixel-art chopping game: tap the left or right side to chop, dodge the branches and beat the timer. It is one self-contained file with no downloads. To use your own pictures, put them in `lumberman/` and type their file names into the `ART` list at the top of the file.
