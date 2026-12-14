@@ -402,6 +402,7 @@ const inside = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y +
 /* ---------------- controls ---------------- */
 addEventListener('keydown', e => {
   if (e.repeat) return;
+  if (e.key === 'Escape' && parent !== window) { parent.postMessage('closeGame', '*'); return; }   // inside the website: Esc closes the game window
   unlockVoice();
   if (screen === 'talk') { if (['ArrowLeft', 'ArrowRight', ' ', 'Enter', 'a', 'A', 'd', 'D'].includes(e.key)) talkTap(); return; }
   audio();

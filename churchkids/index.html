@@ -4,165 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Church Kids</title>
-<meta name="claude:search" content="Church Kids (churchkids.org) is a home page for a Christian kids' website, with a hand-lettered logo over a soft teal globe, a carousel of updates, big section tiles for games, Bible stories, Sunday school and going to church, memory verse banners, and a footer of links. Its games section opens Lumber Man, a pixel-art tree chopping game, right on the page.">
+<meta name="claude:search" content="Church Kids (churchkids.org) is the home page of a Christian kids website, with a hand-lettered logo over a soft teal globe, a carousel of updates, big tiles for Bible training, Sunday school, going to church and Play and Listen, memory verse banners and a footer of links. Its Cub Corner holds kids games such as Lumber Man, a pixel-art tree chopping game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500&family=Caveat+Brush&family=Saira:wght@300;400;600&family=Nunito:wght@800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;
-  --hero:#7fadb3; --pale:#dfecec; --mist:#c7dbd8; --sky:#87bfc8; --deep:#0f5b6f; --sage:#7c9796; --slate:#57828a;
-  --ink:#2c3a40; --soft:#5d7378; --white:#fff}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-img{display:block;max-width:100%}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:6px}
-
-/* ---------- header ---------- */
-header{position:fixed;inset:0 0 auto;z-index:20;height:176px;display:flex;align-items:center;gap:16px;padding:0 20px;pointer-events:none;
-  transition:background .25s, box-shadow .25s, height .25s}
-header>*{pointer-events:auto}
-header.solid{height:68px;background:rgba(255,255,255,.96);box-shadow:0 1px 0 rgba(0,0,0,.06)}
-@media(max-width:760px){header{height:68px}}
-.mono{font:400 40px/1 "Caveat Brush",cursive;text-decoration:none;letter-spacing:-4px;opacity:0;transition:opacity .25s;width:64px}
-.mono b{font-weight:400;color:var(--sky);position:relative;top:6px;left:-2px}
-header.solid .mono{opacity:1}
-nav.main{position:absolute;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:clamp(14px,2.4vw,34px);font:400 clamp(16px,1.5vw,21px) Bitter,serif}
-nav.main a{text-decoration:none;color:var(--white);padding:8px 2px}
-header.solid nav.main a{color:var(--ink)}
-nav.main a:hover{text-decoration:underline;text-underline-offset:6px}
-.tools{display:flex;align-items:center;gap:14px;margin-left:auto}
-.search{display:flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,.75);border-radius:99px;padding:0 16px;height:40px;width:min(200px,24vw);color:var(--white)}
-header.solid .search{border-color:#bfcfd0;color:var(--soft)}
-.search input{border:0;background:none;outline:0;font:15px Saira,sans-serif;color:inherit;width:100%}
-.search input::placeholder{color:inherit;opacity:.9}
-.icon{background:none;border:0;padding:6px;color:var(--white);display:grid;place-items:center;min-width:44px;min-height:44px}
-header.solid .icon{color:var(--ink)}
-@media(max-width:760px){nav.main,.search{display:none}header{justify-content:space-between}.mono{opacity:1;color:var(--white)}header.solid .mono{color:var(--ink)}}
-
-/* ---------- hero ---------- */
-.hero{background:var(--hero);position:relative;overflow:hidden;padding:30px 0 64px}
-@media(max-width:760px){.hero{padding-top:76px}}
-.globe{position:absolute;left:50%;top:40px;width:min(780px,110vw);transform:translateX(-50%);opacity:.22;pointer-events:none}
-.logo{position:relative;display:inline-block;margin:0 0 0 clamp(12px,2vw,24px);color:var(--white);text-decoration:none;
-  font:400 clamp(54px,6.2vw,92px)/.9 "Caveat Brush",cursive;letter-spacing:-2px;transform:rotate(-2deg)}
-.logo small{display:block;text-align:right;font:300 clamp(22px,2.6vw,34px)/1 Saira,sans-serif;letter-spacing:1px;margin-top:-6px;transform:rotate(2deg)}
-.rail{position:relative;margin-top:clamp(40px,6vw,80px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 6px 6px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.card{flex:none;width:clamp(230px,22vw,280px);aspect-ratio:280/520;border-radius:8px;overflow:hidden;position:relative;scroll-snap-align:start;
-  text-decoration:none;color:var(--white);box-shadow:0 2px 0 rgba(0,0,0,.05);border:0;padding:0;text-align:left;font:inherit}
-.card .art{position:absolute;inset:0}
-.card .art svg,.card .art img{width:100%;height:100%;object-fit:cover}
-.card .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 16px 16px;font:800 21px/1.25 Nunito,sans-serif;
-  background:linear-gradient(transparent,rgba(0,0,0,.35));text-shadow:0 1px 2px rgba(0,0,0,.25)}
-.card:hover .art{transform:scale(1.03)} .card .art{transition:transform .3s}
-.dots{display:flex;justify-content:center;gap:10px;margin-top:-28px;position:relative}
-.below{background:var(--pale);padding:36px 16px 0;text-align:center}
-.dots button{width:12px;height:12px;border-radius:50%;border:0;background:#c3d0d1;padding:0}
-.dots button[aria-current=true]{background:#8d9a9c}
-.updates{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:#7d9195;text-decoration:none;font:400 25px Saira,sans-serif;letter-spacing:1px;padding:6px}
-.wave{display:block;width:100%;height:clamp(50px,7vw,110px)}
-
-/* ---------- four tiles ---------- */
-.tiles{max-width:1640px;margin:0 auto;padding:40px clamp(16px,6vw,128px) 70px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.tile{aspect-ratio:376/393;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;text-decoration:none;color:var(--white)}
-.tile .logo-slot{width:62%;aspect-ratio:1.45;border-radius:6px;font-size:clamp(34px,4vw,60px)}
-.tile h3{margin:14px 0 8px;font:400 clamp(26px,2.6vw,36px)/1 Saira,sans-serif;letter-spacing:2px}
-.tile p{margin:0;font:500 13px/1.45 Bitter,serif;letter-spacing:1.2px;text-transform:uppercase;max-width:300px}
-.tile:hover{filter:brightness(1.05)}
-.t1{background:var(--deep)} .t2{background:var(--mist);color:#4a5c63} .t3{background:var(--sky)} .t4{background:var(--sage)}
-.t3 p{color:#55747b}
-@media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
-@media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
-
-/* ---------- verse banners ---------- */
-.band{background:var(--pale)}
-.verse1{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:clamp(24px,8vw,110px);padding:40px 16px 0;max-width:1100px;margin:0 auto}
-.verse1 .pic{width:min(390px,80vw)}
-.verse1 blockquote{margin:0 0 70px;text-align:center;font:400 clamp(28px,3vw,36px)/1.2 Saira,sans-serif;color:#1f2a2e}
-.script{display:block;font:400 1.25em/1 "Caveat Brush",cursive;color:#8aa7ab;letter-spacing:3px;transform:rotate(-2deg);margin:4px 0 8px}
-cite{display:block;margin-top:18px;font:400 15px Saira,sans-serif;font-style:normal}
-.seehear{background:var(--mist);padding:30px 16px 0;text-align:center}
-.badge{display:inline-flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.28);border-radius:22px;padding:20px clamp(18px,5vw,70px);text-decoration:none;color:#6f8f8e;max-width:640px;width:100%}
-.badge .word{display:flex;align-items:center;gap:14px;font:600 clamp(40px,6vw,64px)/.9 Saira,sans-serif;letter-spacing:-1px}
-.badge small{font:500 13px Bitter,serif;letter-spacing:1.4px;text-transform:uppercase}
-.mtn{display:block;width:100%;height:clamp(90px,12vw,170px);margin-top:20px}
-.verse2{background:var(--sky);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(24px,6vw,70px);padding:20px 16px 0}
-.verse2 blockquote{margin:0;max-width:340px;font:300 clamp(26px,2.6vw,32px)/1.45 Saira,sans-serif;color:#1f2a2e}
-.verse2 blockquote b{font-weight:600}
-.arch{width:min(320px,80vw);aspect-ratio:320/430;border-radius:160px 160px 0 0}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:28% 100%;image-rendering:pixelated}
-.arch span{position:absolute;left:12px;right:12px;bottom:14px;background:#fff;color:#222;border:3px solid #000;padding:8px 10px;font:700 13px/1.3 ui-monospace,monospace;text-transform:uppercase;text-align:center}
-
-/* ---------- small tiles ---------- */
-.mini{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:40px 16px 26px}
-.mini a{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:#7fb8c1;font:400 26px Saira,sans-serif;letter-spacing:.5px}
-.mini span.box{width:230px;height:230px;border-radius:22px;background:var(--sky);display:grid;place-items:center}
-.mini svg{width:56%;height:56%}
-@media(max-width:520px){.mini span.box{width:150px;height:150px}.mini a{font-size:20px}}
-
-/* ---------- links band ---------- */
-.links{background:var(--slate);padding:40px 16px 38px;display:flex;flex-wrap:wrap;justify-content:center;gap:40px}
-.links a{display:flex;flex-direction:column;align-items:center;gap:18px;text-decoration:none;color:#f2f7f7;font:300 25px Saira,sans-serif;letter-spacing:1.2px}
-.links .ph{width:352px;max-width:86vw;aspect-ratio:352/198;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);display:grid;place-items:center}
-.links .ph svg{width:100%;height:100%}
-
-/* ---------- footer ---------- */
-footer{background:var(--mist);padding:40px 16px 0;overflow:hidden}
-.cols{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.cols h4{margin:0 0 10px;font:600 18px Saira,sans-serif;letter-spacing:1.5px;color:#8fa9a9;text-transform:uppercase}
-.cols h4+h4,.cols ul+h4{margin-top:22px}
-.cols ul{list-style:none;margin:0;padding:0}
-.cols a{display:block;text-decoration:none;color:#8fa9a9;font:400 17px Bitter,serif;padding:4px 0}
-.cols a:hover{color:var(--deep)}
-@media(max-width:640px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.giant{margin:40px 0 -0.32em;text-align:center;font:600 clamp(46px,10vw,150px)/1 Saira,sans-serif;color:rgba(124,151,150,.16);letter-spacing:2px;white-space:nowrap}
-
-/* ---------- numbered green boxes: spots for your own pictures ---------- */
-.slot{background:#3fa34d;color:#fff;display:grid;place-items:center;font:600 clamp(40px,5vw,72px)/1 Saira,sans-serif;border:3px dashed rgba(255,255,255,.55);border-radius:inherit}
-.slot::before{content:attr(data-n)}
-
-/* ---------- game window + side menu + toast ---------- */
-dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none}
-dialog::backdrop{background:rgba(15,40,48,.82)}
-.game{position:relative;height:min(92vh,800px);aspect-ratio:9/16;max-width:96vw;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#3fb5d6}
-.game iframe{width:100%;height:100%;border:0;display:block}
-.close{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:600 22px/1 Saira,sans-serif}
-.menu{position:fixed;top:16px;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));background:#f5f9f9;z-index:40;border-radius:16px;overflow:auto;
-  box-shadow:0 10px 50px rgba(0,0,0,.22);transform:translateX(calc(100% + 24px));transition:transform .25s;font-family:Saira,sans-serif}
-.menu.open{transform:none}
-.mhead{background:#567c80;padding:22px 24px 24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;position:sticky;top:0;z-index:1}
-.mlogo{color:#fff;text-decoration:none;font:400 44px/.85 "Caveat Brush",cursive;transform:rotate(-2deg);display:inline-block}
-.mlogo small{font:300 17px Saira,sans-serif;margin-left:2px}
-.mclose{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:none;color:#fff;display:grid;place-items:center}
-.msearch{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:#fff;border-radius:6px;padding:0 16px;height:48px;color:#6c7c80}
-.msearch input{border:0;outline:0;font:16px Saira,sans-serif;width:100%;background:none}
-.mgroup{padding:16px 24px 8px;border-bottom:1px solid #dfe8e8}
-.mgroup h5{display:flex;align-items:center;gap:12px;margin:0 0 6px;font:400 24px Bitter,serif;color:#4d6f73}
-.mgroup a{display:block;text-decoration:none;color:#24343a;font:400 17px Saira,sans-serif;padding:10px 0 10px 36px}
-.mgroup a:hover,.mrow4 a:hover{color:#0f5b6f;text-decoration:underline}
-.mrow3{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #dfe8e8}
-.mrow3 a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 6px;text-decoration:none;color:#24343a;font-size:15px;text-align:center}
-.mrow3 a+a{border-left:1px solid #dfe8e8}
-.mrow3 svg{color:#4d6f73}
-.mrow4{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:18px 24px 4px}
-.mrow4 a{text-decoration:none;color:#24343a;font-size:16px;padding:6px 0}
-.mmore{padding:4px 24px 16px;border-bottom:1px solid #dfe8e8;color:#6c7c80}
-.mmore summary{cursor:pointer;padding:8px 0;font-size:16px}
-.mmore a{display:block;text-decoration:none;color:#24343a;padding:6px 0 6px 12px}
-.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 24px 8px}
-.mbtns a{display:grid;place-items:center;height:48px;border-radius:4px;border:1px solid #cfdcdc;text-decoration:none;color:#24343a;font-size:17px;background:#fff}
-.mbtns a.fill{background:#4f7479;border-color:#4f7479;color:#fff}
-.mfoot{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 22px}
-.mfoot a,.mfoot span{display:flex;align-items:center;gap:10px;text-decoration:none;color:#24343a;font-size:17px}
-.mfoot select{border:0;background:none;font:17px Saira,sans-serif;color:#24343a;min-height:44px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:60;transition:transform .25s, opacity .25s;font-size:16px;max-width:90vw;text-align:center}
-.toast.show{transform:translate(-50%,0);opacity:1}
-.toast:empty{display:none}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -189,7 +35,7 @@ dialog::backdrop{background:rgba(15,40,48,.82)}
   <div class="mgroup"><h5><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 19M8.5 16.5 20 5"/></svg>Sunday School</h5>
     <a href="#sundayschool">Projects</a><a href="#sundayschool">Coloring Pages</a><a href="#sundayschool">Bible Heroes</a><a href="#sundayschool">Bible Stories</a></div>
   <div class="mgroup"><h5><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>Play &amp; Listen</h5>
-    <a href="#games" data-play>Games: Lumber Man</a><a href="#playlisten">Videos</a><a href="#playlisten">Music</a><a href="#playlisten">Audio</a><a href="#playlisten">Church Kids Magazine</a></div>
+    <a href="play-listen.html#videos">Videos</a><a href="play-listen.html#music">Music</a><a href="play-listen.html#audio">Audio</a><a href="play-listen.html#cub-corner">Cub Corner</a></div>
   <div class="mrow3"><a href="#calendar" data-soon="The calendar is coming soon."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg>Calendar</a><a href="#rail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8Z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8Z"/></svg>Latest Updates</a><a href="#calendar" data-soon="Photo sharing is coming soon."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v12H4Z"/><circle cx="12" cy="13" r="3.5"/></svg>Share Photos</a></div>
   <div class="mrow4"><a href="#about" data-soon="The about page is coming soon.">About</a><a href="#about" data-soon="FAQ is coming soon.">FAQ</a><a href="#contact" data-soon="The contact page is coming soon.">Contact</a><a href="#contact" data-soon="Feedback is coming soon.">Feedback</a></div>
   <details class="mmore"><summary>More links</summary><a href="https://branham.org" rel="noopener">Voice Of God Recordings</a><a href="https://branhamtabernacle.org" rel="noopener">Branham Tabernacle</a><a href="https://themessage.com" rel="noopener">TheMessage.com</a></details>
@@ -209,7 +55,7 @@ dialog::backdrop{background:rgba(15,40,48,.82)}
   <div class="rail" id="rail" aria-label="Updates">
     <button class="card" data-play>
       <div class="art"><img src="img/lumberman.png" alt="Lumber Man game: a lumberjack beside a tall tree" style="image-rendering:pixelated"></div>
-      <div class="cap">New game:<br>Lumber Man</div>
+      <div class="cap">New in Cub Corner:<br>Lumber Man</div>
     </button>
     <a class="card" href="#stories">
       <div class="art slot" data-n="1"></div>
@@ -253,9 +99,9 @@ dialog::backdrop{background:rgba(15,40,48,.82)}
     <div class="logo-slot slot" data-n="8"></div>
     <h3>GO TO CHURCH</h3><p>You need your pastor</p>
   </a>
-  <a class="tile t4" id="games" href="#games" data-play>
+  <a class="tile t4" href="play-listen.html#cub-corner">
     <div class="logo-slot slot" data-n="9"></div>
-    <h3>GAMES</h3><p>Lumber Man · more games coming</p>
+    <h3>PLAY &amp; LISTEN</h3><p>Video · music · Cub Corner</p>
   </a>
 </section>
 
@@ -270,9 +116,9 @@ dialog::backdrop{background:rgba(15,40,48,.82)}
 
 <!-- ===== Play & Listen badge, then 2 Chronicles 20:20 ===== -->
 <section class="seehear" id="playlisten">
-  <a class="badge" href="#games" data-play>
+  <a class="badge" href="play-listen.html#cub-corner">
     <span class="slot" data-n="11" style="width:min(360px,70vw);height:110px;border-radius:12px"></span>
-    <small>Video · games · music · Church Kids magazine</small>
+    <small>Video · music · audio · Cub Corner</small>
   </a>
   <svg class="mtn" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path fill="#87bfc8" d="M0 150c60-30 120-40 170-70 40-24 70-10 110 6 60 24 110 40 160 60 50-20 90-50 140-60 60-12 80 0 130-40 30-24 50-40 90-60 40 20 80 50 130 40 60-12 80 0 140 30 60 30 100 26 150 10 60-20 80-10 130 0 50 10 60 40 90 50v54H0Z"/></svg>
 </section>
@@ -303,7 +149,7 @@ dialog::backdrop{background:rgba(15,40,48,.82)}
     <div id="about"><h4>Get in touch</h4><ul><li><a href="#contact" data-soon="The contact page is coming soon.">Contact</a></li><li><a href="#about" data-soon="The about page is coming soon.">About</a></li><li><a href="#about" data-soon="FAQ is coming soon.">FAQ</a></li><li><a href="#about" data-soon="More languages are coming soon.">Languages</a></li></ul></div>
     <div id="login"><h4>Account</h4><ul><li><a href="#login" data-soon="Log in is coming soon.">Log In</a></li><li><a href="#login" data-soon="Sign up is coming soon.">Sign Up</a></li><li><a href="#login" data-soon="Rewards are coming soon.">Rewards</a></li></ul><h4>Apps</h4></div>
     <div><h4>Bible Training</h4><h4>Sunday School</h4><ul><li><a href="#sundayschool">Projects</a></li><li><a href="#sundayschool">Bible Heroes</a></li></ul></div>
-    <div><h4>Play &amp; Listen</h4><ul><li><a href="#playlisten">Video</a></li><li><a href="#playlisten">Music</a></li><li><a href="#playlisten">Audio</a></li><li><a href="#games" data-play>Games</a></li><li><a href="#playlisten">Magazine</a></li></ul></div>
+    <div><h4>Play &amp; Listen</h4><ul><li><a href="play-listen.html#videos">Video</a></li><li><a href="play-listen.html#music">Music</a></li><li><a href="play-listen.html#audio">Audio</a></li><li><a href="play-listen.html#cub-corner">Cub Corner</a></li></ul></div>
   </div>
   <div class="giant" aria-hidden="true">CHURCHKIDS.ORG</div>
 </footer>
@@ -313,62 +159,6 @@ dialog::backdrop{background:rgba(15,40,48,.82)}
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script>
-{
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const header = $('#top');
-  const onScroll = () => header.classList.toggle('solid', scrollY > 40);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // carousel dots follow the scroll position; clicking a dot scrolls to that card
-  const rail = $('#rail'), cards = $$('#rail .card'), dots = $('#dots');
-  dots.innerHTML = cards.map((c, i) => `<button aria-label="Show update ${i + 1}"></button>`).join('');
-  const dotBtns = [...dots.children];
-  const markDot = () => {
-    const i = Math.round(rail.scrollLeft / (cards[0].offsetWidth + 16));
-    dotBtns.forEach((d, k) => d.setAttribute('aria-current', k === Math.min(i, cards.length - 1)));
-  };
-  rail.addEventListener('scroll', markDot, { passive: true }); markDot();
-  dotBtns.forEach((d, i) => d.addEventListener('click', () => rail.scrollTo({ left: cards[i].offsetLeft - rail.offsetLeft, behavior: 'smooth' })));
-  rail.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') rail.scrollBy({ left: cards[0].offsetWidth + 16, behavior: 'smooth' });
-    if (e.key === 'ArrowLeft') rail.scrollBy({ left: -(cards[0].offsetWidth + 16), behavior: 'smooth' });
-  });
-
-  // the game opens in a window on the page
-  const win = $('#gameWin'), frame = $('#gameFrame');
-  $$('[data-play]').forEach(el => el.addEventListener('click', e => {
-    e.preventDefault();
-    setMenu(false);
-    frame.src = 'games/lumberman/index.html';
-    win.showModal(); frame.focus();
-  }));
-  const closeGame = () => { win.close(); };
-  $('#gameClose').addEventListener('click', closeGame);
-  win.addEventListener('close', () => { frame.src = 'about:blank'; });
-  win.addEventListener('click', e => { if (e.target === win) closeGame(); });
-
-  // side menu
-  const menu = $('#menu'), menuBtn = $('#menuBtn');
-  const setMenu = open => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); };
-  menuBtn.addEventListener('click', () => setMenu(true));
-  $('#menuClose').addEventListener('click', () => setMenu(false));
-  $$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-
-  // pages that don't exist yet say so
-  const toast = $('#toast'); let tt;
-  const say = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200); };
-  $$('[data-soon]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); say(el.dataset.soon); }));
-
-  // search: jump to the first part of the page that mentions the words
-  for (const box of [$('#q'), $('#q2')]) box.addEventListener('keydown', e => {
-    if (e.key !== 'Enter') return;
-    const q = e.target.value.trim().toLowerCase(); if (!q) return;
-    const hit = $$('main section, footer').find(s => s.textContent.toLowerCase().includes(q));
-    if (hit) { setMenu(false); hit.scrollIntoView({ behavior: 'smooth' }); } else say('Nothing found for "' + e.target.value.trim() + '".');
-  });
-}
-</script>
+<script src="site.js"></script>
 </body>
 </html>

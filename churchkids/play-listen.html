@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play &amp; Listen · Church Kids</title>
+<meta name="claude:search" content="The Play and Listen page of Church Kids, with tabs for videos, audio, music and Cub Corner. Cub Corner holds kids games, starting with Lumber Man, a pixel-art tree chopping game, plus a shelf of magazines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500&family=Caveat+Brush&family=Saira:wght@300;400;600&family=Nunito:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="play-listen.css">
+</head>
+<body data-solid>
+
+<header id="top">
+  <a class="mono" href="index.html#home" aria-label="Church Kids home">C<b>K</b></a>
+  <nav class="main" aria-label="Main">
+    <a href="index.html#home">Home</a><a href="#contact">Contact</a><a href="#about">About</a><a href="#login" data-soon="Log in is coming soon.">Log In</a>
+  </nav>
+  <div class="tools">
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search the page"></label>
+    <button class="icon" data-soon="More languages are coming soon." aria-label="Languages"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 17.9A8 8 0 0 1 4.1 9.6L9 14.5v1a2 2 0 0 0 2 2v2.4Zm6.9-2.5a2 2 0 0 0-1.9-1.4h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.4a8 8 0 0 1 2.9 12.8Z"/></svg></button>
+    <button class="icon" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="30" height="26" viewBox="0 0 30 26" fill="currentColor"><rect y="1" width="30" height="4" rx="2"/><rect y="11" width="30" height="4" rx="2"/><rect y="21" width="30" height="4" rx="2"/></svg></button>
+  </div>
+</header>
+
+<aside class="menu" id="menu" aria-label="Menu" aria-hidden="true">
+  <div class="mhead">
+    <a class="mlogo" href="index.html#home">ChurchKids<small>.ORG</small></a>
+    <button class="mclose" id="menuClose" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+    <label class="msearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q2" type="search" placeholder="Search" aria-label="Search the page"></label>
+  </div>
+  <div class="mgroup"><h5><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6C9.5 4.5 6 4 3 4.5v14c3-.5 6.5 0 9 1.5 2.5-1.5 6-2 9-1.5v-14C18 4 14.5 4.5 12 6Z"/><path d="M12 6v14"/></svg>Bible Training</h5>
+    <a href="index.html#training">Memory Verses</a><a href="index.html#verse">Verse of the Day</a><a href="index.html#training">Read Your Bible Every Day</a></div>
+  <div class="mgroup"><h5><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 19M8.5 16.5 20 5"/></svg>Sunday School</h5>
+    <a href="index.html#sundayschool">Projects</a><a href="index.html#sundayschool">Coloring Pages</a><a href="index.html#sundayschool">Bible Heroes</a><a href="index.html#sundayschool">Bible Stories</a></div>
+  <div class="mgroup"><h5><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>Play &amp; Listen</h5>
+    <a href="#videos">Videos</a><a href="#music">Music</a><a href="#audio">Audio</a><a href="#cub-corner">Cub Corner</a></div>
+  <div class="mrow3"><a href="index.html#calendar" data-soon="The calendar is coming soon."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg>Calendar</a><a href="index.html#rail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8Z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8Z"/></svg>Latest Updates</a><a href="index.html#calendar" data-soon="Photo sharing is coming soon."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v12H4Z"/><circle cx="12" cy="13" r="3.5"/></svg>Share Photos</a></div>
+  <div class="mrow4"><a href="#about" data-soon="The about page is coming soon.">About</a><a href="#about" data-soon="FAQ is coming soon.">FAQ</a><a href="#contact" data-soon="The contact page is coming soon.">Contact</a><a href="#contact" data-soon="Feedback is coming soon.">Feedback</a></div>
+  <details class="mmore"><summary>More links</summary><a href="https://branham.org" rel="noopener">Voice Of God Recordings</a><a href="https://branhamtabernacle.org" rel="noopener">Branham Tabernacle</a><a href="https://themessage.com" rel="noopener">TheMessage.com</a></details>
+  <div class="mbtns"><a class="fill" href="#login" data-soon="Log in is coming soon.">Log In</a><a href="#login" data-soon="Sign up is coming soon.">Sign Up</a></div>
+  <div class="mfoot"><a href="index.html#home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z"/></svg>Home</a><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select aria-label="Language"><option>English</option><option>Español</option><option>Français</option><option>Português</option></select></span></div>
+</aside>
+
+<main class="pl">
+  <div class="plhead">
+    <span class="slot banner" data-n="16"></span>
+    <nav class="tabs" aria-label="Play and Listen"><a class="tab" href="#videos" style="--c:#d3e8f4" data-tab="videos"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2" transform="rotate(-8 12 12)"/><path d="M10 8v8l6-4Z" fill="currentColor"/></svg><span>Videos</span></a><a class="tab" href="#audio" style="--c:#ecbb95" data-tab="audio"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 14v-2a7 7 0 0 1 14 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg><span>Audio</span></a><a class="tab" href="#music" style="--c:#e8e6a8" data-tab="music"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Music</span></a><a class="tab" href="#cub-corner" style="--c:#4a82ad" data-tab="cub-corner"><svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="30" height="22" rx="1"/><path d="M17 4v22M6 11h6M22 11h6M6 17h3M25 17h3"/></svg><span>Cub Corner</span></a></nav>
+  </div>
+  <div class="sband"><label for="plq">Search</label><div class="sbox"><input id="plq" type="search" aria-label="Search games and more"><span class="sgo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span></div></div>
+  <div class="plbody">
+<section class="panel" data-panel="cub-corner">
+  <details open class="shelf"><summary><h2>Games</h2></summary>
+    <div class="grid">
+      <a class="item gamecard" href="#" data-play><span class="pic" role="img" aria-label="Lumber Man: a lumberjack beside a tall tree"></span><b>Lumber Man</b></a>
+      <a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="17"></span><b>Game</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="18"></span><b>Game</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="19"></span><b>Game</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="20"></span><b>Game</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="21"></span><b>Game</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="22"></span><b>Game</b></a>
+    </div>
+  </details>
+  <details open class="shelf"><summary><h2>Magazines</h2></summary>
+    <label class="lang"><select aria-label="Magazine language"><option>English</option><option>Español</option><option>Français</option></select></label>
+    <div class="grid"><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="23"></span><b>Issue</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="24"></span><b>Issue</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="25"></span><b>Issue</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="26"></span><b>Issue</b></a></div>
+  </details>
+</section>
+<section class="panel" data-panel="videos"><details open class="shelf"><summary><h2>Videos</h2></summary><div class="grid"><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="27"></span><b>Video</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="28"></span><b>Video</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="29"></span><b>Video</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="30"></span><b>Video</b></a></div></details></section>
+<section class="panel" data-panel="audio"><details open class="shelf"><summary><h2>Audio</h2></summary><div class="grid"><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="31"></span><b>Audio</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="32"></span><b>Audio</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="33"></span><b>Audio</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="34"></span><b>Audio</b></a></div></details></section>
+<section class="panel" data-panel="music"><details open class="shelf"><summary><h2>Music</h2></summary><div class="grid"><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="35"></span><b>Song</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="36"></span><b>Song</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="37"></span><b>Song</b></a><a class="item" href="#" data-soon="Coming soon."><span class="slot" data-n="38"></span><b>Song</b></a></div></details></section>
+</div>
+</main>
+
+<footer id="contact">
+  <div class="cols">
+    <div id="about"><h4>Get in touch</h4><ul><li><a href="#contact" data-soon="The contact page is coming soon.">Contact</a></li><li><a href="#about" data-soon="The about page is coming soon.">About</a></li><li><a href="#about" data-soon="FAQ is coming soon.">FAQ</a></li><li><a href="#about" data-soon="More languages are coming soon.">Languages</a></li></ul></div>
+    <div id="login"><h4>Account</h4><ul><li><a href="#login" data-soon="Log in is coming soon.">Log In</a></li><li><a href="#login" data-soon="Sign up is coming soon.">Sign Up</a></li><li><a href="#login" data-soon="Rewards are coming soon.">Rewards</a></li></ul><h4>Apps</h4></div>
+    <div><h4>Bible Training</h4><h4>Sunday School</h4><ul><li><a href="index.html#sundayschool">Projects</a></li><li><a href="index.html#sundayschool">Bible Heroes</a></li></ul></div>
+    <div><h4>Play &amp; Listen</h4><ul><li><a href="#videos">Video</a></li><li><a href="#music">Music</a></li><li><a href="#audio">Audio</a></li><li><a href="#cub-corner">Cub Corner</a></li></ul></div>
+  </div>
+  <div class="giant" aria-hidden="true">CHURCHKIDS.ORG</div>
+</footer>
+
+<dialog id="gameWin" aria-label="Lumber Man">
+  <div class="game"><iframe id="gameFrame" title="Lumber Man" src="about:blank"></iframe><button class="close" id="gameClose" aria-label="Close game">×</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="site.js"></script>
+<script src="play-listen.js"></script>
+</body>
+</html>
